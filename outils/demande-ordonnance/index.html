@@ -147,7 +147,7 @@
   }
   .regen:hover{background:var(--blue);color:#fff}
 
-  .closing{font-size:var(--fs-label);color:var(--grey);font-style:italic;margin:16px 0 0;line-height:1.55;padding:0 2px}
+  .closing{font-size:var(--fs-label);color:var(--ink);font-style:normal;margin:16px 0 0;line-height:1.55;padding:0 2px}
   .sign{font-size:var(--fs-sm);font-weight:700;color:var(--ink);margin:10px 0 0;padding:0 2px}
 
   .bar{
@@ -334,7 +334,7 @@
   input[type=text].inp-sm{width:77px}
   input[type=text].inp-xs{width:54px}
   input[type=text].inp-md{width:137px}
-  .closing{margin:24px 0 0;padding:0 4px;color:var(--grey);font-size:12px}
+  .closing{margin:24px 0 0;padding:0 4px;color:var(--ink);font-size:13px}
   .sign{padding:0 4px;font-size:13px}
   .bar{border-top:1px solid var(--line);background:rgba(255,254,250,.97);box-shadow:0 -2px 18px rgba(29,45,34,.065);padding:12px 14px;gap:8px}
   button.action{padding:11px 18px;border-radius:4px;border-width:1px;font-size:12px;font-weight:650}
@@ -523,10 +523,7 @@
       </td></tr>
     </table>
 
-    <p class="closing">
-      Dans l'éventualité de recevoir votre autorisation et/ou vos recommandations, je vous prie de recevoir,
-      cher docteur, l'expression de mes respectueuses salutations.
-    </p>
+    <p class="closing" id="print-closing">Je reste à votre disposition pour tout complément d'information et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.</p>
     <p class="sign" id="store-sign">Mon magasin</p>
   </div>
 </div>
@@ -708,9 +705,13 @@
   function correctionTitle(){
     return 'Modifications demandées';
   }
-  var CLOSING_1="Cette démarche reste entièrement soumise à votre appréciation ; je me conformerai bien entendu à votre décision. Si vous jugez préférable de revoir votre patient(e) en consultation, je vous remercie de bien vouloir me l'indiquer.";
-  var CLOSING_2="Je vous remercie de votre bienveillante attention et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.";
-  function closingText(){return CLOSING_1;}
+  function closingText(){
+    const demande=chk('o_modif')||chk('o_modif_lentilles')||chk('o_nouvelle');
+    const formule=demande
+      ? "Je vous remercie par avance de votre retour"
+      : "Je reste à votre disposition pour tout complément d'information";
+    return formule+" et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.";
+  }
   function buildIntro(){
     const dr=val('medecin');
     const nom=val('p_nom');
@@ -747,6 +748,8 @@
     if(titre) titre.textContent=correctionTitle();
     const printIntro=document.getElementById('print-intro');
     if(printIntro) printIntro.textContent=val('intro');
+    const printClosing=document.getElementById('print-closing');
+    if(printClosing) printClosing.textContent=closingText();
   }
   function refreshIntro(){
     const ta=document.querySelector('[data-k="intro"]');
@@ -774,8 +777,6 @@
     return on.length? on.join(' &nbsp;·&nbsp; ') : '';
   }
   function objetList(){return checkedList(OBJETS);}
-  function closingHtml(){return closingText();}
-  function closingSignature(){return CLOSING_2;}
   function suiteItems(){
     const items=[
       ['s_equip',"Équipement délivré / en cours"],
@@ -862,8 +863,7 @@
 
     h+='</table>';
 
-    h+='<p style="font-size:12.5px;color:#5A6B7B;font-style:italic;margin:16px 2px 0;line-height:1.55;">'+esc(closingHtml())+'</p>';
-    h+='<p style="font-size:12.5px;color:#5A6B7B;font-style:italic;margin:8px 2px 0;line-height:1.55;">'+esc(closingSignature())+'</p>';
+    h+='<p style="font-size:13.5px;color:#1A2A3A;line-height:1.6;margin:16px 2px 0;">'+esc(closingText())+'</p>';
     h+='<p style="font-size:13px;font-weight:700;color:#1A2A3A;margin:10px 2px 0;">'+esc(storeName())+'</p>';
     h+='</div>';
     return h;
@@ -947,10 +947,8 @@
     const suite=suiteListTxt();
     if(suite){ l.push('SUITE À DONNER'); l.push('Suite à donner : '+suite); l.push(''); }
 
-    // clôture (déférence + proposition de revoir le patient) + politesse + signature
+    // Formule de clôture commune au rendu Gmail et PDF.
     l.push(closingText());
-    l.push('');
-    l.push(closingSignature());
     l.push('');
     l.push(storeName());
     return l.join('\n');
