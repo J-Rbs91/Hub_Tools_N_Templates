@@ -64,9 +64,9 @@
   .card, .sheet, .block, .step, .modal, .verrou-carte { background:#fff; }
   .card-heading, .profiles-head, .profiles-slide h3 { border-color:var(--line); }
   .step-index, .page-kicker, .header-kicker, .eyebrow { color:var(--blue-d); }
-  .steps-nav, .cash-nav, .form-jump { background:var(--bg); border-color:var(--line); }
-  .steps-nav a, .cash-nav a, .form-jump a { color:var(--blue-d); }
-  .steps-nav a:hover, .cash-nav a:hover, .form-jump a:hover { background:#e6f1f4; }
+  .steps-nav, .cash-nav { background:var(--bg); border-color:var(--line); }
+  .steps-nav a, .cash-nav a { color:var(--blue-d); }
+  .steps-nav a:hover, .cash-nav a:hover { background:#e6f1f4; }
   .steps-nav a[aria-current="location"] { background:#dfebef; color:var(--blue-900); }
   .workspace-intro, .header-copy, .header-description { color:var(--ink); }
 

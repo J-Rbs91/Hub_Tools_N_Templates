@@ -147,7 +147,7 @@
   }
   .regen:hover{background:var(--blue);color:#fff}
 
-  .closing{font-size:var(--fs-label);color:var(--grey);font-style:italic;margin:16px 0 0;line-height:1.55;padding:0 2px}
+  .closing{font-size:var(--fs-label);color:var(--ink);font-style:normal;margin:16px 0 0;line-height:1.55;padding:0 2px}
   .sign{font-size:var(--fs-sm);font-weight:700;color:var(--ink);margin:10px 0 0;padding:0 2px}
 
   .bar{
@@ -249,6 +249,7 @@
     #introRow textarea{display:none!important}
     #introRow .intro-print{display:block!important;white-space:pre-line;padding:7px 11px;line-height:1.5;font-size:var(--fs-label)}
     #print-closing{white-space:pre-line}
+    #suite-placeholder,#mail-subject-row{display:none!important}
     tr,.pgrid,.pf,.sheet{break-inside:avoid}
   }
 
@@ -273,7 +274,7 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);padding:22px 18px 105px;isolation:auto}
   body::before{display:none;animation:none}
-  .topbar,.workspace-intro,.form-jump,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
+  .topbar,.workspace-intro,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;margin-bottom:0;border-bottom:1px solid var(--line)}
   .topbar__name{order:-1;font-size:12px;font-weight:700;letter-spacing:.065em;color:var(--blue-d)}
   .back-link{background:transparent;border:0;border-bottom:1px solid var(--blue);border-radius:0;color:var(--blue-d);padding:6px 0;font-size:12px}
@@ -282,10 +283,6 @@
   .workspace-kicker{color:var(--blue-d);font-weight:700;letter-spacing:.12em;font-size:10px}
   .workspace-intro h1{color:var(--ink);font-size:clamp(28px,5vw,39px);font-weight:650;letter-spacing:-.05em;line-height:1.15;margin:11px 0 7px}
   .workspace-intro>p:last-child{color:var(--grey);font-size:12px}
-  .form-jump{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;border-top:1px solid #b4c0b5;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:18;padding:8px 0;margin-bottom:18px}
-  .form-jump a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:9px 12px;color:var(--blue-d);font-size:11px;font-weight:650;text-decoration:none;border-radius:3px}
-  .form-jump a:hover{background:#e8ede6}
-  .form-jump a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   .help{margin-bottom:18px}
   .help summary{color:var(--blue-d);font-size:12px;font-weight:650;padding:5px 0}
   .help[open]{background:var(--white);border:1px solid var(--line);padding:10px 16px;border-radius:4px}
@@ -302,15 +299,17 @@
   .body>table tr>td[colspan="2"]{grid-column:1/-1}
   .body>table tr>td.obj{width:auto;padding-top:19px;background:#fafaf6;color:var(--grey);font-size:12px;font-weight:650;border-right:1px solid var(--line)}
   .body>table tr>td.obj.sub{color:var(--ink)}
-  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid #aebbaf;scroll-margin-top:75px}
+  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
   .body>table tr.sect td{display:block;background:transparent;border:0;padding:0 0 11px;color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
   .body>table tr.sect#objet{margin-top:24px}
-  #destinataire{scroll-margin-top:75px}
   .body>table tr.sect-act{display:block;margin-top:24px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
   .body>table tr.sect-act td{padding:0 0 11px;background:transparent;border:0}
   .sect-act .lbl{color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
   .regen{color:var(--blue-d);border-color:#b9c7ba;border-radius:4px;background:transparent;padding:7px 10px;font-size:11px}
   .regen:hover{background:var(--blue-d);color:#fff}
+  .mail-subject-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  #mail-subject{flex:1 1 190px;overflow-wrap:anywhere;line-height:1.5;color:var(--ink);font-weight:600;user-select:text}
+  #copy-subject:disabled{opacity:.5;cursor:default}
   .body>table tr#introRow{border-top:1px solid var(--line)}
   .body>table tr#introRow>td{padding:12px 16px!important}
   input[type=text],select.p-civ{min-height:38px;border:1px solid #bdc8be;border-radius:4px;background:#fff;padding:7px 10px;font-size:14px;color:var(--ink)}
@@ -339,7 +338,9 @@
   input[type=text].inp-sm{width:77px}
   input[type=text].inp-xs{width:54px}
   input[type=text].inp-md{width:137px}
-  .closing{margin:24px 0 0;padding:0 4px;color:var(--grey);font-size:12px}
+  .closing{margin:24px 0 0;padding:0 4px;color:var(--ink);font-size:13px}
+  #print-suite{white-space:pre-line}
+  #print-suite:not([hidden]) + .closing{margin-top:12px}
   .sign{padding:0 4px;font-size:13px}
   .bar{border-top:1px solid var(--line);background:rgba(255,254,250,.97);box-shadow:0 -2px 18px rgba(29,45,34,.065);padding:12px 14px;gap:8px}
   button.action{padding:11px 18px;border-radius:4px;border-width:1px;font-size:12px;font-weight:650}
@@ -359,7 +360,6 @@
   body{padding:12px 12px 116px}
   .workspace-intro{padding:27px 0 20px}
   .workspace-intro h1{font-size:30px}
-  .form-jump{margin-bottom:13px}
   .sheet>header{padding:13px 15px}
   .body>table tr{grid-template-columns:1fr}
   .body>table tr>td.obj{border-right:0;padding:10px 14px 0;background:var(--white)}
@@ -380,7 +380,7 @@
 }
 @media print{
   :root{--blue:#1F6FB2;--blue-d:#175A92;--ink:#1A2A3A;--grey:#5A6B7B;--line:#C9D6E2;--light:#EEF4F9;--bg:#F4F7FA;--white:#fff;--green:#1E8E5A;--green-d:#176E46}
-  .workspace-intro,.form-jump,.topbar__name{display:none!important}
+  .workspace-intro,.topbar__name{display:none!important}
   .eye .grp[data-field]::before{display:none!important}
   .eye .grp[data-acuity]::before{display:none!important}
 }
@@ -403,22 +403,13 @@
   <p>Rédaction · PDF · Gmail</p>
 </div>
 
-<nav class="form-jump" aria-label="Accès aux sections du formulaire">
-  <a href="#destinataire">Destinataire</a>
-  <a href="#objet">Objet</a>
-  <a href="#patient">Patient</a>
-  <a href="#prescription">Prescription</a>
-  <a href="#modifications">Modifications</a>
-  <a href="#commentaire">Commentaire</a>
-  <a href="#suite">Suite</a>
-</nav>
-
 <details class="help">
   <summary>Envoi Gmail : mode d’emploi</summary>
   <ol>
     <li>Remplissez le formulaire ci-dessous.</li>
-    <li>Cliquez sur <strong>« Copier pour Gmail »</strong>.</li>
-    <li>Dans Gmail, ouvrez un <strong>Nouveau message</strong>, cliquez dans le corps du mail puis <strong>Coller</strong> (Ctrl+V). La mise en page est conservée.</li>
+    <li>Copiez l'objet du mail avec <strong>« Copier l’objet »</strong> et collez-le dans le champ Objet de votre messagerie.</li>
+    <li>Revenez au formulaire et cliquez sur <strong>« Copier pour Gmail »</strong>.</li>
+    <li>Dans votre nouveau message, cliquez dans le corps du mail puis <strong>Coller</strong> (Ctrl+V). La mise en page est conservée.</li>
     <li>Saisissez l'adresse du médecin et envoyez.</li>
   </ol>
 </details>
@@ -447,12 +438,18 @@
 
       <tr class="sect" id="objet"><td colspan="2">Objet</td></tr>
       <tr><td class="obj">Objet de la demande</td><td>
-        <label class="opt"><input type="checkbox" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_controle" aria-label="Compte rendu de contrôle de vision"><span class="txt">Compte rendu de contrôle de vision</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
-        <label class="opt"><input type="checkbox" data-k="o_renouv" aria-label="Compte rendu de renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique)"><span class="txt">Compte rendu de renouvellement exceptionnel<span class="sub">selon art. D.4362-13 du Code de la santé publique, JO du 16/10/2016</span></span></label>
-        <label class="opt"><input type="checkbox" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance</span></label>
+      </td></tr>
+
+      <tr id="mail-subject-row"><td class="obj">Objet du mail</td><td>
+        <div class="mail-subject-line">
+          <span id="mail-subject" aria-live="polite">Sélectionnez un motif de courrier.</span>
+          <button type="button" class="regen" id="copy-subject" onclick="copyMailSubject()" disabled>Copier l’objet</button>
+        </div>
       </td></tr>
 
       <tr class="sect" id="patient"><td colspan="2">Patient</td></tr>
@@ -495,7 +492,7 @@
         <span class="grp" data-acuity="Vision de près"><span class="sep">vp&nbsp;&nbsp;P =</span><input type="text" inputmode="decimal" class="inp-sm" data-k="i_ac_p" aria-label="Acuité de près initiale (Parinaud lu à 40 cm)"><span class="sep">lu à 40 cm</span></span>
       </div></td></tr>
 
-      <tr class="sect" id="modifications"><td colspan="2" id="modifications-title">Modifications demandées</td></tr>
+      <tr class="sect" id="modifications"><td colspan="2" id="modifications-title">Modifications</td></tr>
       <tr><td class="obj">Type d'équipement</td><td>
         <label class="pick"><input type="checkbox" data-k="m_lunettes"> Lunettes</label>
         <label class="pick"><input type="checkbox" data-k="m_lentilles"> Lentilles</label>
@@ -533,17 +530,16 @@
 
       <tr class="sect" id="suite"><td colspan="2">Suite à donner</td></tr>
       <tr><td class="obj">Suite à donner</td><td>
-        <label class="opt"><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours"><span class="txt">Équipement délivré / en cours</span></label>
-        <label class="opt"><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr"><span class="txt">Attente d'approbation du Dr</span></label>
-        <label class="opt"><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV"><span class="txt">Demande de RDV</span></label>
-        <label class="opt" id="suite-nouvelle"><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance"><span class="txt">Nouvelle ordonnance</span></label>
+        <span id="suite-placeholder" role="status">Sélectionnez un motif de courrier.</span>
+        <label class="opt" hidden><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours" disabled><span class="txt">Équipement délivré / en cours</span></label>
+        <label class="opt" hidden><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr" disabled><span class="txt">Attente d'approbation du Dr</span></label>
+        <label class="opt" hidden><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV" disabled><span class="txt">Demande de RDV</span></label>
+        <label class="opt" id="suite-nouvelle" hidden><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance" disabled><span class="txt">Nouvelle ordonnance</span></label>
       </td></tr>
     </table>
 
-    <p class="closing">
-      Dans l'éventualité de recevoir votre autorisation et/ou vos recommandations, je vous prie de recevoir,
-      cher docteur, l'expression de mes respectueuses salutations.
-    </p>
+    <p class="closing" id="print-suite" hidden></p>
+    <p class="closing" id="print-closing">Je reste à votre disposition pour tout complément d'information et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.</p>
     <p class="sign" id="store-sign">Mon magasin</p>
   </div>
 </div>
@@ -716,19 +712,132 @@
   const OBJETS=[
     ['o_modif',"Demande d'autorisation de modification de prescription"],
     ['o_lentilles',"Adaptation lentilles de contact"],
-    ['o_controle',"Contrôle de vision"],
+    ['o_modif_lentilles',"Demande d'autorisation de modification des lentilles de contact"],
     ['o_adapt',"Adaptation de prescription (art. L.4362-10 du Code de la santé publique)"],
-    ['o_renouv',"Renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique)"],
     ['o_nouvelle',"Demande d'établissement d'une nouvelle ordonnance"]
   ];
   let introDirty=false;
   function objetActif(){return OBJETS.find(([k])=>chk(k))?.[0]||'';}
   function correctionTitle(){
-    return 'Modifications demandées';
+    const titles={
+      o_modif:'Adaptation proposée',
+      o_lentilles:'Lentilles adaptées',
+      o_modif_lentilles:'Lentilles proposées',
+      o_adapt:'Correction adaptée',
+      o_nouvelle:'Correction proposée'
+    };
+    return titles[objetActif()]||'Modifications';
   }
-  var CLOSING_1="Cette démarche reste entièrement soumise à votre appréciation ; je me conformerai bien entendu à votre décision. Si vous jugez préférable de revoir votre patient(e) en consultation, je vous remercie de bien vouloir me l'indiquer.";
-  var CLOSING_2="Je vous remercie de votre bienveillante attention et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.";
-  function closingText(){return CLOSING_1;}
+  const SUITE_RULES={
+    o_lentilles:{allowed:['s_equip','s_rdv'],required:null},
+    o_adapt:{allowed:['s_equip','s_rdv'],required:null},
+    o_modif:{allowed:['s_attente','s_nouvelle','s_rdv'],required:'s_attente'},
+    o_modif_lentilles:{allowed:['s_attente','s_nouvelle','s_rdv'],required:'s_attente'},
+    o_nouvelle:{allowed:['s_nouvelle','s_rdv'],required:'s_nouvelle'}
+  };
+  const SUITE_ITEMS=[
+    ['s_equip',"Équipement délivré / en cours"],
+    ['s_attente',"Attente d'approbation du Dr"],
+    ['s_rdv',"Demande de RDV"],
+    ['s_nouvelle',"Nouvelle ordonnance"]
+  ];
+  function suiteRule(){return SUITE_RULES[objetActif()]||{allowed:[],required:null};}
+  function activeSuites(){
+    const rule=suiteRule();
+    const selected=rule.allowed.filter(k=>k===rule.required||chk(k));
+    // Un compte rendu informatif ne cumule pas la délivrance et une demande de consultation.
+    return selected.includes('s_rdv')?selected.filter(k=>k!=='s_equip'):selected;
+  }
+  function suiteSelected(k){return activeSuites().includes(k);}
+  function mailSubject(){
+    const motif=objetActif();
+    if(!motif) return '';
+    // Une demande de nouvelle ordonnance prime sur un simple accord.
+    if(suiteSelected('s_nouvelle')) return "Demande d'établissement d'une nouvelle ordonnance";
+    if(suiteSelected('s_attente')) return "Demande d'accord écrit pour adaptation";
+    if(suiteSelected('s_rdv')) return "Demande de consultation ophtalmologique";
+    if(motif==='o_lentilles') return "Compte rendu d'adaptation de lentilles de contact";
+    if(motif==='o_adapt') return "Compte rendu d'adaptation de prescription";
+    return '';
+  }
+  async function copyMailSubject(){
+    const subject=mailSubject();
+    if(!subject) return;
+    try{
+      await navigator.clipboard.writeText(subject);
+      toast('Objet du mail copié.');
+    }catch(error){
+      const field=document.createElement('textarea');
+      field.value=subject;
+      field.setAttribute('readonly','');
+      field.style.position='fixed';
+      field.style.left='-9999px';
+      const previousFocus=document.activeElement;
+      document.body.appendChild(field);
+      let copied=false;
+      try{
+        field.select();
+        copied=document.execCommand('copy');
+      }catch(fallbackError){
+        copied=false;
+      }finally{
+        field.remove();
+        if(previousFocus&&typeof previousFocus.focus==='function') previousFocus.focus();
+      }
+      toast(copied?'Objet du mail copié.':'Copie impossible. Sélectionnez et copiez manuellement l’objet.',copied);
+    }
+  }
+  function syncSuites(changedKey){
+    const rule=suiteRule();
+    // Pour les comptes rendus, la dernière suite choisie prévaut.
+    if(changedKey==='s_equip'&&chk('s_equip')){
+      const rdv=document.querySelector('[data-k="s_rdv"]');
+      if(rdv) rdv.checked=false;
+    }
+    const selected=activeSuites();
+    SUITE_ITEMS.forEach(([key])=>{
+      const input=document.querySelector('[data-k="'+key+'"]');
+      if(!input) return;
+      const available=rule.allowed.includes(key);
+      const required=key===rule.required;
+      input.checked=selected.includes(key);
+      input.disabled=!available||required;
+      const label=input.closest('label');
+      if(label){
+        label.hidden=!available;
+        if(key==='s_rdv'){
+          const wording=rule.required?"Consultation si nécessaire":"Demande de RDV";
+          label.querySelector('.txt').textContent=wording;
+          input.setAttribute('aria-label',wording);
+        }
+      }
+    });
+    const placeholder=document.getElementById('suite-placeholder');
+    if(placeholder) placeholder.hidden=rule.allowed.length>0;
+  }
+  function suiteParagraphs(){
+    const paragraphs=[];
+    if(suiteSelected('s_equip')) paragraphs.push("Je vous transmets ces éléments afin d'assurer la continuité du suivi visuel de votre patient(e).");
+    if(suiteSelected('s_attente')&&suiteSelected('s_nouvelle')){
+      paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées et d'établir une nouvelle ordonnance tenant compte de ces éléments.");
+    } else {
+      if(suiteSelected('s_attente')) paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées.");
+      if(suiteSelected('s_nouvelle')) paragraphs.push("Si vous estimez cette adaptation appropriée, je vous remercie de bien vouloir établir une nouvelle ordonnance tenant compte des éléments présentés.");
+    }
+    if(suiteSelected('s_rdv')){
+      if(suiteSelected('s_attente')||suiteSelected('s_nouvelle')) paragraphs.push("Si vous estimez qu'une réévaluation en consultation est nécessaire avant de donner suite à cette demande, je vous remercie de bien vouloir me l'indiquer.");
+      else paragraphs.push("Au regard des éléments présentés, il me semblerait préférable que votre patient(e) puisse bénéficier d'une nouvelle consultation ophtalmologique.");
+    }
+    return paragraphs;
+  }
+  function closingText(){
+    if(suiteParagraphs().length) return "Je vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.";
+    const demande=chk('o_modif')||chk('o_modif_lentilles')||chk('o_nouvelle');
+    const formule=demande
+      ? "Je vous remercie par avance de votre retour"
+      : "Je reste à votre disposition pour tout complément d'information";
+    return formule+" et vous prie d'agréer, Docteur, l'expression de mes salutations respectueuses.";
+  }
   function buildIntro(){
     const dr=val('medecin');
     const nom=val('p_nom');
@@ -740,30 +849,54 @@
     if(nom){ pat=' votre patient(e) '+nom; if(ne) pat+=', né(e) le '+ne; pat+='.'; }
     else { pat=' votre patient(e).'; }
 
-    // corps selon objet coché (priorité au premier coché)
+    // Le motif annonce la demande ; la conclusion rappelle volontairement l'action attendue.
     let corps;
     if(chk('o_nouvelle')){
       const civ=val('p_civ');
       const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
-      corps="Après essai en magasin et analyse détaillée des habitudes et besoins visuels de "+patRef+", il semblerait qu'appliquer la prescription en l'état ne suffirait pas à servir au mieux ses intérêts. Depuis la décision du Conseil d'État du 2 mai 2025, l'adaptation lors d'une première délivrance nécessite votre accord écrit préalable (art. L.4362-10 du Code de la santé publique). C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, l'établissement d'une nouvelle ordonnance intégrant l'adaptation détaillée ci-dessous.";
+      corps="Après essai en magasin et analyse détaillée des habitudes et besoins visuels de "+patRef+", il semblerait qu'appliquer la prescription en l'état ne suffirait pas à servir au mieux ses intérêts. ";
+      corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, l'établissement d'une nouvelle ordonnance intégrant l'adaptation détaillée ci-dessous.";
+      corps=corps.trimEnd();
     }
-    else if(chk('o_modif')) corps='Je me permets de vous adresser cette demande concernant'+pat+' Après contrôle, et sous réserve de votre appréciation, je sollicite respectueusement votre autorisation pour la modification de la prescription détaillée ci-dessous.';
+    else if(chk('o_modif_lentilles')){
+      const civ=val('p_civ');
+      const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
+      corps="À la suite des essais réalisés en magasin avec "+patRef+", il semblerait qu'une adaptation des lentilles de contact prescrites soit préférable afin de mieux répondre à ses besoins visuels et à ses conditions de port. ";
+      corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, votre accord écrit pour les modifications détaillées ci-dessous.";
+      corps=corps.trimEnd();
+    }
+    else if(chk('o_modif')){
+      corps='Je me permets de vous adresser cette demande concernant'+pat;
+      corps+=' Après contrôle, et sous réserve de votre appréciation, je sollicite respectueusement votre autorisation pour la modification de la prescription détaillée ci-dessous.';
+    }
     else if(chk('o_lentilles')) corps="Je vous transmets ce compte rendu d'adaptation de lentilles de contact concernant"+pat;
-    else if(chk('o_controle'))  corps='Je vous transmets ce compte rendu de contrôle de vision concernant'+pat;
     else if(chk('o_adapt'))     corps="Je vous transmets ce compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique) concernant"+pat;
-    else if(chk('o_renouv'))    corps='Je vous transmets ce compte rendu de renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique) concernant'+pat;
     else                        corps='Je me permets de vous adresser ce document concernant'+pat;
 
     return tete+'\n'+corps;
   }
 
   function syncCourrier(){
+    const subject=mailSubject();
+    const subjectLabel=document.getElementById('mail-subject');
+    const subjectButton=document.getElementById('copy-subject');
+    if(subjectLabel) subjectLabel.textContent=subject||'Sélectionnez un motif de courrier.';
+    if(subjectButton) subjectButton.disabled=!subject;
     const titre=document.getElementById('modifications-title');
     if(titre) titre.textContent=correctionTitle();
     const printIntro=document.getElementById('print-intro');
     if(printIntro) printIntro.textContent=val('intro');
+    const printSuite=document.getElementById('print-suite');
+    if(printSuite){
+      const paragraphs=suiteParagraphs();
+      printSuite.textContent=paragraphs.join('\n\n');
+      printSuite.hidden=!paragraphs.length;
+    }
+    const printClosing=document.getElementById('print-closing');
+    if(printClosing) printClosing.textContent=closingText();
   }
-  function refreshIntro(){
+  function refreshIntro(changedKey){
+    syncSuites(changedKey);
     const ta=document.querySelector('[data-k="intro"]');
     if(ta&&!introDirty) ta.value=buildIntro();
     syncCourrier();
@@ -789,18 +922,11 @@
     return on.length? on.join(' &nbsp;·&nbsp; ') : '';
   }
   function objetList(){return checkedList(OBJETS);}
-  function closingHtml(){return closingText();}
-  function closingSignature(){return CLOSING_2;}
   function suiteItems(){
-    const items=[
-      ['s_equip',"Équipement délivré / en cours"],
-      ['s_attente',"Attente d'approbation du Dr"],
-      ['s_rdv',"Demande de RDV"],
-      ['s_nouvelle',"Nouvelle ordonnance"]
-    ];
-    return items;
+    return SUITE_ITEMS.filter(([key])=>suiteSelected(key))
+      .map(([key,label])=>[key,key==='s_rdv'&&suiteRule().required?"Consultation si nécessaire":label]);
   }
-  function suiteList(){return checkedList(suiteItems());}
+  function suiteList(){return suiteItems().map(([,label])=>label).join(' &nbsp;·&nbsp; ');}
   function equipLine(p){ return checkedList([[p+'lunettes','Lunettes'],[p+'lentilles','Lentilles']]); }
   function visionLine(p){
     return checkedList([[p+'vl','VL'],[p+'vp','VP'],[p+'vi','Vi'],[p+'prog','Prog'],[p+'vpc','Vp prof. de champ']]);
@@ -877,8 +1003,10 @@
 
     h+='</table>';
 
-    h+='<p style="font-size:12.5px;color:#5A6B7B;font-style:italic;margin:16px 2px 0;line-height:1.55;">'+esc(closingHtml())+'</p>';
-    h+='<p style="font-size:12.5px;color:#5A6B7B;font-style:italic;margin:8px 2px 0;line-height:1.55;">'+esc(closingSignature())+'</p>';
+    suiteParagraphs().forEach(paragraph=>{
+      h+='<p style="font-size:13.5px;color:#1A2A3A;line-height:1.6;margin:16px 2px 0;">'+esc(paragraph)+'</p>';
+    });
+    h+='<p style="font-size:13.5px;color:#1A2A3A;line-height:1.6;margin:16px 2px 0;">'+esc(closingText())+'</p>';
     h+='<p style="font-size:13px;font-weight:700;color:#1A2A3A;margin:10px 2px 0;">'+esc(storeName())+'</p>';
     h+='</div>';
     return h;
@@ -890,7 +1018,7 @@
     return on.length ? on.join(' · ') : '';
   }
   function objetListTxt(){return checkedListTxt(OBJETS);}
-  function suiteListTxt(){return checkedListTxt(suiteItems());}
+  function suiteListTxt(){return suiteItems().map(([,label])=>label).join(' · ');}
   function eyeLineTxt(p,eye){
     const sph=val(p+eye+'_sph'), cyl=val(p+eye+'_cyl'), axe=val(p+eye+'_axe'), add=val(p+eye+'_add');
     if(!sph&&!cyl&&!axe&&!add) return ''; // ligne vide -> masquée
@@ -962,10 +1090,9 @@
     const suite=suiteListTxt();
     if(suite){ l.push('SUITE À DONNER'); l.push('Suite à donner : '+suite); l.push(''); }
 
-    // clôture (déférence + proposition de revoir le patient) + politesse + signature
+    // Suite rédigée et formule de clôture communes au rendu Gmail et PDF.
+    suiteParagraphs().forEach(paragraph=>l.push(paragraph,''));
     l.push(closingText());
-    l.push('');
-    l.push(closingSignature());
     l.push('');
     l.push(storeName());
     return l.join('\n');
@@ -1048,7 +1175,7 @@
   function resetForm(){
     if(!confirm('Effacer toutes les saisies ?')) return;
     document.querySelectorAll('input[type=text]').forEach(i=>i.value='');
-    document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+    document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(c=>c.checked=false);
     document.querySelectorAll('textarea').forEach(t=>t.value='');
     document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
     document.querySelectorAll('.warn-step').forEach(el=>{el.classList.remove('warn-step');el.removeAttribute('title');});
@@ -1068,10 +1195,20 @@
       ta.addEventListener('input', ()=>{ introDirty=true; syncCourrier(); });
     }
     // régénère l'intro quand les champs clés changent (si non édité manuellement)
-    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_controle','o_adapt','o_renouv','o_nouvelle']
+    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_modif_lentilles','o_adapt','o_nouvelle','s_equip','s_attente','s_rdv','s_nouvelle']
       .forEach(k=>{
         const e=document.querySelector('[data-k="'+k+'"]');
-        if(e){ const ev = (e.tagName==='SELECT' || e.type==='checkbox') ? 'change' : 'input'; e.addEventListener(ev, refreshIntro); }
+        if(e){
+          const ev = (e.tagName==='SELECT' || e.type==='checkbox' || e.type==='radio') ? 'change' : 'input';
+          e.addEventListener(ev, ()=>{
+            if(k.startsWith('o_')){
+              // Changer de motif invalide les suites de l'ancien courrier et son introduction.
+              SUITE_ITEMS.forEach(([key])=>{const input=document.querySelector('[data-k="'+key+'"]');if(input) input.checked=false;});
+              introDirty=false;
+            }
+            refreshIntro(k);
+          });
+        }
       });
     refreshIntro();
 
@@ -1107,11 +1244,11 @@
     if(e.key!=='Enter' || e.isComposing) return;
     var el=e.target;
     if(!el) return;
-    var isField = el.tagName==='SELECT' || (el.tagName==='INPUT' && (el.type==='text' || el.type==='checkbox'));
+    var isField = el.tagName==='SELECT' || (el.tagName==='INPUT' && (el.type==='text' || el.type==='checkbox' || el.type==='radio'));
     if(!isField) return;                                    // textarea, boutons… : comportement natif
     e.preventDefault();                                     // évite toute soumission implicite
     var fields=Array.prototype.slice.call(
-      document.querySelectorAll('input[type="text"], input[type="checkbox"], select'))
+      document.querySelectorAll('input[type="text"], input[type="checkbox"], input[type="radio"], select'))
       .filter(function(f){ return !f.disabled && f.offsetParent!==null; });
     var i=fields.indexOf(el);
     if(i>-1 && i+1<fields.length){ fields[i+1].focus(); }
@@ -1123,19 +1260,6 @@
      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)){
     document.body.classList.add('is-ios');
   }
-</script>
-
-<script>
-  /* Navigation de section sans ajout d'historique.
-     Sur Android, le geste Retour continue de quitter l'outil directement. */
-  document.querySelector('.form-jump').addEventListener('click', function(e){
-    const lien=e.target.closest('a[href^="#"]');
-    if(!lien) return;
-    const cible=document.getElementById(lien.getAttribute('href').slice(1));
-    if(!cible) return;
-    e.preventDefault();
-    cible.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
 </script>
 
 <!-- Compteur de visites GoatCounter : chemin de la page uniquement, sans cookie,
