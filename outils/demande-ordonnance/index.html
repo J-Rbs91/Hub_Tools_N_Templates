@@ -435,11 +435,11 @@
 
       <tr class="sect" id="objet"><td colspan="2">Objet</td></tr>
       <tr><td class="obj">Objet de la demande</td><td>
-        <label class="opt"><input type="checkbox" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
-        <label class="opt"><input type="checkbox" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
+        <label class="opt"><input type="radio" name="motif-courrier" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
       </td></tr>
 
       <tr class="sect" id="patient"><td colspan="2">Patient</td></tr>
@@ -520,10 +520,11 @@
 
       <tr class="sect" id="suite"><td colspan="2">Suite à donner</td></tr>
       <tr><td class="obj">Suite à donner</td><td>
-        <label class="opt is-disabled"><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours" disabled><span class="txt">Équipement délivré / en cours</span></label>
-        <label class="opt"><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr"><span class="txt">Attente d'approbation du Dr</span></label>
-        <label class="opt"><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV"><span class="txt">Demande de RDV</span></label>
-        <label class="opt" id="suite-nouvelle"><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance"><span class="txt">Nouvelle ordonnance</span></label>
+        <span id="suite-placeholder" role="status">Sélectionnez un motif de courrier.</span>
+        <label class="opt" hidden><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours" disabled><span class="txt">Équipement délivré / en cours</span></label>
+        <label class="opt" hidden><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr" disabled><span class="txt">Attente d'approbation du Dr</span></label>
+        <label class="opt" hidden><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV" disabled><span class="txt">Demande de RDV</span></label>
+        <label class="opt" id="suite-nouvelle" hidden><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance" disabled><span class="txt">Nouvelle ordonnance</span></label>
       </td></tr>
     </table>
 
@@ -710,30 +711,61 @@
   function correctionTitle(){
     return 'Modifications demandées';
   }
-  function canReportEquipment(){
-    const compteRendu=chk('o_adapt')||chk('o_lentilles');
-    const demande=chk('o_modif')||chk('o_modif_lentilles')||chk('o_nouvelle');
-    const actionAttendue=chk('s_attente')||chk('s_rdv')||chk('s_nouvelle');
-    return compteRendu&&!demande&&!actionAttendue;
+  const SUITE_RULES={
+    o_lentilles:{allowed:['s_equip','s_rdv'],required:null},
+    o_adapt:{allowed:['s_equip','s_rdv'],required:null},
+    o_modif:{allowed:['s_attente','s_nouvelle','s_rdv'],required:'s_attente'},
+    o_modif_lentilles:{allowed:['s_attente','s_nouvelle','s_rdv'],required:'s_attente'},
+    o_nouvelle:{allowed:['s_nouvelle','s_rdv'],required:'s_nouvelle'}
+  };
+  const SUITE_ITEMS=[
+    ['s_equip',"Équipement délivré / en cours"],
+    ['s_attente',"Attente d'approbation du Dr"],
+    ['s_rdv',"Demande de RDV"],
+    ['s_nouvelle',"Nouvelle ordonnance"]
+  ];
+  function suiteRule(){return SUITE_RULES[objetActif()]||{allowed:[],required:null};}
+  function activeSuites(){
+    const rule=suiteRule();
+    const selected=rule.allowed.filter(k=>k===rule.required||chk(k));
+    // Un compte rendu informatif ne cumule pas la délivrance et une demande de consultation.
+    return selected.includes('s_rdv')?selected.filter(k=>k!=='s_equip'):selected;
   }
-  function syncEquipmentSuite(){
-    const input=document.querySelector('[data-k="s_equip"]');
-    if(!input) return;
-    input.disabled=!canReportEquipment();
-    if(input.disabled) input.checked=false;
-    const label=input.closest('label');
-    if(label) label.classList.toggle('is-disabled',input.disabled);
+  function suiteSelected(k){return activeSuites().includes(k);}
+  function syncSuites(changedKey){
+    const rule=suiteRule();
+    // Pour les comptes rendus, la dernière suite choisie prévaut.
+    if(changedKey==='s_equip'&&chk('s_equip')){
+      const rdv=document.querySelector('[data-k="s_rdv"]');
+      if(rdv) rdv.checked=false;
+    }
+    const selected=activeSuites();
+    SUITE_ITEMS.forEach(([key])=>{
+      const input=document.querySelector('[data-k="'+key+'"]');
+      if(!input) return;
+      const available=rule.allowed.includes(key);
+      const required=key===rule.required;
+      input.checked=selected.includes(key);
+      input.disabled=!available||required;
+      const label=input.closest('label');
+      if(label) label.hidden=!available;
+    });
+    const placeholder=document.getElementById('suite-placeholder');
+    if(placeholder) placeholder.hidden=rule.allowed.length>0;
   }
   function suiteParagraphs(){
     const paragraphs=[];
-    if(canReportEquipment()&&chk('s_equip')) paragraphs.push("Je vous transmets ces éléments afin d'assurer la continuité du suivi visuel de votre patient(e).");
-    if(chk('s_attente')&&chk('s_nouvelle')){
+    if(suiteSelected('s_equip')) paragraphs.push("Je vous transmets ces éléments afin d'assurer la continuité du suivi visuel de votre patient(e).");
+    if(suiteSelected('s_attente')&&suiteSelected('s_nouvelle')){
       paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées et d'établir une nouvelle ordonnance tenant compte de ces éléments.");
     } else {
-      if(chk('s_attente')) paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées.");
-      if(chk('s_nouvelle')) paragraphs.push("Si vous estimez cette adaptation appropriée, je vous remercie de bien vouloir établir une nouvelle ordonnance tenant compte des éléments présentés.");
+      if(suiteSelected('s_attente')) paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées.");
+      if(suiteSelected('s_nouvelle')) paragraphs.push("Si vous estimez cette adaptation appropriée, je vous remercie de bien vouloir établir une nouvelle ordonnance tenant compte des éléments présentés.");
     }
-    if(chk('s_rdv')) paragraphs.push("Au regard des éléments présentés, il me semblerait préférable que votre patient(e) puisse bénéficier d'une nouvelle consultation ophtalmologique.");
+    if(suiteSelected('s_rdv')){
+      if(suiteSelected('s_attente')||suiteSelected('s_nouvelle')) paragraphs.push("Si vous estimez qu'une réévaluation en consultation est nécessaire avant de donner suite à cette demande, je vous remercie de bien vouloir me l'indiquer.");
+      else paragraphs.push("Au regard des éléments présentés, il me semblerait préférable que votre patient(e) puisse bénéficier d'une nouvelle consultation ophtalmologique.");
+    }
     return paragraphs;
   }
   function closingText(){
@@ -760,20 +792,20 @@
     if(chk('o_nouvelle')){
       const civ=val('p_civ');
       const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
-      corps="Après essai en magasin et analyse détaillée des habitudes et besoins visuels de "+patRef+", il semblerait qu'appliquer la prescription en l'état ne suffirait pas à servir au mieux ses intérêts. Depuis la décision du Conseil d'État du 2 mai 2025, l'adaptation lors d'une première délivrance nécessite votre accord écrit préalable (art. L.4362-10 du Code de la santé publique). ";
-      if(!chk('s_nouvelle')) corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, l'établissement d'une nouvelle ordonnance intégrant l'adaptation détaillée ci-dessous.";
+      corps="Après essai en magasin et analyse détaillée des habitudes et besoins visuels de "+patRef+", il semblerait qu'appliquer la prescription en l'état ne suffirait pas à servir au mieux ses intérêts. ";
+      if(!suiteSelected('s_nouvelle')) corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, l'établissement d'une nouvelle ordonnance intégrant l'adaptation détaillée ci-dessous.";
       corps=corps.trimEnd();
     }
     else if(chk('o_modif_lentilles')){
       const civ=val('p_civ');
       const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
       corps="À la suite des essais réalisés en magasin avec "+patRef+", il semblerait qu'une adaptation des lentilles de contact prescrites soit préférable afin de mieux répondre à ses besoins visuels et à ses conditions de port. ";
-      if(!chk('s_attente')&&!chk('s_nouvelle')) corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, votre accord écrit pour les modifications détaillées ci-dessous.";
+      if(!suiteSelected('s_attente')&&!suiteSelected('s_nouvelle')) corps+="C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, votre accord écrit pour les modifications détaillées ci-dessous.";
       corps=corps.trimEnd();
     }
     else if(chk('o_modif')){
       corps='Je me permets de vous adresser cette demande concernant'+pat;
-      if(chk('s_attente')||chk('s_nouvelle')) corps+=" À la suite du contrôle réalisé en magasin, je vous transmets les modifications de prescription proposées.";
+      if(suiteSelected('s_attente')||suiteSelected('s_nouvelle')) corps+=" À la suite du contrôle réalisé en magasin, je vous transmets les modifications de prescription proposées.";
       else corps+=' Après contrôle, et sous réserve de votre appréciation, je sollicite respectueusement votre autorisation pour la modification de la prescription détaillée ci-dessous.';
     }
     else if(chk('o_lentilles')) corps="Je vous transmets ce compte rendu d'adaptation de lentilles de contact concernant"+pat;
@@ -797,8 +829,8 @@
     const printClosing=document.getElementById('print-closing');
     if(printClosing) printClosing.textContent=closingText();
   }
-  function refreshIntro(){
-    syncEquipmentSuite();
+  function refreshIntro(changedKey){
+    syncSuites(changedKey);
     const ta=document.querySelector('[data-k="intro"]');
     if(ta&&!introDirty) ta.value=buildIntro();
     syncCourrier();
@@ -824,16 +856,8 @@
     return on.length? on.join(' &nbsp;·&nbsp; ') : '';
   }
   function objetList(){return checkedList(OBJETS);}
-  function suiteItems(){
-    const items=[
-      ['s_equip',"Équipement délivré / en cours"],
-      ['s_attente',"Attente d'approbation du Dr"],
-      ['s_rdv',"Demande de RDV"],
-      ['s_nouvelle',"Nouvelle ordonnance"]
-    ];
-    return items.filter(([key])=>key!=='s_equip'||canReportEquipment());
-  }
-  function suiteList(){return checkedList(suiteItems());}
+  function suiteItems(){return SUITE_ITEMS.filter(([key])=>suiteSelected(key));}
+  function suiteList(){return suiteItems().map(([,label])=>label).join(' &nbsp;·&nbsp; ');}
   function equipLine(p){ return checkedList([[p+'lunettes','Lunettes'],[p+'lentilles','Lentilles']]); }
   function visionLine(p){
     return checkedList([[p+'vl','VL'],[p+'vp','VP'],[p+'vi','Vi'],[p+'prog','Prog'],[p+'vpc','Vp prof. de champ']]);
@@ -925,7 +949,7 @@
     return on.length ? on.join(' · ') : '';
   }
   function objetListTxt(){return checkedListTxt(OBJETS);}
-  function suiteListTxt(){return checkedListTxt(suiteItems());}
+  function suiteListTxt(){return suiteItems().map(([,label])=>label).join(' · ');}
   function eyeLineTxt(p,eye){
     const sph=val(p+eye+'_sph'), cyl=val(p+eye+'_cyl'), axe=val(p+eye+'_axe'), add=val(p+eye+'_add');
     if(!sph&&!cyl&&!axe&&!add) return ''; // ligne vide -> masquée
@@ -1082,7 +1106,7 @@
   function resetForm(){
     if(!confirm('Effacer toutes les saisies ?')) return;
     document.querySelectorAll('input[type=text]').forEach(i=>i.value='');
-    document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+    document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(c=>c.checked=false);
     document.querySelectorAll('textarea').forEach(t=>t.value='');
     document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
     document.querySelectorAll('.warn-step').forEach(el=>{el.classList.remove('warn-step');el.removeAttribute('title');});
@@ -1105,7 +1129,17 @@
     ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_modif_lentilles','o_adapt','o_nouvelle','s_equip','s_attente','s_rdv','s_nouvelle']
       .forEach(k=>{
         const e=document.querySelector('[data-k="'+k+'"]');
-        if(e){ const ev = (e.tagName==='SELECT' || e.type==='checkbox') ? 'change' : 'input'; e.addEventListener(ev, refreshIntro); }
+        if(e){
+          const ev = (e.tagName==='SELECT' || e.type==='checkbox' || e.type==='radio') ? 'change' : 'input';
+          e.addEventListener(ev, ()=>{
+            if(k.startsWith('o_')){
+              // Changer de motif invalide les suites de l'ancien courrier et son introduction.
+              SUITE_ITEMS.forEach(([key])=>{const input=document.querySelector('[data-k="'+key+'"]');if(input) input.checked=false;});
+              introDirty=false;
+            }
+            refreshIntro(k);
+          });
+        }
       });
     refreshIntro();
 
@@ -1141,11 +1175,11 @@
     if(e.key!=='Enter' || e.isComposing) return;
     var el=e.target;
     if(!el) return;
-    var isField = el.tagName==='SELECT' || (el.tagName==='INPUT' && (el.type==='text' || el.type==='checkbox'));
+    var isField = el.tagName==='SELECT' || (el.tagName==='INPUT' && (el.type==='text' || el.type==='checkbox' || el.type==='radio'));
     if(!isField) return;                                    // textarea, boutons… : comportement natif
     e.preventDefault();                                     // évite toute soumission implicite
     var fields=Array.prototype.slice.call(
-      document.querySelectorAll('input[type="text"], input[type="checkbox"], select'))
+      document.querySelectorAll('input[type="text"], input[type="checkbox"], input[type="radio"], select'))
       .filter(function(f){ return !f.disabled && f.offsetParent!==null; });
     var i=fields.indexOf(el);
     if(i>-1 && i+1<fields.length){ fields[i+1].focus(); }
