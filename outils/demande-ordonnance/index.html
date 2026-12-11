@@ -481,7 +481,7 @@
         <span class="grp" data-acuity="Vision de près"><span class="sep">vp&nbsp;&nbsp;P =</span><input type="text" inputmode="decimal" class="inp-sm" data-k="i_ac_p" aria-label="Acuité de près initiale (Parinaud lu à 40 cm)"><span class="sep">lu à 40 cm</span></span>
       </div></td></tr>
 
-      <tr class="sect" id="modifications"><td colspan="2" id="modifications-title">Modifications demandées</td></tr>
+      <tr class="sect" id="modifications"><td colspan="2" id="modifications-title">Modifications</td></tr>
       <tr><td class="obj">Type d'équipement</td><td>
         <label class="pick"><input type="checkbox" data-k="m_lunettes"> Lunettes</label>
         <label class="pick"><input type="checkbox" data-k="m_lentilles"> Lentilles</label>
@@ -708,7 +708,14 @@
   let introDirty=false;
   function objetActif(){return OBJETS.find(([k])=>chk(k))?.[0]||'';}
   function correctionTitle(){
-    return 'Modifications demandées';
+    const titles={
+      o_modif:'Adaptation proposée',
+      o_lentilles:'Lentilles adaptées',
+      o_modif_lentilles:'Lentilles proposées',
+      o_adapt:'Correction adaptée',
+      o_nouvelle:'Correction proposée'
+    };
+    return titles[objetActif()]||'Modifications';
   }
   const SUITE_RULES={
     o_lentilles:{allowed:['s_equip','s_rdv'],required:null},
