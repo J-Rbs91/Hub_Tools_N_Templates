@@ -249,6 +249,7 @@
     #introRow textarea{display:none!important}
     #introRow .intro-print{display:block!important;white-space:pre-line;padding:7px 11px;line-height:1.5;font-size:var(--fs-label)}
     #print-closing{white-space:pre-line}
+    #suite-placeholder{display:none!important}
     tr,.pgrid,.pf,.sheet{break-inside:avoid}
   }
 
@@ -316,8 +317,6 @@
   .opt{display:flex;gap:11px;align-items:flex-start;padding:10px 8px;margin:0;border-bottom:1px solid #ecede7;cursor:pointer}
   .opt:last-child{border-bottom:0}
   .opt:hover{background:#f3f5ef}
-  .opt.is-disabled,.opt.is-disabled:hover{color:var(--grey);background:transparent;cursor:default}
-  .opt.is-disabled input{cursor:default}
   .opt input{width:18px;height:18px;margin-top:1px;accent-color:var(--blue)}
   .opt .txt{font-size:13px;line-height:1.5}
   .opt .sub{font-style:normal;font-size:11px;line-height:1.5;margin-top:3px}
@@ -748,7 +747,14 @@
       input.checked=selected.includes(key);
       input.disabled=!available||required;
       const label=input.closest('label');
-      if(label) label.hidden=!available;
+      if(label){
+        label.hidden=!available;
+        if(key==='s_rdv'){
+          const wording=rule.required?"Consultation si nécessaire":"Demande de RDV";
+          label.querySelector('.txt').textContent=wording;
+          input.setAttribute('aria-label',wording);
+        }
+      }
     });
     const placeholder=document.getElementById('suite-placeholder');
     if(placeholder) placeholder.hidden=rule.allowed.length>0;
@@ -856,7 +862,10 @@
     return on.length? on.join(' &nbsp;·&nbsp; ') : '';
   }
   function objetList(){return checkedList(OBJETS);}
-  function suiteItems(){return SUITE_ITEMS.filter(([key])=>suiteSelected(key));}
+  function suiteItems(){
+    return SUITE_ITEMS.filter(([key])=>suiteSelected(key))
+      .map(([key,label])=>[key,key==='s_rdv'&&suiteRule().required?"Consultation si nécessaire":label]);
+  }
   function suiteList(){return suiteItems().map(([,label])=>label).join(' &nbsp;·&nbsp; ');}
   function equipLine(p){ return checkedList([[p+'lunettes','Lunettes'],[p+'lentilles','Lentilles']]); }
   function visionLine(p){
