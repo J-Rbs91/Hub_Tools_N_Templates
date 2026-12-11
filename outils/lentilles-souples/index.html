@@ -65,7 +65,7 @@
     <nav class="onglets" role="tablist" aria-label="Modules de calcul">
       <button type="button" role="tab" id="ong-a" aria-controls="bloc-a" aria-selected="true">Lunettes vers lentille</button>
       <button type="button" role="tab" id="ong-b" aria-controls="bloc-b" aria-selected="false" tabindex="-1">Surréfraction</button>
-      <button type="button" role="tab" id="ong-c" aria-controls="bloc-c" aria-selected="false" tabindex="-1">Recherche catalogue</button>
+      <button type="button" role="tab" id="ong-c" aria-controls="bloc-c" aria-selected="false" tabindex="-1" disabled aria-disabled="true">Recherche catalogue (prochainement)</button>
     </nav>
 
     <!-- ══════════════ MODULE 1 ══════════════ -->
@@ -277,7 +277,7 @@
     </section>
 
     <!-- ══════════════ MODULE 3 ══════════════ -->
-    <section class="bloc" id="bloc-c" role="tabpanel" aria-labelledby="ong-c" tabindex="0" hidden>
+    <section class="bloc" id="bloc-c" role="tabpanel" aria-labelledby="ong-c" tabindex="-1" hidden inert>
       <h2>Recherche catalogue</h2>
       <p class="aide-saisie" id="c-aide"><span class="req" aria-hidden="true">*</span> Sphère cible requise. Valeurs calculées reprises automatiquement, puis modifiables.</p>
 
@@ -287,7 +287,7 @@
 
       <div class="provenance" id="c-provenance" hidden>
         <span class="provenance-texte" id="c-provenance-texte"></span>
-        <button type="button" class="btn-second" id="c-vider">Vider les cibles</button>
+        <button type="button" class="btn-second" id="c-vider" disabled>Vider les cibles</button>
       </div>
 
       <div class="oeils">
@@ -296,15 +296,15 @@
         <div class="grille-champs">
           <div class="champ">
             <label for="c-od-sph">Sphère cible (D) <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" inputmode="decimal" id="c-od-sph" placeholder="ex. -3,00" aria-label="OD sphère cible fabrication">
+            <input type="text" inputmode="decimal" id="c-od-sph" placeholder="ex. -3,00" aria-label="OD sphère cible fabrication" disabled>
           </div>
           <div class="champ">
             <label for="c-od-cyl">Cylindre cible (D)</label>
-            <input type="text" inputmode="decimal" id="c-od-cyl" placeholder="ex. -0,75" aria-label="OD cylindre cible fabrication">
+            <input type="text" inputmode="decimal" id="c-od-cyl" placeholder="ex. -0,75" aria-label="OD cylindre cible fabrication" disabled>
           </div>
           <div class="champ">
             <label for="c-od-axe">Axe cible (°)</label>
-            <input type="text" inputmode="numeric" id="c-od-axe" placeholder="si cyl ≠ 0" aria-label="OD axe cible fabrication">
+            <input type="text" inputmode="numeric" id="c-od-axe" placeholder="si cyl ≠ 0" aria-label="OD axe cible fabrication" disabled>
           </div>
         </div>
         <div class="sortie" id="c-od-out" role="status" aria-live="polite"></div>
@@ -315,22 +315,22 @@
         <div class="grille-champs">
           <div class="champ">
             <label for="c-og-sph">Sphère cible (D) <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" inputmode="decimal" id="c-og-sph" placeholder="ex. -3,00" aria-label="OG sphère cible fabrication">
+            <input type="text" inputmode="decimal" id="c-og-sph" placeholder="ex. -3,00" aria-label="OG sphère cible fabrication" disabled>
           </div>
           <div class="champ">
             <label for="c-og-cyl">Cylindre cible (D)</label>
-            <input type="text" inputmode="decimal" id="c-og-cyl" placeholder="ex. -0,75" aria-label="OG cylindre cible fabrication">
+            <input type="text" inputmode="decimal" id="c-og-cyl" placeholder="ex. -0,75" aria-label="OG cylindre cible fabrication" disabled>
           </div>
           <div class="champ">
             <label for="c-og-axe">Axe cible (°)</label>
-            <input type="text" inputmode="numeric" id="c-og-axe" placeholder="si cyl ≠ 0" aria-label="OG axe cible fabrication">
+            <input type="text" inputmode="numeric" id="c-og-axe" placeholder="si cyl ≠ 0" aria-label="OG axe cible fabrication" disabled>
           </div>
         </div>
         <div class="sortie" id="c-og-out" role="status" aria-live="polite"></div>
       </div>
       </div>
 
-      <button type="button" class="action" id="c-chercher">Chercher les paramètres fabricant disponibles</button>
+      <button type="button" class="action" id="c-chercher" disabled>Chercher les paramètres fabricant disponibles</button>
       <div class="suite" id="c-suite" role="status" aria-live="polite" hidden></div>
     </section>
   </div>
@@ -706,6 +706,11 @@
     cible.focus();
   }
 
+  function catalogueDisponible() {
+    var onglet = document.getElementById('ong-c');
+    return !!onglet && !onglet.disabled;
+  }
+
   function rendreSuite(suiteId, texte, actions) {
     var suite = document.getElementById(suiteId);
     vider(suite);
@@ -715,7 +720,8 @@
     (actions || []).forEach(function (a) {
       var b = el('button', { class: 'btn-second', text: a.texte });
       b.type = 'button';
-      b.addEventListener('click', a.action);
+      b.disabled = !!a.disabled;
+      if (!b.disabled) { b.addEventListener('click', a.action); }
       suite.appendChild(b);
     });
   }
@@ -780,7 +786,7 @@
   }
 
   function prefillC(oeil, cible, source) {
-    if (!cible) { return; }
+    if (!catalogueDisponible() || !cible) { return; }
     document.getElementById('c-' + oeil + '-sph').value = nombreSaisie(cible.sph);
     document.getElementById('c-' + oeil + '-cyl').value = nombreSaisie(cible.cyl);
     document.getElementById('c-' + oeil + '-axe').value = (cible.axe === null || cible.axe === undefined) ? '' : String(cible.axe);
@@ -879,8 +885,9 @@
       succes: function (yeux) { return 'Correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
       vide: "Aucun oeil renseigné : saisissez au moins une sphère, puis relancez le calcul.",
     }, {
-      texte: 'Chercher ces cibles au catalogue',
-      action: function () { activerOngletParId('ong-c'); chercherC(); },
+      texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',
+      disabled: !catalogueDisponible(),
+      action: function () { if (catalogueDisponible()) { activerOngletParId('ong-c'); chercherC(); } },
     });
   }
 
@@ -1008,8 +1015,9 @@
       succes: function (yeux) { return 'Nouvelle correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
       vide: "Aucune lentille portée renseignée : saisissez au moins sa sphère, puis relancez le calcul.",
     }, {
-      texte: 'Chercher ces cibles au catalogue',
-      action: function () { activerOngletParId('ong-c'); chercherC(); },
+      texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',
+      disabled: !catalogueDisponible(),
+      action: function () { if (catalogueDisponible()) { activerOngletParId('ong-c'); chercherC(); } },
     });
   }
 
@@ -1090,6 +1098,7 @@
   }
 
   function chercherC() {
+    if (!catalogueDisponible()) { return; }
     var catalogueDemo = window.LentillesCatalogueDemo.catalogueDemo;
     var erreursCatalogue = window.LentillesCatalogue.validerCatalogue(catalogueDemo);
     renderErreursCatalogue(erreursCatalogue);
@@ -1202,7 +1211,9 @@
   /* ── Validation du catalogue au chargement : si le catalogue livré était
      invalide, l'interruption de la recherche (et non une valeur devinée)
      doit être visible sans même appuyer sur « Chercher ». ── */
-  renderErreursCatalogue(window.LentillesCatalogue.validerCatalogue(window.LentillesCatalogueDemo.catalogueDemo));
+  if (catalogueDisponible()) {
+    renderErreursCatalogue(window.LentillesCatalogue.validerCatalogue(window.LentillesCatalogueDemo.catalogueDemo));
+  }
 
   document.getElementById('hdr-sub').textContent = storeName() + ', aide au calcul et à la sélection de paramètres';
 
@@ -1219,8 +1230,10 @@
      gestes retour pour sortir de l'outil. */
   (function () {
     var onglets = [].slice.call(document.querySelectorAll('.onglets [role="tab"]'));
+    var disponibles = onglets.filter(function (onglet) { return !onglet.disabled; });
 
     function activer(onglet, donnerLeFocus) {
+      if (!onglet || onglet.disabled) { return; }
       onglets.forEach(function (autre) {
         var actif = autre === onglet;
         autre.setAttribute('aria-selected', actif ? 'true' : 'false');
@@ -1230,13 +1243,13 @@
       if (donnerLeFocus) { onglet.focus(); }
     }
 
-    onglets.forEach(function (onglet, i) {
+    disponibles.forEach(function (onglet, i) {
       onglet.addEventListener('click', function () { activer(onglet, false); });
       onglet.addEventListener('keydown', function (evenement) {
-        var pas = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: onglets.length - 1 - i }[evenement.key];
+        var pas = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: disponibles.length - 1 - i }[evenement.key];
         if (pas === undefined) { return; }
         evenement.preventDefault();
-        activer(onglets[(i + pas + onglets.length) % onglets.length], true);
+        activer(disponibles[(i + pas + disponibles.length) % disponibles.length], true);
       });
     });
 
@@ -1246,7 +1259,7 @@
        l'ecran. */
     activerOngletParId = function (id) {
       var onglet = document.getElementById(id);
-      if (!onglet) { return; }
+      if (!onglet || onglet.disabled) { return; }
       activer(onglet, false);
       var panneau = document.getElementById(onglet.getAttribute('aria-controls'));
       if (!panneau) { return; }
