@@ -249,7 +249,7 @@
     #introRow textarea{display:none!important}
     #introRow .intro-print{display:block!important;white-space:pre-line;padding:7px 11px;line-height:1.5;font-size:var(--fs-label)}
     #print-closing{white-space:pre-line}
-    #suite-placeholder{display:none!important}
+    #suite-placeholder,#mail-subject-row{display:none!important}
     tr,.pgrid,.pf,.sheet{break-inside:avoid}
   }
 
@@ -307,6 +307,9 @@
   .sect-act .lbl{color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
   .regen{color:var(--blue-d);border-color:#b9c7ba;border-radius:4px;background:transparent;padding:7px 10px;font-size:11px}
   .regen:hover{background:var(--blue-d);color:#fff}
+  .mail-subject-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  #mail-subject{flex:1 1 190px;overflow-wrap:anywhere;line-height:1.5;color:var(--ink);font-weight:600;user-select:text}
+  #copy-subject:disabled{opacity:.5;cursor:default}
   .body>table tr#introRow{border-top:1px solid var(--line)}
   .body>table tr#introRow>td{padding:12px 16px!important}
   input[type=text],select.p-civ{min-height:38px;border:1px solid #bdc8be;border-radius:4px;background:#fff;padding:7px 10px;font-size:14px;color:var(--ink)}
@@ -404,8 +407,9 @@
   <summary>Envoi Gmail : mode d’emploi</summary>
   <ol>
     <li>Remplissez le formulaire ci-dessous.</li>
-    <li>Cliquez sur <strong>« Copier pour Gmail »</strong>.</li>
-    <li>Dans Gmail, ouvrez un <strong>Nouveau message</strong>, cliquez dans le corps du mail puis <strong>Coller</strong> (Ctrl+V). La mise en page est conservée.</li>
+    <li>Copiez l'objet du mail avec <strong>« Copier l’objet »</strong> et collez-le dans le champ Objet de votre messagerie.</li>
+    <li>Revenez au formulaire et cliquez sur <strong>« Copier pour Gmail »</strong>.</li>
+    <li>Dans votre nouveau message, cliquez dans le corps du mail puis <strong>Coller</strong> (Ctrl+V). La mise en page est conservée.</li>
     <li>Saisissez l'adresse du médecin et envoyez.</li>
   </ol>
 </details>
@@ -439,6 +443,13 @@
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
+      </td></tr>
+
+      <tr id="mail-subject-row"><td class="obj">Objet du mail</td><td>
+        <div class="mail-subject-line">
+          <span id="mail-subject" aria-live="polite">Sélectionnez un motif de courrier.</span>
+          <button type="button" class="regen" id="copy-subject" onclick="copyMailSubject()" disabled>Copier l’objet</button>
+        </div>
       </td></tr>
 
       <tr class="sect" id="patient"><td colspan="2">Patient</td></tr>
@@ -738,6 +749,44 @@
     return selected.includes('s_rdv')?selected.filter(k=>k!=='s_equip'):selected;
   }
   function suiteSelected(k){return activeSuites().includes(k);}
+  function mailSubject(){
+    const motif=objetActif();
+    if(!motif) return '';
+    // Une demande de nouvelle ordonnance prime sur un simple accord.
+    if(suiteSelected('s_nouvelle')) return "Demande d'établissement d'une nouvelle ordonnance";
+    if(suiteSelected('s_attente')) return "Demande d'accord écrit pour adaptation";
+    if(suiteSelected('s_rdv')) return "Demande de consultation ophtalmologique";
+    if(motif==='o_lentilles') return "Compte rendu d'adaptation de lentilles de contact";
+    if(motif==='o_adapt') return "Compte rendu d'adaptation de prescription";
+    return '';
+  }
+  async function copyMailSubject(){
+    const subject=mailSubject();
+    if(!subject) return;
+    try{
+      await navigator.clipboard.writeText(subject);
+      toast('Objet du mail copié.');
+    }catch(error){
+      const field=document.createElement('textarea');
+      field.value=subject;
+      field.setAttribute('readonly','');
+      field.style.position='fixed';
+      field.style.left='-9999px';
+      const previousFocus=document.activeElement;
+      document.body.appendChild(field);
+      let copied=false;
+      try{
+        field.select();
+        copied=document.execCommand('copy');
+      }catch(fallbackError){
+        copied=false;
+      }finally{
+        field.remove();
+        if(previousFocus&&typeof previousFocus.focus==='function') previousFocus.focus();
+      }
+      toast(copied?'Objet du mail copié.':'Copie impossible. Sélectionnez et copiez manuellement l’objet.',copied);
+    }
+  }
   function syncSuites(changedKey){
     const rule=suiteRule();
     // Pour les comptes rendus, la dernière suite choisie prévaut.
@@ -829,6 +878,11 @@
   }
 
   function syncCourrier(){
+    const subject=mailSubject();
+    const subjectLabel=document.getElementById('mail-subject');
+    const subjectButton=document.getElementById('copy-subject');
+    if(subjectLabel) subjectLabel.textContent=subject||'Sélectionnez un motif de courrier.';
+    if(subjectButton) subjectButton.disabled=!subject;
     const titre=document.getElementById('modifications-title');
     if(titre) titre.textContent=correctionTitle();
     const printIntro=document.getElementById('print-intro');
