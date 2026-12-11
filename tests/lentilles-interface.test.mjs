@@ -104,3 +104,24 @@ test('statuts, avertissements, mobile et mouvement réduit préservés', () => {
   assert.match(css, /html\.deverrouille #outil\s*\{\s*display:\s*block/);
   assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 });
+
+test('la recherche catalogue est indisponible sur tous les parcours de l’interface', () => {
+  const tab = html.match(/<button[^>]*id="ong-c"[^>]*>[^<]*<\/button>/);
+  assert.ok(tab);
+  assert.match(tab[0], /\bdisabled\b/);
+  assert.match(tab[0], /aria-disabled="true"/);
+  assert.match(tab[0], /Recherche catalogue \(prochainement\)/);
+  assert.match(html, /id="bloc-c"[^>]*\bhidden\s+inert\b/);
+  for (const id of ['a-calculer', 'b-calculer']) {
+    assert.doesNotMatch(html.match(new RegExp('<button[^>]*id="' + id + '"[^>]*>'))[0], /\bdisabled\b/);
+  }
+  for (const id of ['c-chercher', 'c-vider', 'c-od-sph', 'c-od-cyl', 'c-od-axe', 'c-og-sph', 'c-og-cyl', 'c-og-axe']) {
+    assert.match(html, new RegExp('id="' + id + '"[^>]*\\bdisabled\\b'));
+  }
+  assert.equal((html.match(/disabled: !catalogueDisponible\(\)/g) || []).length, 2);
+  assert.match(html, /function chercherC\(\)\s*\{\s*if \(!catalogueDisponible\(\)\) \{ return; \}/);
+  assert.match(html, /function prefillC\(oeil, cible, source\)\s*\{\s*if \(!catalogueDisponible\(\) \|\| !cible\)/);
+  assert.match(html, /var disponibles = onglets\.filter\(function \(onglet\) \{ return !onglet\.disabled; \}\)/);
+  assert.match(html, /function activer\(onglet, donnerLeFocus\)\s*\{\s*if \(!onglet \|\| onglet\.disabled\)/);
+  assert.match(css, /\.onglets button:disabled/);
+});
