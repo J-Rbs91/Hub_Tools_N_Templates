@@ -273,7 +273,7 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);padding:22px 18px 105px;isolation:auto}
   body::before{display:none;animation:none}
-  .topbar,.workspace-intro,.form-jump,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
+  .topbar,.workspace-intro,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;margin-bottom:0;border-bottom:1px solid var(--line)}
   .topbar__name{order:-1;font-size:12px;font-weight:700;letter-spacing:.065em;color:var(--blue-d)}
   .back-link{background:transparent;border:0;border-bottom:1px solid var(--blue);border-radius:0;color:var(--blue-d);padding:6px 0;font-size:12px}
@@ -282,10 +282,6 @@
   .workspace-kicker{color:var(--blue-d);font-weight:700;letter-spacing:.12em;font-size:10px}
   .workspace-intro h1{color:var(--ink);font-size:clamp(28px,5vw,39px);font-weight:650;letter-spacing:-.05em;line-height:1.15;margin:11px 0 7px}
   .workspace-intro>p:last-child{color:var(--grey);font-size:12px}
-  .form-jump{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;border-top:1px solid #b4c0b5;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:18;padding:8px 0;margin-bottom:18px}
-  .form-jump a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:9px 12px;color:var(--blue-d);font-size:11px;font-weight:650;text-decoration:none;border-radius:3px}
-  .form-jump a:hover{background:#e8ede6}
-  .form-jump a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   .help{margin-bottom:18px}
   .help summary{color:var(--blue-d);font-size:12px;font-weight:650;padding:5px 0}
   .help[open]{background:var(--white);border:1px solid var(--line);padding:10px 16px;border-radius:4px}
@@ -302,10 +298,9 @@
   .body>table tr>td[colspan="2"]{grid-column:1/-1}
   .body>table tr>td.obj{width:auto;padding-top:19px;background:#fafaf6;color:var(--grey);font-size:12px;font-weight:650;border-right:1px solid var(--line)}
   .body>table tr>td.obj.sub{color:var(--ink)}
-  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid #aebbaf;scroll-margin-top:75px}
+  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
   .body>table tr.sect td{display:block;background:transparent;border:0;padding:0 0 11px;color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
   .body>table tr.sect#objet{margin-top:24px}
-  #destinataire{scroll-margin-top:75px}
   .body>table tr.sect-act{display:block;margin-top:24px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
   .body>table tr.sect-act td{padding:0 0 11px;background:transparent;border:0}
   .sect-act .lbl{color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
@@ -359,7 +354,6 @@
   body{padding:12px 12px 116px}
   .workspace-intro{padding:27px 0 20px}
   .workspace-intro h1{font-size:30px}
-  .form-jump{margin-bottom:13px}
   .sheet>header{padding:13px 15px}
   .body>table tr{grid-template-columns:1fr}
   .body>table tr>td.obj{border-right:0;padding:10px 14px 0;background:var(--white)}
@@ -380,7 +374,7 @@
 }
 @media print{
   :root{--blue:#1F6FB2;--blue-d:#175A92;--ink:#1A2A3A;--grey:#5A6B7B;--line:#C9D6E2;--light:#EEF4F9;--bg:#F4F7FA;--white:#fff;--green:#1E8E5A;--green-d:#176E46}
-  .workspace-intro,.form-jump,.topbar__name{display:none!important}
+  .workspace-intro,.topbar__name{display:none!important}
   .eye .grp[data-field]::before{display:none!important}
   .eye .grp[data-acuity]::before{display:none!important}
 }
@@ -402,16 +396,6 @@
   <h1>Demande / Ordonnance</h1>
   <p>Rédaction · PDF · Gmail</p>
 </div>
-
-<nav class="form-jump" aria-label="Accès aux sections du formulaire">
-  <a href="#destinataire">Destinataire</a>
-  <a href="#objet">Objet</a>
-  <a href="#patient">Patient</a>
-  <a href="#prescription">Prescription</a>
-  <a href="#modifications">Modifications</a>
-  <a href="#commentaire">Commentaire</a>
-  <a href="#suite">Suite</a>
-</nav>
 
 <details class="help">
   <summary>Envoi Gmail : mode d’emploi</summary>
@@ -1123,19 +1107,6 @@
      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)){
     document.body.classList.add('is-ios');
   }
-</script>
-
-<script>
-  /* Navigation de section sans ajout d'historique.
-     Sur Android, le geste Retour continue de quitter l'outil directement. */
-  document.querySelector('.form-jump').addEventListener('click', function(e){
-    const lien=e.target.closest('a[href^="#"]');
-    if(!lien) return;
-    const cible=document.getElementById(lien.getAttribute('href').slice(1));
-    if(!cible) return;
-    e.preventDefault();
-    cible.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
 </script>
 
 <!-- Compteur de visites GoatCounter : chemin de la page uniquement, sans cookie,
