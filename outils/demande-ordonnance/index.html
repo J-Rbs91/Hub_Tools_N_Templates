@@ -433,9 +433,7 @@
       <tr><td class="obj">Objet de la demande</td><td>
         <label class="opt"><input type="checkbox" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
         <label class="opt"><input type="checkbox" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_controle" aria-label="Compte rendu de contrôle de vision"><span class="txt">Compte rendu de contrôle de vision</span></label>
         <label class="opt"><input type="checkbox" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
-        <label class="opt"><input type="checkbox" data-k="o_renouv" aria-label="Compte rendu de renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique)"><span class="txt">Compte rendu de renouvellement exceptionnel<span class="sub">selon art. D.4362-13 du Code de la santé publique, JO du 16/10/2016</span></span></label>
         <label class="opt"><input type="checkbox" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
       </td></tr>
 
@@ -700,9 +698,7 @@
   const OBJETS=[
     ['o_modif',"Demande d'autorisation de modification de prescription"],
     ['o_lentilles',"Adaptation lentilles de contact"],
-    ['o_controle',"Contrôle de vision"],
     ['o_adapt',"Adaptation de prescription (art. L.4362-10 du Code de la santé publique)"],
-    ['o_renouv',"Renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique)"],
     ['o_nouvelle',"Demande d'établissement d'une nouvelle ordonnance"]
   ];
   let introDirty=false;
@@ -733,9 +729,7 @@
     }
     else if(chk('o_modif')) corps='Je me permets de vous adresser cette demande concernant'+pat+' Après contrôle, et sous réserve de votre appréciation, je sollicite respectueusement votre autorisation pour la modification de la prescription détaillée ci-dessous.';
     else if(chk('o_lentilles')) corps="Je vous transmets ce compte rendu d'adaptation de lentilles de contact concernant"+pat;
-    else if(chk('o_controle'))  corps='Je vous transmets ce compte rendu de contrôle de vision concernant'+pat;
     else if(chk('o_adapt'))     corps="Je vous transmets ce compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique) concernant"+pat;
-    else if(chk('o_renouv'))    corps='Je vous transmets ce compte rendu de renouvellement exceptionnel (art. D.4362-13 du Code de la santé publique) concernant'+pat;
     else                        corps='Je me permets de vous adresser ce document concernant'+pat;
 
     return tete+'\n'+corps;
@@ -1052,7 +1046,7 @@
       ta.addEventListener('input', ()=>{ introDirty=true; syncCourrier(); });
     }
     // régénère l'intro quand les champs clés changent (si non édité manuellement)
-    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_controle','o_adapt','o_renouv','o_nouvelle']
+    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_adapt','o_nouvelle']
       .forEach(k=>{
         const e=document.querySelector('[data-k="'+k+'"]');
         if(e){ const ev = (e.tagName==='SELECT' || e.type==='checkbox') ? 'change' : 'input'; e.addEventListener(ev, refreshIntro); }
