@@ -433,7 +433,7 @@
       <tr><td class="obj">Objet de la demande</td><td>
         <label class="opt"><input type="checkbox" data-k="o_modif" aria-label="Demande d'autorisation de modification de prescription"><span class="txt">Demande d'autorisation de modification de prescription</span></label>
         <label class="opt"><input type="checkbox" data-k="o_lentilles" aria-label="Compte rendu d'adaptation lentilles de contact"><span class="txt">Compte rendu d'adaptation lentilles de contact</span></label>
-        <label class="opt"><input type="checkbox" data-k="o_geometrie" aria-label="Demande d'autorisation de changement de géométrie des lentilles de contact"><span class="txt">Demande d'autorisation de changement de géométrie des lentilles de contact</span></label>
+        <label class="opt"><input type="checkbox" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
         <label class="opt"><input type="checkbox" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
         <label class="opt"><input type="checkbox" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
       </td></tr>
@@ -699,7 +699,7 @@
   const OBJETS=[
     ['o_modif',"Demande d'autorisation de modification de prescription"],
     ['o_lentilles',"Adaptation lentilles de contact"],
-    ['o_geometrie',"Demande d'autorisation de changement de géométrie des lentilles de contact"],
+    ['o_modif_lentilles',"Demande d'autorisation de modification des lentilles de contact"],
     ['o_adapt',"Adaptation de prescription (art. L.4362-10 du Code de la santé publique)"],
     ['o_nouvelle',"Demande d'établissement d'une nouvelle ordonnance"]
   ];
@@ -729,10 +729,10 @@
       const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
       corps="Après essai en magasin et analyse détaillée des habitudes et besoins visuels de "+patRef+", il semblerait qu'appliquer la prescription en l'état ne suffirait pas à servir au mieux ses intérêts. Depuis la décision du Conseil d'État du 2 mai 2025, l'adaptation lors d'une première délivrance nécessite votre accord écrit préalable (art. L.4362-10 du Code de la santé publique). C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, l'établissement d'une nouvelle ordonnance intégrant l'adaptation détaillée ci-dessous.";
     }
-    else if(chk('o_geometrie')){
+    else if(chk('o_modif_lentilles')){
       const civ=val('p_civ');
       const patRef=((civ?civ+' ':'')+nom).trim() || 'votre patient(e)';
-      corps="À la suite des essais de lentilles de contact réalisés en magasin, il semblerait qu'une modification de la géométrie des lentilles prescrites soit préférable afin d'améliorer leur adaptation et le confort de "+patRef+". C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, votre accord écrit pour le changement de géométrie détaillé ci-dessous.";
+      corps="À la suite des essais réalisés en magasin avec "+patRef+", il semblerait qu'une adaptation des lentilles de contact prescrites soit préférable afin de mieux répondre à ses besoins visuels et à ses conditions de port. C'est pourquoi je me permets de solliciter, si aucune contre-indication médicale n'existe et sous réserve de votre appréciation, votre accord écrit pour les modifications détaillées ci-dessous.";
     }
     else if(chk('o_modif')) corps='Je me permets de vous adresser cette demande concernant'+pat+' Après contrôle, et sous réserve de votre appréciation, je sollicite respectueusement votre autorisation pour la modification de la prescription détaillée ci-dessous.';
     else if(chk('o_lentilles')) corps="Je vous transmets ce compte rendu d'adaptation de lentilles de contact concernant"+pat;
@@ -1053,7 +1053,7 @@
       ta.addEventListener('input', ()=>{ introDirty=true; syncCourrier(); });
     }
     // régénère l'intro quand les champs clés changent (si non édité manuellement)
-    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_geometrie','o_adapt','o_nouvelle']
+    ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_modif_lentilles','o_adapt','o_nouvelle']
       .forEach(k=>{
         const e=document.querySelector('[data-k="'+k+'"]');
         if(e){ const ev = (e.tagName==='SELECT' || e.type==='checkbox') ? 'change' : 'input'; e.addEventListener(ev, refreshIntro); }
