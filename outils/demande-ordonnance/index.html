@@ -316,6 +316,8 @@
   .opt{display:flex;gap:11px;align-items:flex-start;padding:10px 8px;margin:0;border-bottom:1px solid #ecede7;cursor:pointer}
   .opt:last-child{border-bottom:0}
   .opt:hover{background:#f3f5ef}
+  .opt.is-disabled,.opt.is-disabled:hover{color:var(--grey);background:transparent;cursor:default}
+  .opt.is-disabled input{cursor:default}
   .opt input{width:18px;height:18px;margin-top:1px;accent-color:var(--blue)}
   .opt .txt{font-size:13px;line-height:1.5}
   .opt .sub{font-style:normal;font-size:11px;line-height:1.5;margin-top:3px}
@@ -518,7 +520,7 @@
 
       <tr class="sect" id="suite"><td colspan="2">Suite à donner</td></tr>
       <tr><td class="obj">Suite à donner</td><td>
-        <label class="opt"><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours"><span class="txt">Équipement délivré / en cours</span></label>
+        <label class="opt is-disabled"><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours" disabled><span class="txt">Équipement délivré / en cours</span></label>
         <label class="opt"><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr"><span class="txt">Attente d'approbation du Dr</span></label>
         <label class="opt"><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV"><span class="txt">Demande de RDV</span></label>
         <label class="opt" id="suite-nouvelle"><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance"><span class="txt">Nouvelle ordonnance</span></label>
@@ -708,9 +710,23 @@
   function correctionTitle(){
     return 'Modifications demandées';
   }
+  function canReportEquipment(){
+    const compteRendu=chk('o_adapt')||chk('o_lentilles');
+    const demande=chk('o_modif')||chk('o_modif_lentilles')||chk('o_nouvelle');
+    const actionAttendue=chk('s_attente')||chk('s_rdv')||chk('s_nouvelle');
+    return compteRendu&&!demande&&!actionAttendue;
+  }
+  function syncEquipmentSuite(){
+    const input=document.querySelector('[data-k="s_equip"]');
+    if(!input) return;
+    input.disabled=!canReportEquipment();
+    if(input.disabled) input.checked=false;
+    const label=input.closest('label');
+    if(label) label.classList.toggle('is-disabled',input.disabled);
+  }
   function suiteParagraphs(){
     const paragraphs=[];
-    if(chk('s_equip')) paragraphs.push("Je vous transmets ces éléments afin d'assurer la continuité du suivi visuel de votre patient(e).");
+    if(canReportEquipment()&&chk('s_equip')) paragraphs.push("Je vous transmets ces éléments afin d'assurer la continuité du suivi visuel de votre patient(e).");
     if(chk('s_attente')&&chk('s_nouvelle')){
       paragraphs.push("Afin de pouvoir donner suite à la demande de votre patient(e), je vous remercie de bien vouloir me confirmer par écrit votre accord concernant les modifications proposées et d'établir une nouvelle ordonnance tenant compte de ces éléments.");
     } else {
@@ -782,6 +798,7 @@
     if(printClosing) printClosing.textContent=closingText();
   }
   function refreshIntro(){
+    syncEquipmentSuite();
     const ta=document.querySelector('[data-k="intro"]');
     if(ta&&!introDirty) ta.value=buildIntro();
     syncCourrier();
@@ -814,7 +831,7 @@
       ['s_rdv',"Demande de RDV"],
       ['s_nouvelle',"Nouvelle ordonnance"]
     ];
-    return items;
+    return items.filter(([key])=>key!=='s_equip'||canReportEquipment());
   }
   function suiteList(){return checkedList(suiteItems());}
   function equipLine(p){ return checkedList([[p+'lunettes','Lunettes'],[p+'lentilles','Lentilles']]); }
