@@ -692,6 +692,8 @@
     var full=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     if(full) return full[1].padStart(2,'0')+'/'+full[2].padStart(2,'0')+'/'+full[3];
     if(!/^[\d/]*$/.test(s)) return s;
+    // Ne pas réinterpréter silencieusement une date collée avec des segments ambigus.
+    if(s.includes('/')&&!/^\d{2}\/(?:\d{0,2}|\d{2}\/\d{0,4})$/.test(s)) return s;
     var digits=s.replace(/\//g,'');
     if(digits.length>8) return s;
     return digits.slice(0,2)+(digits.length>2?'/'+digits.slice(2,4):'')+(digits.length>4?'/'+digits.slice(4):'');
@@ -723,12 +725,13 @@
   function isOffStep(raw){
     var n=parseDiopter(raw);
     if(n===null||isNaN(n)) return false;
-    return !Number.isInteger(n*4);
+    return !/,(?:00|25|50|75)$/.test(formatDiopter(raw));
   }
   function formatDateInput(el,event){
     var raw=el.value, pos=el.selectionStart;
     var count=raw.slice(0,pos).replace(/\D/g,'').length;
-    var formatted=formatDate(raw);
+    var pasted=event.inputType==='insertFromPaste'||event.inputType==='insertFromDrop';
+    var formatted=formatDate(!pasted&&/^[\d/]*$/.test(raw)&&raw.replace(/\//g,'').length<=8?raw.replace(/\//g,''):raw);
     // Affiche le séparateur dès la fin du jour ou du mois, sans gêner l'effacement.
     if(event.inputType&&event.inputType.startsWith('insert')&&pos===raw.length&&/^(?:\d{2}|\d{2}\/\d{2})$/.test(formatted)) formatted+='/';
     if(raw===formatted) return;
