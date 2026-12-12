@@ -671,7 +671,13 @@
   }
 
   /* ---------- utilitaires ---------- */
-  function val(k){const e=document.querySelector('[data-k="'+k+'"]');return e?e.value.trim():'';}
+  function val(k){
+    const e=document.querySelector('[data-k="'+k+'"]');
+    if(!e) return '';
+    if(DATE_FIELDS.includes(k)) return formatDate(e.value);
+    if(STEP_FIELDS.includes(k)) return formatDiopter(e.value);
+    return e.value.trim();
+  }
   function chk(k){const e=document.querySelector('[data-k="'+k+'"]');return e?e.checked:false;}
   function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
@@ -680,17 +686,58 @@
      L'axe (degrés) et les acuités sont volontairement exclus. */
   var STEP_FIELDS=['i_od_sph','i_od_cyl','i_od_add','i_og_sph','i_og_cyl','i_og_add',
                    'm_od_sph','m_od_cyl','m_od_add','m_og_sph','m_og_cyl','m_og_add'];
+  var DATE_FIELDS=['p_ne','i_date'];
+  function formatDate(raw){
+    var s=raw.trim();
+    var full=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(full) return full[1].padStart(2,'0')+'/'+full[2].padStart(2,'0')+'/'+full[3];
+    if(!/^[\d/]*$/.test(s)) return s;
+    var digits=s.replace(/\//g,'');
+    if(digits.length>8) return s;
+    return digits.slice(0,2)+(digits.length>2?'/'+digits.slice(2,4):'')+(digits.length>4?'/'+digits.slice(4):'');
+  }
+  function isValidDate(raw){
+    var m=formatDate(raw).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if(!m) return false;
+    var d=Number(m[1]), month=Number(m[2]), y=Number(m[3]);
+    var leap=y%4===0&&(y%100!==0||y%400===0);
+    var days=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+    return y>0&&month>=1&&month<=12&&d>=1&&d<=days[month-1];
+  }
+  function formatDiopter(raw){
+    var s=raw.trim();
+    var m=s.match(/^([+-]?)(?:(\d+)(?:[.,](\d*))?|[.,](\d+))$/);
+    if(!m) return s;
+    var fraction=m[3]||m[4]||'';
+    // Ne jamais arrondir une puissance : seuls les zéros surnuméraires sont retirés.
+    if(/[1-9]/.test(fraction.slice(2))) return s;
+    return m[1]+(m[2]||'0')+','+fraction.slice(0,2).padEnd(2,'0');
+  }
   function parseDiopter(raw){
-    if(!raw) return null;
-    var s=raw.trim().replace(',','.').replace(/^\+/,'');
-    if(s==='') return null;
-    var n=parseFloat(s);
-    return isFinite(n)?n:NaN;           // NaN = saisie non numérique (ex. « plan »)
+    var s=raw.trim();
+    if(!s) return null;
+    if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s)) return NaN;
+    var n=Number(s.replace(',','.'));
+    return Number.isFinite(n)?n:NaN;
   }
   function isOffStep(raw){
     var n=parseDiopter(raw);
-    if(n===null||isNaN(n)) return false;   // vide ou non numérique : pas de signalement de pas
-    return (Math.round(n*100)%25)!==0;
+    if(n===null||isNaN(n)) return false;
+    return !Number.isInteger(n*4);
+  }
+  function formatDateInput(el,event){
+    var raw=el.value, pos=el.selectionStart;
+    var count=raw.slice(0,pos).replace(/\D/g,'').length;
+    var formatted=formatDate(raw);
+    // Affiche le séparateur dès la fin du jour ou du mois, sans gêner l'effacement.
+    if(event.inputType&&event.inputType.startsWith('insert')&&pos===raw.length&&/^(?:\d{2}|\d{2}\/\d{2})$/.test(formatted)) formatted+='/';
+    if(raw===formatted) return;
+    el.value=formatted;
+    if(pos===raw.length){el.setSelectionRange(formatted.length,formatted.length);return;}
+    var i=0, seen=0;
+    while(i<formatted.length&&seen<count){if(/\d/.test(formatted[i])) seen++;i++;}
+    if(formatted[i]==='/'&&raw[pos-1]==='/') i++;
+    el.setSelectionRange(i,i);
   }
   function fieldLabel(k){
     var m=k.match(/^([im])_(od|og)_(sph|cyl|axe|add)$/);
@@ -1145,6 +1192,7 @@
   /* Copier pour Gmail : si des champs clés sont vides, on prévient d'abord (popup
      non bloquante) ; sinon on copie directement. Dans tous les cas le mail est copié. */
   function copyForGmail(){
+    normalizePrescriptionFields();
     if(hasBlankFields()){
       document.getElementById('blank-modal').hidden=false;
       /* Le geste retour d'Android referme la popup au lieu de quitter l'outil —
@@ -1183,6 +1231,30 @@
     refreshIntro();
   }
 
+  function flagDate(el){
+    var bad=!!el.value.trim()&&!isValidDate(el.value);
+    el.classList.toggle('warn-step',bad);
+    if(bad){el.title='Date incomplète ou invalide : JJ/MM/AAAA.';}
+    else{el.removeAttribute('title');}
+  }
+  function flagDiopter(el){
+    var bad=isOffStep(el.value);
+    el.classList.toggle('warn-step',bad);
+    if(bad){el.title='Valeur inhabituelle : les corrections vont par pas de 0,25 (ex. 0,25 · 0,50 · 0,75 · 1,00).';}
+    else{el.removeAttribute('title');}
+  }
+  function normalizePrescriptionFields(){
+    DATE_FIELDS.concat(STEP_FIELDS).forEach(function(k){
+      var el=document.querySelector('[data-k="'+k+'"]');
+      if(!el) return;
+      el.value=val(k);
+      if(DATE_FIELDS.includes(k)) flagDate(el);
+      else flagDiopter(el);
+    });
+    refreshIntro();
+  }
+  window.addEventListener('beforeprint',normalizePrescriptionFields);
+
   /* ---------- init & écoute ---------- */
   document.addEventListener('DOMContentLoaded', function(){
     // en-tête et signature depuis le profil magasin
@@ -1194,6 +1266,21 @@
     if(ta){
       ta.addEventListener('input', ()=>{ introDirty=true; syncCourrier(); });
     }
+    // Le masque précède la régénération de l'introduction.
+    DATE_FIELDS.forEach(function(k){
+      var el=document.querySelector('[data-k="'+k+'"]');
+      if(!el) return;
+      el.addEventListener('input',function(event){
+        if(!event.isComposing) formatDateInput(el,event);
+        el.classList.remove('warn-step');
+        el.removeAttribute('title');
+      });
+      el.addEventListener('blur',function(){
+        el.value=formatDate(el.value);
+        flagDate(el);
+        if(k==='p_ne') refreshIntro(k);
+      });
+    });
     // régénère l'intro quand les champs clés changent (si non édité manuellement)
     ['medecin','p_civ','p_nom','p_ne','o_modif','o_lentilles','o_modif_lentilles','o_adapt','o_nouvelle','s_equip','s_attente','s_rdv','s_nouvelle']
       .forEach(k=>{
@@ -1216,14 +1303,11 @@
     STEP_FIELDS.forEach(function(k){
       var el=document.querySelector('[data-k="'+k+'"]');
       if(!el) return;
-      var flag=function(){
-        var bad=isOffStep(el.value);
-        el.classList.toggle('warn-step', bad);
-        if(bad){ el.title='Valeur inhabituelle : les corrections vont par pas de 0,25 (ex. 0,25 · 0,50 · 0,75 · 1,00).'; }
-        else { el.removeAttribute('title'); }
-      };
+      var flag=function(){flagDiopter(el);};
+      var finalize=function(){el.value=formatDiopter(el.value);flag();};
       el.addEventListener('input', flag);
-      el.addEventListener('change', flag);
+      el.addEventListener('change', finalize);
+      el.addEventListener('blur', finalize);
     });
 
     // Popup « champs vides » : les deux boutons ferment ET copient.
