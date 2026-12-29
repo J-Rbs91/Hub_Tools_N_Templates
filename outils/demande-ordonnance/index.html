@@ -456,6 +456,19 @@
   .closing{color:var(--grey)}
   .cgu-link{font-size:13px}
 
+  /* Seconde passe. L'objet du mail conclut le formulaire ; les rubriques à champ
+     unique ne répètent plus leur titre ; « Effacer » quitte le rang des sorties. */
+  .body>table tr.row-solo{grid-template-columns:1fr}
+  .body>table tr.row-solo>td.obj{display:none}
+  .body>table tr.row-solo>td:not(.obj){padding-left:0;padding-right:0}
+  #mail-subject-row{margin-top:10px;border-top:1px solid var(--border)}
+  #copy-subject.is-done{border-color:transparent;color:var(--grey);background:transparent}
+  #copy-subject.is-done::before{content:"✓ ";font-weight:700}
+  #mail-subject-note{margin:6px 0 0;color:#8a4b08;font-size:14px;font-weight:600}
+  .bar .btn-quiet{border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px}
+  .bar .btn-quiet:hover,.bar .btn-quiet:focus-visible{color:#a6322d;background:#fbeeed;text-decoration:none}
+  @media (max-width:680px){ .bar .btn-quiet{flex:0 0 auto;padding-left:12px;padding-right:12px} }
+
   .bar{padding:10px 14px}
   button.action{min-height:44px;padding:11px 20px;font-size:14px;cursor:pointer;transition:background-color var(--dur-1,.12s) ease,color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
   .toast{font-size:14px}
@@ -507,8 +520,8 @@
 <details class="help">
   <summary>Envoi Gmail : mode d’emploi</summary>
   <ol>
-    <li>Remplissez le formulaire ci-dessous.</li>
-    <li>Copiez l'objet du mail avec <strong>« Copier l’objet »</strong> et collez-le dans le champ Objet de votre messagerie.</li>
+    <li>Remplissez le formulaire ci-dessous, jusqu'à la suite à donner.</li>
+    <li>En fin de formulaire, copiez l'objet du mail avec <strong>« Copier l’objet »</strong> et collez-le dans le champ Objet de votre messagerie.</li>
     <li>Revenez au formulaire et cliquez sur <strong>« Copier pour Gmail »</strong>.</li>
     <li>Dans votre nouveau message, cliquez dans le corps du mail puis <strong>Coller</strong> (Ctrl+V). La mise en page est conservée.</li>
     <li>Saisissez l'adresse du médecin et envoyez.</li>
@@ -544,13 +557,6 @@
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_modif_lentilles" aria-label="Demande d'autorisation de modification des lentilles de contact"><span class="txt">Demande d'autorisation de modification des lentilles de contact</span></label>
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_adapt" aria-label="Compte rendu d'adaptation de prescription (art. L.4362-10 du Code de la santé publique)"><span class="txt">Compte rendu d'adaptation de prescription<span class="sub">selon art. L.4362-10 du Code de la santé publique</span></span></label>
         <label class="opt"><input type="radio" name="motif-courrier" data-k="o_nouvelle" aria-label="Demande d'établissement d'une nouvelle ordonnance par le médecin"><span class="txt">Demande d'établissement d'une nouvelle ordonnance</span></label>
-      </td></tr>
-
-      <tr id="mail-subject-row"><td class="obj">Objet du mail</td><td>
-        <div class="mail-subject-line">
-          <span id="mail-subject" aria-live="polite">Sélectionnez un motif de courrier.</span>
-          <button type="button" class="regen" id="copy-subject" onclick="copyMailSubject()" disabled>Copier l’objet</button>
-        </div>
       </td></tr>
 
       <tr class="sect" id="patient"><td colspan="2">Patient</td></tr>
@@ -625,17 +631,27 @@
       </div></td></tr>
 
       <tr class="sect" id="commentaire"><td colspan="2">Commentaire</td></tr>
-      <tr><td class="obj">Commentaire</td><td>
+      <tr class="row-solo"><td class="obj">Commentaire</td><td>
         <textarea data-k="commentaire" placeholder="Saisie libre…" style="min-height:96px" aria-label="Commentaire libre"></textarea>
       </td></tr>
 
       <tr class="sect" id="suite"><td colspan="2">Suite à donner</td></tr>
-      <tr><td class="obj">Suite à donner</td><td>
+      <tr class="row-solo"><td class="obj">Suite à donner</td><td>
         <span id="suite-placeholder" role="status">Sélectionnez un motif de courrier.</span>
         <label class="opt" hidden><input type="checkbox" data-k="s_equip" aria-label="Équipement délivré / en cours" disabled><span class="txt">Équipement délivré / en cours</span></label>
         <label class="opt" hidden><input type="checkbox" data-k="s_attente" aria-label="Attente d'approbation du Dr" disabled><span class="txt">Attente d'approbation du Dr</span></label>
         <label class="opt" hidden><input type="checkbox" data-k="s_rdv" aria-label="Demande de RDV" disabled><span class="txt">Demande de RDV</span></label>
         <label class="opt" id="suite-nouvelle" hidden><input type="checkbox" data-k="s_nouvelle" aria-label="Nouvelle ordonnance" disabled><span class="txt">Nouvelle ordonnance</span></label>
+      </td></tr>
+
+      <!-- L'objet du mail découle du motif ET de la suite à donner : il se lit et se copie
+           ici, une fois les deux choisis, juste avant l'envoi. Masqué à l'impression. -->
+      <tr id="mail-subject-row"><td class="obj">Objet du mail</td><td>
+        <div class="mail-subject-line">
+          <span id="mail-subject" aria-live="polite">Sélectionnez un motif de courrier.</span>
+          <button type="button" class="regen" id="copy-subject" onclick="copyMailSubject()" disabled>Copier l’objet</button>
+        </div>
+        <p id="mail-subject-note" role="status" hidden>L’objet a changé depuis la dernière copie.</p>
       </td></tr>
     </table>
 
@@ -646,7 +662,7 @@
 </div>
 
 <div class="bar">
-  <button class="action btn-ghost" onclick="resetForm()">Effacer</button>
+  <button class="action btn-ghost btn-quiet" onclick="resetForm()">Effacer</button>
   <button class="action btn-blue" onclick="window.print()">Imprimer / PDF</button>
   <button class="action btn-primary" onclick="copyForGmail()">Copier pour Gmail</button>
 </div>
@@ -851,12 +867,16 @@
     return m[2].toUpperCase()+' '+part+' ('+phase+')';
   }
 
+  let toastTimer=0;
   function toast(msg, ok){
     const t=document.getElementById('toast');
     t.textContent=msg;
     t.style.background = ok===false ? '#B23A2E' : '#1A2A3A';
     t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'), 3200);
+    // Un message chasse le précédent : son délai repart de zéro, sinon le second
+    // disparaît avec l'échéance du premier. Les messages longs restent plus longtemps.
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'), msg.length>70 ? 6000 : 3200);
   }
 
   /* ---------- textes courts selon la situation ---------- */
@@ -911,11 +931,22 @@
     if(motif==='o_adapt') return "Compte rendu d'adaptation de prescription";
     return '';
   }
+  /* Dernier objet copié : le bouton le dit tant que l'objet affiché est le même,
+     et la ligne signale un objet qui a changé depuis (motif ou suite modifiés). */
+  let objetCopie='';
+  function etatObjetCopie(subject){
+    return !objetCopie ? 'jamais' : subject===objetCopie ? 'copie' : 'change';
+  }
+  function marquerObjetCopie(subject){
+    objetCopie=subject;
+    syncCourrier();
+  }
   async function copyMailSubject(){
     const subject=mailSubject();
     if(!subject) return;
     try{
       await navigator.clipboard.writeText(subject);
+      marquerObjetCopie(subject);
       toast('Objet du mail copié.');
     }catch(error){
       const field=document.createElement('textarea');
@@ -935,6 +966,7 @@
         field.remove();
         if(previousFocus&&typeof previousFocus.focus==='function') previousFocus.focus();
       }
+      if(copied) marquerObjetCopie(subject);
       toast(copied?'Objet du mail copié.':'Copie impossible. Sélectionnez et copiez manuellement l’objet.',copied);
     }
   }
@@ -1032,7 +1064,14 @@
     const subjectLabel=document.getElementById('mail-subject');
     const subjectButton=document.getElementById('copy-subject');
     if(subjectLabel) subjectLabel.textContent=subject||'Sélectionnez un motif de courrier.';
-    if(subjectButton) subjectButton.disabled=!subject;
+    if(subjectButton){
+      subjectButton.disabled=!subject;
+      const etat=subject ? etatObjetCopie(subject) : 'jamais';
+      subjectButton.textContent=etat==='copie' ? 'Objet copié' : 'Copier l’objet';
+      subjectButton.classList.toggle('is-done', etat==='copie');
+      const note=document.getElementById('mail-subject-note');
+      if(note) note.hidden=etat!=='change';
+    }
     const titre=document.getElementById('modifications-title');
     if(titre) titre.textContent=correctionTitle();
     const printIntro=document.getElementById('print-intro');
@@ -1266,6 +1305,12 @@
   }
   function hasBlankFields(){ return firstBlankField()!==null; }
 
+  function messageCopie(){
+    const subject=mailSubject();
+    return subject && etatObjetCopie(subject)!=='copie'
+      ? '✓ Message copié. Dans Gmail : Nouveau message → coller (Ctrl+V). L’objet du mail reste à copier, en fin de formulaire.'
+      : '✓ Copié. Dans Gmail : Nouveau message → coller (Ctrl+V).';
+  }
   /* Copie effective (HTML + texte brut), avec repli execCommand. */
   async function doCopy(){
     const html=buildEmailHTML();
@@ -1276,7 +1321,7 @@
         'text/plain': new Blob([text], {type:'text/plain'})
       });
       await navigator.clipboard.write([item]);
-      toast('✓ Copié. Dans Gmail : Nouveau message → coller (Ctrl+V).');
+      toast(messageCopie());
     }catch(e){
       try{
         const tmp=document.createElement('div');
@@ -1286,7 +1331,7 @@
         const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
         const ok=document.execCommand('copy');
         sel.removeAllRanges(); document.body.removeChild(tmp);
-        toast(ok?'✓ Copié. Dans Gmail : Nouveau message → coller (Ctrl+V).':'Copie impossible sur ce navigateur. Utilisez le bouton PDF.', ok?undefined:false);
+        toast(ok?messageCopie():'Copie impossible sur ce navigateur. Utilisez le bouton PDF.', ok?undefined:false);
       }catch(e2){
         toast('Copie impossible sur ce navigateur. Utilisez le bouton PDF.', false);
       }
@@ -1335,6 +1380,7 @@
     document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
     document.querySelectorAll('.warn-step').forEach(el=>{el.classList.remove('warn-step');el.removeAttribute('title');});
     introDirty=false;
+    objetCopie='';
     refreshIntro();
   }
 

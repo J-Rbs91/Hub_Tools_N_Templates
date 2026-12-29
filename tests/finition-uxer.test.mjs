@@ -246,3 +246,51 @@ test('aucun tiret cadratin dans les textes visibles des pages retouchées', () =
     assert.doesNotMatch(sansCommentaires, /—|&#8212;|&mdash;/, 'tiret cadratin visible : ' + nom);
   }
 });
+
+/* Ordonnance : l'objet du mail dépend du motif ET de la suite à donner. Le vrai
+   code de la page est exécuté sur un formulaire simulé. */
+function courrier(coches) {
+  const bloc = (debut, fin) => {
+    const a = ordonnance.indexOf(debut);
+    const b = ordonnance.indexOf(fin, a);
+    assert.ok(a !== -1 && b > a, 'bloc introuvable : ' + debut);
+    return ordonnance.slice(a, b);
+  };
+  const source = bloc('  function mailSubject(){', '  let objetCopie')
+    + bloc('  let objetCopie', '  async function copyMailSubject(){')
+    + bloc('  function messageCopie(){', '  /* Copie effective')
+    + '\nreturn { mailSubject, etatObjetCopie, messageCopie, copier: () => { objetCopie = mailSubject(); } };';
+  const etat = { coches: new Set(coches) };
+  const motifs = ['o_modif', 'o_lentilles', 'o_modif_lentilles', 'o_adapt', 'o_nouvelle'];
+  const api = new Function('objetActif', 'suiteSelected', 'syncCourrier', source)(
+    () => motifs.find(motif => etat.coches.has(motif)) || '',
+    cle => etat.coches.has(cle),
+    () => {},
+  );
+  return { ...api, etat };
+}
+
+test('ordonnance : la suite à donner change l’objet du mail, la page le signale', () => {
+  const c = courrier(['o_lentilles']);
+  assert.equal(c.mailSubject(), "Compte rendu d'adaptation de lentilles de contact");
+  assert.equal(c.etatObjetCopie(c.mailSubject()), 'jamais');
+  assert.match(c.messageCopie(), /L’objet du mail reste à copier/);
+  c.copier();
+  assert.equal(c.etatObjetCopie(c.mailSubject()), 'copie');
+  assert.doesNotMatch(c.messageCopie(), /reste à copier/);
+  // La suite est choisie en fin de formulaire : l'objet copié plus tôt n'est plus le bon.
+  c.etat.coches.add('s_rdv');
+  assert.equal(c.mailSubject(), 'Demande de consultation ophtalmologique');
+  assert.equal(c.etatObjetCopie(c.mailSubject()), 'change');
+  assert.match(c.messageCopie(), /reste à copier/);
+});
+
+test('ordonnance : l’objet du mail se lit après la suite à donner, hors impression', () => {
+  const suite = ordonnance.indexOf('<tr class="sect" id="suite">');
+  const objet = ordonnance.indexOf('<tr id="mail-subject-row">');
+  const fin = ordonnance.indexOf('</table>', suite);
+  assert.ok(suite !== -1 && objet > suite && objet < fin, 'la ligne « Objet du mail » doit suivre la suite à donner');
+  assert.equal(ordonnance.split('id="copy-subject"').length - 1, 1, 'un seul bouton « Copier l’objet »');
+  assert.match(ordonnance, /#suite-placeholder,#mail-subject-row\{display:none!important\}/, 'ligne absente de la feuille imprimée');
+  assert.match(ordonnance, /clearTimeout\(toastTimer\);/, 'un message ne doit pas disparaître avec l’échéance du précédent');
+});
