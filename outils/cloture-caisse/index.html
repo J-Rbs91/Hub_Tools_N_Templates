@@ -567,6 +567,9 @@
         --fs-label:15px;--fs-hint:15px;--fs-micro:14px;--fs-nano:14px;
       }
       html{scroll-behavior:smooth;scroll-padding-top:84px}
+    /* Cette réserve vaut pour le contenu, pas pour la navigation collante elle-même :
+       sans cette exception, tabuler dans ses liens ramenait la page vers le haut. */
+    .cash-nav a{scroll-margin-top:-240px}
       body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
       .site-header{
         padding:24px max(18px,calc((100vw - 1250px)/2));
@@ -1631,6 +1634,9 @@
       fixerReference();
       memoriserSaisie();
       marquerReportsVus();
+      /* Les bandeaux « pré-rempli » et « saisie rétablie, pas encore enregistrée »
+         ne sont plus vrais une fois le comptage enregistré. */
+      document.getElementById('prefill-banner').style.display = 'none';
       showToast(jourChange
         ? (existsToday ? 'Comptage du ' + dateStr + ' mis à jour' : 'Comptage enregistré à la date du ' + dateStr)
         : (existsToday ? 'Comptage du jour mis à jour' : 'Comptage enregistré ✔'));

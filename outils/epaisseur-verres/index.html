@@ -732,6 +732,9 @@
          réserve sa place et celle de la lecture en direct qui peut s'y ajouter, pour
          les ancres comme pour un champ atteint au clavier (y compris en remontant). */
       html { scroll-padding-top:128px; }
+      /* La réserve ci-dessus vaut pour le contenu, pas pour le bandeau collant lui-même :
+         sans cette exception, tabuler dans ses liens ramenait la page vers le haut. */
+      .steps-dock a { scroll-margin-top:-240px; }
       .layout-col--form .form-card, #view-3d, #profiles, .compare-card { scroll-margin-top:0; }
 
       .compare-viewer-hint { font-size:12px;color:rgba(255,255,255,.85); }
@@ -750,7 +753,7 @@
       .viewer-bar .vp-legend { margin:0 0 0 auto;font-size:13px; }
       .viewer-bar .vp-legend-overhang { flex-basis:100%;margin:0; }
       #view-3d .advanced-panel--cal { display:none;margin:0 18px;border-top:0; }
-      #view-3d:has(#btn-11:checked) .advanced-panel--cal { display:block; }
+      #view-3d.is-echelle-11 .advanced-panel--cal { display:block; }
       #view-3d .thickness-summary { margin:0;padding:2px 18px 0;border-bottom:0; }
       .res-eyes { table-layout:fixed; }
       .res-eyes thead th { width:36%;padding:12px 6px 9px;font-size:15px;font-weight:700;color:var(--ink); }
@@ -777,7 +780,7 @@
       .layout { grid-template-columns:minmax(480px,.9fr) minmax(0,1.1fr); }
       #viewport { height:clamp(240px,calc(100vh - 514px),460px); }
     }
-    @media screen and (min-width:1121px) and (min-height:650px) {
+    @media screen and (min-width:1121px) and (min-height:520px) {
       /* Le panneau reste épinglé à l'intérieur de sa colonne, étirée sur la hauteur
          des saisies : il s'arrête avec elles et ne recouvre jamais les analyses
          placées dessous (un élément de grille épinglé, lui, peut déborder de sa rangée). */
@@ -788,6 +791,12 @@
       /* Dernier recours si le panneau dépasse encore : il s'épingle par le bas, le
          tableau reste complet. */
       .layout-col--results > #view-3d { position:sticky;top:min(78px,calc(100vh - var(--panneau-h,0px) - 12px)); }
+      /* Échelle 1:1 : le verre s'affiche en vraie grandeur et ne rétrécit pas avec la
+         fenêtre. La vue garde la hauteur qu'il lui faut et le panneau reste calé en haut ;
+         sur une fenêtre basse, c'est le bas du tableau qui passe sous l'écran, le temps
+         de la comparaison. */
+      #view-3d.is-echelle-11 > #viewport { height:max(300px,clamp(120px,calc(100vh - 90px - var(--panneau-reste,424px)),460px)); }
+      .layout-col--results > #view-3d.is-echelle-11 { top:78px; }
       /* Une étape appelée par le bandeau s'aligne sur le haut du panneau. */
       .layout-col--form .form-card { scroll-margin-top:-50px; }
       /* La dernière étape est plus courte que le panneau : sans rien dessous, le panneau
@@ -797,11 +806,35 @@
       /* Le résultat est déjà à l'écran : son raccourci ne sert que sans épinglage. */
       .steps-nav a[href="#view-3d"] { display:none; }
     }
-    @media screen and (min-width:1121px) and (min-height:650px) and (max-height:740px) {
+    @media screen and (min-width:1121px) and (min-height:520px) and (max-height:820px) {
       /* Fenêtre basse (portable) : le panneau se resserre pour laisser sa place à la vue 3D. */
       main .viewer-head { padding-top:6px;padding-bottom:6px; }
       .thickness-summary .res-eyes td, .thickness-summary .res-eyes th { padding-top:4px;padding-bottom:4px; }
       .viewer-bar { padding-top:6px;padding-bottom:6px; }
+    }
+    @media screen and (min-width:1121px) and (min-height:520px) and (max-height:759px) {
+      /* Fenêtre de navigateur ordinaire sur un portable 1366 x 768 : empilés, la vue 3D
+         et le tableau ne tiennent pas ensemble sous le bandeau. Ils se placent côte à
+         côte ; la barre d'outils puis les notes suivent sur toute la largeur. L'échelle
+         1:1 a besoin de toute la largeur pour la paire de verres : elle garde l'empilement. */
+      .layout-col--results > #view-3d:not(.is-echelle-11) { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);grid-template-rows:auto auto auto auto auto;top:78px; }
+      #view-3d:not(.is-echelle-11) > .viewer-head { grid-column:1 / -1; }
+      /* Étirée sur sa rangée, la vue prend ce que la fenêtre laisse une fois le titre, la
+         barre et les notes placés (--panneau-reste), sans descendre sous le tableau. */
+      #view-3d:not(.is-echelle-11) > #viewport { grid-column:1;grid-row:2;align-self:stretch;height:auto;min-height:clamp(200px,calc(100vh - 90px - var(--panneau-reste,130px)),320px); }
+      /* Hors flux, le canevas ne dicte pas la hauteur de la rangée par sa taille de tampon. */
+      #view-3d:not(.is-echelle-11) > #viewport canvas { position:absolute;top:0;left:0; }
+      /* Le tableau et ses notes deviennent des éléments de la grille du panneau. */
+      #view-3d:not(.is-echelle-11) > .thickness-summary { display:contents; }
+      #view-3d:not(.is-echelle-11) .res-eyes { grid-column:2;grid-row:2;align-self:start;width:calc(100% - 20px);margin:0 10px; }
+      #view-3d:not(.is-echelle-11) .res-eyes thead th { width:38%; }
+      #view-3d:not(.is-echelle-11) .res-eyes tbody th, #view-3d:not(.is-echelle-11) .res-eyes tbody td { padding-left:2px;padding-right:2px; }
+      #view-3d:not(.is-echelle-11) .res-eyes tbody td.big { font-size:18px;white-space:nowrap; }
+      #view-3d:not(.is-echelle-11) > .viewer-bar { grid-column:1 / -1;grid-row:3;border-bottom:0;border-top:1px solid var(--line); }
+      #view-3d:not(.is-echelle-11) #merid { grid-column:1 / -1;grid-row:4;padding:0 18px; }
+      #view-3d:not(.is-echelle-11) #merid:not(:empty) { padding-bottom:12px; }
+      #view-3d:not(.is-echelle-11) .notes { grid-column:1 / -1;grid-row:5;margin-left:18px;margin-right:18px; }
+      #view-3d:not(.is-echelle-11) .notes:not(:empty) { margin-bottom:14px; }
     }
     @media screen and (max-width:680px) {
       .steps-dock { margin:0 -11px 14px; }
@@ -830,6 +863,13 @@
     }
     @media screen and (max-width:350px) {
       .eye-fields--rx { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      /* La lecture en direct peut y tenir sur trois lignes. */
+      html { scroll-padding-top:168px; }
+    }
+    @media screen and (max-width:1120px) and (max-height:520px) and (orientation:landscape) {
+      /* Téléphone tenu en paysage : la vue 3D capte le doigt (elle tourne au lieu de
+         faire défiler). Elle laisse donc une bande de page libre au lieu de remplir l'écran. */
+      #viewport { height:clamp(180px,calc(100vh - 170px),430px);min-height:0; }
     }
     @media screen and (prefers-reduced-motion:reduce) {
       .btn, .btn-photo, .readout, .vp-hint { transition:none; }
@@ -4187,15 +4227,17 @@
       /* Lecture en direct : montrée seulement quand le tableau des épaisseurs
          n'est pas à l'écran, pour suivre le résultat pendant la saisie. */
       var readout = document.getElementById('readout');
-      var tableau = document.querySelector('#view-3d .thickness-summary');
+      var tableau = document.querySelector('#view-3d .res-eyes');
       var dock = document.querySelector('.steps-dock');
       if (readout && tableau && dock && 'IntersectionObserver' in window) {
         /* En haut de page, le bandeau n'est pas encore épinglé : la lecture, posée
            sous lui, recouvrirait le premier titre. Elle attend qu'il le soit. */
         var tableauVu = true;
         var majLecture = function () {
-          readout.hidden = tableauVu || dock.getBoundingClientRect().top > 0.5;
+          /* Jamais masquée pendant qu'elle porte le focus : le clavier le perdrait. */
+          readout.hidden = (tableauVu || dock.getBoundingClientRect().top > 0.5) && !readout.contains(document.activeElement);
         };
+        readout.addEventListener('focusout', function () { setTimeout(majLecture, 0); });
         new IntersectionObserver(function (entries) {
           tableauVu = entries[entries.length - 1].isIntersecting;
           majLecture();
@@ -4213,19 +4255,40 @@
       var panneau = document.getElementById('view-3d');
       var vue3d = document.getElementById('viewport');
       var cadre = document.querySelector('.layout');
+      /* Échelle 1:1 : l'état est porté par une classe, que les règles d'écran lisent
+         (la vue garde alors la place du verre en vraie grandeur). Affichage seul. */
+      var caseEchelle = document.getElementById('btn-11');
+      if (panneau && caseEchelle) {
+        var majEchelle = function () { panneau.classList.toggle('is-echelle-11', caseEchelle.checked); };
+        caseEchelle.addEventListener('change', majEchelle);
+        majEchelle();
+      }
       var hauteurVue = vue3d ? vue3d.clientHeight : 0;
       if (panneau && vue3d && cadre && 'ResizeObserver' in window) {
-        new ResizeObserver(function () {
+        /* Les mesures sont écrites à l'image suivante : les écrire dans l'observateur
+           redimensionnait le panneau pendant sa propre observation. */
+        var mesurePrevue = false;
+        var largeurVue = vue3d.clientWidth;
+        var mesurerPanneau = function () {
+          mesurePrevue = false;
           cadre.style.setProperty('--panneau-h', panneau.offsetHeight + 'px');
           /* Ce que le panneau occupe hors de la vue 3D : la vue prend le reste. */
           cadre.style.setProperty('--panneau-reste', (panneau.offsetHeight - vue3d.offsetHeight) + 'px');
           /* Le rendu 3D ne se recale que sur un redimensionnement de fenêtre : on le lui
-             signale quand la vue change de hauteur sans que la fenêtre ait bougé. */
-          if (vue3d.clientHeight !== hauteurVue) {
+             signale quand la vue change de taille sans que la fenêtre ait bougé. */
+          if (vue3d.clientHeight !== hauteurVue || vue3d.clientWidth !== largeurVue) {
             hauteurVue = vue3d.clientHeight;
+            largeurVue = vue3d.clientWidth;
             window.dispatchEvent(new Event('resize'));
           }
-        }).observe(panneau);
+        };
+        var observerPanneau = new ResizeObserver(function () {
+          if (mesurePrevue) { return; }
+          mesurePrevue = true;
+          requestAnimationFrame(mesurerPanneau);
+        });
+        observerPanneau.observe(panneau);
+        observerPanneau.observe(vue3d);
         /* Hauteur de la dernière étape de saisie : la colonne se prolonge de ce qui
            lui manque pour que le panneau reste épinglé jusqu'à elle (--derniere-h). */
         var colonneSaisie = document.querySelector('.layout-col--form');

@@ -220,6 +220,33 @@ test('caisse : onglet resté ouvert au changement de date, en-tête à jour et a
   assert.match(caisse, /#btn-reset, #prefill-reste, #jour-banner, \.history-removed \{ display:none; \}/, 'l’avertissement ne s’imprime pas');
 });
 
+test('caisse : après enregistrement, plus de bandeau périmé ; la navigation collante ne déplace pas la page', () => {
+  const debut = caisse.indexOf('    function saveEntry() {');
+  const fin = caisse.indexOf('    /* ── REPORT DU COMPTAGE DE LA VEILLE ── */');
+  assert.ok(debut !== -1 && fin > debut, 'saveEntry introuvable');
+  // Le vrai saveEntry est exécuté sur une page simulée.
+  const elements = {};
+  const el = id => (elements[id] = elements[id] || { value: '', style: {}, textContent: '', classList: { add() {}, remove() {} } });
+  el('prefill-banner').style.display = 'block';
+  el('reserve-monnaie').value = '53.80';
+  el('fond-cible').value = '150';
+  el('ref').value = '';
+  let historique = [];
+  const notifications = [];
+  const enregistrer = new Function('document', 'COINS', 'BILLS', 'normalizeQtyField', 'qtyValue', 'r2', 'loadHistory', 'capHistory', 'saveHistoryData',
+    'oublierRetireesDu', 'renderHistory', 'fixerReference', 'memoriserSaisie', 'marquerReportsVus', 'showToast', 'jourDeSaisie',
+    caisse.slice(debut, fin) + '\nreturn saveEntry;')(
+    { getElementById: el }, [{ value: 2 }], [{ value: 10 }], () => {}, champ => Number(champ.value) || 0, n => Math.round(n * 100) / 100,
+    () => historique, liste => liste, liste => { historique = liste; }, () => {}, () => {}, () => {}, () => {}, () => {}, message => notifications.push(message), null);
+  el('coin-qty-0').value = '3';
+  enregistrer();
+  assert.equal(historique.length, 1, 'le comptage est enregistré');
+  assert.equal(historique[0].comptage, 6);
+  assert.equal(el('prefill-banner').style.display, 'none', 'le bandeau ne doit pas rester après enregistrement');
+  assert.deepEqual(notifications, ['Comptage enregistré ✔']);
+  assert.match(caisse, /\.cash-nav a\{scroll-margin-top:-240px\}/);
+});
+
 test('caisse : historique en fiches tant que le tableau ne tient pas dans la largeur', () => {
   assert.match(caisse, /@media screen and \(max-width:1099px\)\{\s*main \.history-table\{display:block;min-width:0\}/);
   assert.match(caisse, /@media screen and \(min-width:641px\) and \(max-width:1099px\)\{\s*main \.history-table tbody tr\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/);
@@ -329,7 +356,8 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   const bloc = epaisseur.slice(debut, fin);
   assert.doesNotMatch(bloc, /@media print/);
   // Le panneau est épinglé dans sa colonne (et non la colonne dans la grille) : il ne peut pas recouvrir les analyses.
-  const epingle = bloc.slice(bloc.indexOf('@media screen and (min-width:1121px) and (min-height:650px) {'));
+  // Épinglage dès 520 px de haut : une fenêtre de navigateur ordinaire sur un portable 1366 x 768 fait 600 à 650 px.
+  const epingle = bloc.slice(bloc.indexOf('@media screen and (min-width:1121px) and (min-height:520px) {'));
   assert.ok(epingle.length > 100, 'règle d’épinglage introuvable');
   assert.match(epingle, /\.layout-col--results \{ align-self:stretch;display:block; \}/);
   assert.match(epingle, /\.layout-col--results > #view-3d \{ position:sticky;top:min\(78px,calc\(100vh - var\(--panneau-h,0px\) - 12px\)\); \}/);
@@ -342,16 +370,36 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
     assert.ok(epaisseur.includes("cadre.style.setProperty('" + variable + "'"), variable + ' non mesurée');
   }
   // Le rendu 3D est prévenu quand sa hauteur change sans redimensionnement de fenêtre.
-  assert.match(epaisseur, /if \(vue3d\.clientHeight !== hauteurVue\) \{\s*hauteurVue = vue3d\.clientHeight;\s*window\.dispatchEvent\(new Event\('resize'\)\);/);
+  assert.match(epaisseur, /if \(vue3d\.clientHeight !== hauteurVue \|\| vue3d\.clientWidth !== largeurVue\) \{\s*hauteurVue = vue3d\.clientHeight;\s*largeurVue = vue3d\.clientWidth;\s*window\.dispatchEvent\(new Event\('resize'\)\);/);
+  // Les mesures sont écrites à l'image suivante, jamais dans l'observateur lui-même (boucle d'observation).
+  assert.match(epaisseur, /new ResizeObserver\(function \(\) \{\s*if \(mesurePrevue\) \{ return; \}\s*mesurePrevue = true;\s*requestAnimationFrame\(mesurerPanneau\);\s*\}\);/);
+  // Sous 760 px de haut, vue 3D et tableau côte à côte ; l'échelle 1:1 garde l'empilement et sa hauteur.
+  const bas = bloc.slice(bloc.indexOf('@media screen and (min-width:1121px) and (min-height:520px) and (max-height:759px) {'));
+  assert.ok(bas.length > 100, 'disposition des fenêtres basses introuvable');
+  assert.match(bas, /\.layout-col--results > #view-3d:not\(\.is-echelle-11\) \{ display:grid;grid-template-columns:minmax\(0,1\.2fr\) minmax\(270px,1fr\);[^}]*top:78px; \}/);
+  assert.match(bas, /min-height:clamp\(200px,calc\(100vh - 90px - var\(--panneau-reste,130px\)\),320px\); \}/);
+  assert.match(bas, /#view-3d:not\(\.is-echelle-11\) > #viewport canvas \{ position:absolute;top:0;left:0; \}/);
+  assert.match(epingle, /#view-3d\.is-echelle-11 > #viewport \{ height:max\(300px,clamp\(120px,calc\(100vh - 90px - var\(--panneau-reste,424px\)\),460px\)\); \}/);
+  assert.match(epingle, /\.layout-col--results > #view-3d\.is-echelle-11 \{ top:78px; \}/);
+  assert.match(epaisseur, /panneau\.classList\.toggle\('is-echelle-11', caseEchelle\.checked\);/);
+  assert.match(bas, /#view-3d:not\(\.is-echelle-11\) > \.thickness-summary \{ display:contents; \}/);
+  // La lecture en direct observe le tableau lui-même, qui garde une boîte dans les deux dispositions.
+  assert.match(epaisseur, /var tableau = document\.querySelector\('#view-3d \.res-eyes'\);/);
+  assert.doesNotMatch(bloc, /:has\(#btn-11/, 'l’état 1:1 passe par une classe, pas par :has()');
+  // Téléphone en paysage : la vue 3D ne remplit pas l'écran, une bande de page reste libre pour défiler.
+  assert.match(bloc, /@media screen and \(max-width:1120px\) and \(max-height:520px\) and \(orientation:landscape\) \{[^@]*?#viewport \{ height:clamp\(180px,calc\(100vh - 170px\),430px\);min-height:0; \}/);
   assert.doesNotMatch(bloc, /\.layout-col--results \{ position:sticky/);
   assert.match(bloc, /@media screen and \(prefers-reduced-motion:reduce\) \{[^}]*\.readout[^}]*transition:none;[^}]*\}\s*\.res-eyes td\.is-changed \{ animation:none; \}/);
   assert.match(epaisseur, /<a class="readout" id="readout" href="#view-3d" hidden>/);
   // La lecture en direct attend que le bandeau soit épinglé : en haut de page elle recouvrirait le premier titre.
-  assert.match(epaisseur, /readout\.hidden = tableauVu \|\| dock\.getBoundingClientRect\(\)\.top > 0\.5;/);
+  // Elle n'est jamais masquée pendant qu'elle porte le focus.
+  assert.match(epaisseur, /readout\.hidden = \(tableauVu \|\| dock\.getBoundingClientRect\(\)\.top > 0\.5\) && !readout\.contains\(document\.activeElement\);/);
   assert.match(epaisseur, /tableauVu = entries\[entries\.length - 1\]\.isIntersecting;/);
   // La place du bandeau et de la lecture est réservée au défilement (champ atteint au clavier, ancre).
   assert.match(bloc, /html \{ scroll-padding-top:128px; \}/);
   assert.match(bloc, /@media screen and \(max-width:680px\) \{[^@]*?html \{ scroll-padding-top:144px; \}/);
+  // Cette réserve ne vaut pas pour les liens du bandeau collant : y tabuler ne déplace pas la page.
+  assert.match(bloc, /\.steps-dock a \{ scroll-margin-top:-240px; \}/);
 });
 
 test('lentilles : « œil » écrit correctement dans les textes visibles', () => {
@@ -405,6 +453,10 @@ test('ordonnance : la suite à donner change l’objet du mail, la page le signa
   assert.equal(c.mailSubject(), 'Demande de consultation ophtalmologique');
   assert.equal(c.etatObjetCopie(c.mailSubject()), 'change');
   assert.match(c.messageCopie(), /reste à copier/);
+});
+
+test('ordonnance : la notification ne glisse pas en mouvement réduit', () => {
+  assert.match(ordonnance, /@media screen and \(prefers-reduced-motion:reduce\)\{[^@]*?\.toast,\.toast\.show\{transform:none;transition:none\}/);
 });
 
 test('ordonnance : notification centrée dans la largeur, bouton copié encore bouton', () => {
