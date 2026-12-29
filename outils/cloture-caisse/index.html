@@ -727,6 +727,21 @@
       .ecart-field label{flex:1 1 100%}
       .ecart-field input{flex:1 1 140px;max-width:calc(100% - 32px)}
     }
+    /* Impression : la grille d'origine (trois blocs de saisie, puis espèces et
+       écart côte à côte) est reconstituée sur la nouvelle structure. */
+    @media print {
+      .cash-layout { display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:14px;
+        grid-template-areas:"pieces pieces billets billets paiements paiements" "especes especes especes ecart ecart ecart"; }
+      .cash-col { display:contents; }
+      #pieces { grid-area:pieces; } #billets { grid-area:billets; } #paiements { grid-area:paiements; }
+      #especes { grid-area:especes; } #ecart { grid-area:ecart; }
+    }
+    @media print and (max-width:900px) {
+      .cash-layout { grid-template-columns:1fr 1fr;grid-template-areas:"pieces billets" "paiements ." "especes ecart"; }
+    }
+    @media print and (max-width:600px) {
+      .cash-layout { grid-template-columns:1fr;grid-template-areas:"pieces" "billets" "paiements" "especes" "ecart"; }
+    }
     @media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .site-footer a{color:var(--ec-d,#354e42);font-weight:600;text-underline-offset:3px}
 

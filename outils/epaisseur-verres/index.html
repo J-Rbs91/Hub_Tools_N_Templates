@@ -713,8 +713,11 @@
        repères OD / OG et les titres d'étape structurent ; libellés, aides et
        réglages repliés restent tertiaires. Un seul bouton plein par zone. */
     @media screen {
+      :root { --fs-hint:12px;--fs-micro:12px; }
       .steps-nav a { min-height:44px;padding:9px 12px;font-size:14px;font-weight:600; }
-      .steps-nav a span { font-size:12px; }
+      .steps-nav a span { font-size:12px;opacity:1;color:var(--grey); }
+      .check { min-height:44px;align-items:center; }
+      input[type=range] { min-height:28px; }
       .card h2, .viewer-head h2, .profiles-head h2 { font-size:17px; }
       .step-index { font-size:12px; }
       .field > label, .eye-fields .field label, .check { font-size:14px;font-weight:550; }
@@ -786,7 +789,7 @@
       .thickness-summary .res-eyes tbody td:nth-child(5)::before { content:"Ép. centre"; }
       .thickness-summary .res-eyes tbody td:nth-child(6)::before { content:"Ø utile"; }
       .res-eyes .big { font-size:17px; }
-      .vp-hint { font-size:11px; }
+      .vp-hint { font-size:12px; }
     }
     @media screen and (max-width:350px) {
       .eye-fields--rx { grid-template-columns:repeat(2,minmax(0,1fr)); }

@@ -64,6 +64,10 @@
   /* Liens de texte sans classe : l'accent du répertoire, pas le bleu du navigateur. */
   main a:not([class]) { color:var(--blue-d); text-underline-offset:3px; }
   main a:not([class]):hover { color:var(--ink); }
+  /* Lien CGU de bas de page : lisible et atteignable au doigt. */
+  .cgu-link { font-size:13px; }
+  .cgu-link a, .site-footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; }
+  .copy-btn { min-height:32px; font-size:13px; }
   .topbar__link, .store-settings-btn, .brand__name, .brand__mark svg,
   .footer-link, .site-footer a { color:var(--blue-d); }
   .brand__mark { border-color:var(--blue); }
