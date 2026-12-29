@@ -43,7 +43,24 @@
   body { background:var(--bg); color:var(--ink); }
   .topbar, .site-header, .app-hdr { background:var(--bg); color:var(--ink); border-color:var(--line); }
   .topbar .back-link, .site-header .back-link, .app-hdr .sub { color:var(--blue-d); }
-  .site-header .back-link:hover, .topbar .back-link:hover { background:var(--light); }
+  /* En-tête d'outil : le même lien de retour, en haut à gauche, et le même
+     gabarit de titre sur tous les écrans métier. */
+  .site-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:0 20px; padding-top:8px; padding-bottom:18px; }
+  .site-header .back-link { grid-column:1 / -1; justify-self:start; }
+  .site-header .back-link, .topbar .back-link {
+    order:-1; display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
+    border:0; border-radius:0; background:transparent;
+    color:var(--blue-d); font-size:14px; font-weight:600; text-decoration:none;
+  }
+  .site-header .back-link:hover, .topbar .back-link:hover {
+    background:transparent; color:var(--ink); text-decoration:underline; text-underline-offset:4px;
+  }
+  .site-header .hdr-title, .site-header h1.hdr-title, .workspace-intro h1, .app-hdr h1 {
+    font-size:clamp(26px,2.4vw,32px); font-weight:650; letter-spacing:-.035em; line-height:1.15;
+  }
+  @media (max-width:640px) {
+    .site-header { grid-template-columns:minmax(0,1fr); }
+  }
   .topbar__link, .store-settings-btn, .brand__name, .brand__mark svg,
   .footer-link, .site-footer a { color:var(--blue-d); }
   .brand__mark { border-color:var(--blue); }
@@ -101,9 +118,8 @@
   .mode.is-on { background:#ebf6f8; box-shadow:0 0 0 2px rgba(64,94,112,.11); }
   .mode:hover { border-color:var(--blue-300); }
   .onglets { background:var(--light); }
-  .sheet header, .sheet>header, .viewer-head {
-    background:#edf6f8; color:var(--ink); border-color:var(--line);
-  }
+  .sheet header, .sheet>header { color:var(--ink); border-color:var(--line); }
+  .viewer-head { background:#edf6f8; color:var(--ink); border-color:var(--line); }
   .block-hdr { color:var(--ink); border-color:var(--line); }
   .viewer-head h2,.block-hdr h2 { color:var(--ink); }
   .shape-btn span,.eye-parameters legend,.eye-code { color:var(--blue-d); }
@@ -130,7 +146,6 @@
   .rgpd-article .g th { background:var(--light); }
 
   /* Formulaire Ordonnance : supprimons les fonds verts décoratifs. */
-  .body>table tr>td.obj { background:#f7f9fb; }
   .body>table tr.sect, .body>table tr.sect-act { border-bottom-color:var(--border); }
   .regen, .btn-blue { color:var(--blue-d);border-color:var(--blue); }
   .regen:hover, .btn-blue:hover { background:var(--blue-d);color:#fff; }

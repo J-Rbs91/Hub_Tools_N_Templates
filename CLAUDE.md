@@ -118,7 +118,7 @@ Setup procedure + the script live in `docs/sync-drive/`. Only the store profile 
 patient data.
 
 All links and asset paths must be **relative** — the site lives under the repository's GitHub Pages
-subpath (e.g. `/<repo-name>/`). Every tool includes a `← Retour` link pointing to `../../`.
+subpath (e.g. `/<repo-name>/`). Every tool includes a `← Outils` link pointing to `../../`, top-left of its header.
 `.nojekyll` disables Jekyll processing so the raw static files are served as-is.
 
 ## Adding a new tool
@@ -129,7 +129,7 @@ subpath (e.g. `/<repo-name>/`). Every tool includes a `← Retour` link pointing
    stating the **benefit** (not the feature list), the `.tool-card__go` chevron, and a
    `<details class="tool-card__more">` for the full description.
 3. Reuse the existing color tokens for visual consistency.
-4. Add the `← Retour` link to `../../` at the top of the tool.
+4. Add the `← Outils` link (`class="back-link"`) to `../../` at the top left of the tool; its look is shared through `assets/css/theme-bleu-gris.css`.
 5. Keep all data client-side (see privacy constraint above).
 6. **Make it responsive** — tools must be usable on smartphones (the staff use them on
    mobile). Include `<meta name="viewport" content="width=device-width, initial-scale=1.0">`

@@ -385,6 +385,109 @@
   .eye .grp[data-acuity]::before{display:none!important}
 }
   .cgu-link a{color:var(--blue-d,#354e42);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* UXER 04 : finition de l'écran de saisie (2026-12). Écran uniquement : le
+   document A4 et les sorties Gmail ne lisent rien d'ici.
+   Niveaux d'expressivité : « Copier pour Gmail » est l'action primaire ;
+   « Imprimer / PDF » secondaire ; les titres de section et les repères OD / OG
+   structurent la lecture ; libellés de champ et aides restent tertiaires ;
+   « Effacer », « Régénérer » et « Copier l'objet » sont utilitaires. */
+@media screen {
+  body{padding:0 18px 110px}
+  .topbar{justify-content:flex-start;padding:8px 0 0;border-bottom:0}
+  .workspace-intro{padding:6px 0 18px}
+  .workspace-intro h1{margin:0 0 6px}
+  .workspace-intro>p:last-child{font-size:14px}
+  .help summary{font-size:14px;padding:12px 0;cursor:pointer}
+  .help li{font-size:14px;line-height:1.55}
+
+  /* Une seule feuille, des filets à l'intérieur : plus de case par ligne ni
+     de colonne de libellés teintée. */
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 26px 26px}
+  .sheet>header{padding:20px 0 16px;background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0}
+  .sheet>header h1{font-size:18px}
+  .sheet>header .meta{font-size:13px}
+  .body>table tr{grid-template-columns:minmax(150px,24%) minmax(0,1fr);background:transparent;border:0;border-bottom:1px solid var(--line)}
+  .body>table tr:last-child{border-bottom:0}
+  .body>table tr>td{padding:14px 0;font-size:15px}
+  .body>table tr>td.obj{padding:17px 16px 14px 0;background:transparent;border-right:0;font-size:14px;font-weight:550}
+  /* OD et OG : le repère se lit avant les valeurs, à hauteur des champs. */
+  .body>table tr>td.obj.sub{display:flex;align-items:flex-end;padding-bottom:22px;font-size:18px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+  .body>table tr.sect,.body>table tr.sect-act{margin-top:34px;border-bottom:1px solid var(--border)}
+  .body>table tr.sect#objet{margin-top:30px}
+  .body>table tr.sect td,.sect-act .lbl{font-size:17px}
+  .body>table tr.sect td{padding-bottom:10px}
+  .body>table tr.sect-act td{padding-bottom:8px}
+  .body>table tr#introRow{border-top:0}
+  .body>table tr#introRow>td{padding:12px 0!important}
+  .pgrid{gap:0 24px}
+  .pf{padding:12px 0;border-right:0!important}
+  .plab{font-size:14px;font-weight:550}
+
+  /* Saisie : 16 px dans les champs (pas de zoom forcé sur iOS), cibles de 44 px. */
+  input[type=text],select.p-civ{min-height:44px;font-size:16px}
+  textarea{font-size:16px;line-height:1.5}
+  input[type=text].inp-sm{width:88px}
+  input[type=text].inp-xs{width:62px}
+  input[type=text].inp-md{width:152px}
+  .eye{gap:10px 18px}
+  .eye .grp[data-field],.eye .grp[data-acuity]{padding-top:20px}
+  .eye .grp[data-field]::before,.eye .grp[data-acuity]::before{font-size:12px;font-weight:550}
+  /* Le libellé au-dessus du champ dit déjà « Addition » : le préfixe du
+     courrier imprimé ne se répète pas à l'écran. Idem pour « Vision de loin »,
+     écrit une fois pour les trois acuités. */
+  .eye .grp[data-field="Addition"] .sep{display:none}
+  .eye .grp[data-acuity="Vision de loin"] ~ .grp[data-acuity="Vision de loin"]::before{visibility:hidden}
+  .eye .grp .sep{font-size:14px}
+
+  /* Choix : la ligne retenue se voit sans chercher le bouton radio. */
+  .opt{padding:11px 10px;border-radius:3px;transition:background-color var(--dur-1,.12s) ease}
+  .opt .txt{font-size:15px}
+  .opt .sub{font-size:13px}
+  .opt:has(input:checked){background:var(--blue-50,#eff6f9)}
+  .opt:has(input:checked) .txt{font-weight:600}
+  .opt:has(input:checked) .txt .sub{font-weight:400}
+  .opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:-2px}
+  .pick{min-height:44px;margin:0 18px 0 0;font-size:15px}
+  #mail-subject,#suite-placeholder{font-size:15px}
+  .regen{min-height:40px;padding:7px 12px;font-size:13px;cursor:pointer;transition:background-color var(--dur-1,.12s) ease,color var(--dur-1,.12s) ease}
+  #copy-subject:disabled{cursor:not-allowed}
+  .closing,.sign{font-size:14px;padding:0}
+  .closing{color:var(--grey)}
+  .cgu-link{font-size:13px}
+
+  .bar{padding:10px 14px}
+  button.action{min-height:44px;padding:11px 20px;font-size:14px;cursor:pointer;transition:background-color var(--dur-1,.12s) ease,color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
+  .toast{font-size:14px}
+
+  /* Fenêtre « champs vides » : même ouverture que les modales du hub. */
+  .ov{transition:opacity var(--dur-2,.18s) ease-out,display var(--dur-2,.18s) allow-discrete}
+  .ov .ov-box{transition:transform var(--dur-2,.18s) var(--ease-out,ease-out)}
+  .ov[hidden]{opacity:0;pointer-events:none;transition-duration:var(--dur-1,.12s)}
+  .ov[hidden] .ov-box{transform:translateY(6px) scale(.985);transition-duration:var(--dur-1,.12s)}
+  @starting-style{
+    .ov:not([hidden]){opacity:0}
+    .ov:not([hidden]) .ov-box{transform:translateY(6px) scale(.985)}
+  }
+  .ov-title{font-size:17px}
+  .ov-sub{font-size:14px}
+}
+@media screen and (max-width:700px){
+  body{padding:0 12px 116px}
+  .sheet{padding:0 14px 18px}
+  .body>table tr{grid-template-columns:1fr}
+  .body>table tr>td.obj{padding:12px 0 0}
+  .body>table tr>td:not(.obj){padding:8px 0 14px}
+  .body>table tr>td.obj.sub{display:block;padding:12px 0 0}
+  .body>table tr#introRow>td{padding:10px 0!important}
+  .pf{border-bottom:1px solid var(--line)}
+  .pf .plab{flex:0 0 100%}
+  .pf input[type=text]:not(.inp-md){flex:1 1 120px;min-width:0}
+  button.action{padding:10px 8px;font-size:13px}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  .ov .ov-box,.ov[hidden] .ov-box{transform:none;transition:none}
+}
 </style>
   <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
 </head>
@@ -394,11 +497,9 @@
 
 <div class="topbar">
   <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
-  <span class="topbar__name">OPT / OUTILS</span>
 </div>
 
 <div class="workspace-intro">
-  <p class="workspace-kicker">OUTIL MÉTIER / COURRIER MÉDICAL</p>
   <h1>Demande / Ordonnance</h1>
   <p>Rédaction · PDF · Gmail</p>
 </div>

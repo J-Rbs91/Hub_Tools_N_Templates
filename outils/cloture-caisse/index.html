@@ -745,6 +745,7 @@
       .block--comptage .block-hdr h2::before{content:"03"}
       .block--elec .block-hdr h2::before{content:"04"}
       .cash-nav{margin-bottom:18px}
+      .hdr-date{font-weight:500}
       main .prefill-banner{font-weight:500}
 
       /* En-têtes de bloc : un titre et un filet, sans aplat. */
@@ -840,9 +841,8 @@
   <a class="ios-back" href="../../" aria-label="Retour &#224; l'accueil">&#8592; Retour</a>
 
   <header class="site-header">
-    <a class="back-link" href="../../">&#8592; Retour</a>
+    <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
     <div class="hdr-info">
-      <p class="page-kicker">OUTIL MÉTIER / CAISSE</p>
       <h1 class="hdr-title">Clôture de caisse</h1>
       <div class="hdr-sub" id="hdr-sub">Mon magasin</div>
     </div>
@@ -999,7 +999,7 @@
 
           <div class="ecart-result">
             <span class="er-lbl">&#201;cart de caisse</span>
-            <strong class="er-val zero" id="ecart-value">&#8212;</strong>
+            <strong class="er-val zero is-empty" id="ecart-value">-</strong>
           </div>
 
           <div class="remise-alert" id="remise-alert" role="status" aria-live="polite" style="display:none"></div>
