@@ -81,10 +81,15 @@ test('lentilles : « œil » écrit correctement dans les textes visibles', () =
 
 test('aucun tiret cadratin dans les textes visibles des pages retouchées', () => {
   for (const [nom, source] of Object.entries({ caisse, campagne })) {
-    const sansCommentaires = source
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/^\s*\/\/.*$/gm, '');
+    /* Lecture hors commentaires : on découpe sur les ouvertures et on ne garde
+       que ce qui suit chaque fermeture (ce n'est pas un nettoyage de HTML). */
+    const horsBlocs = (texte, ouvre, ferme) => texte.split(ouvre).map((morceau, i) => {
+      if (i === 0) return morceau;
+      const finBloc = morceau.indexOf(ferme);
+      return finBloc === -1 ? '' : morceau.slice(finBloc + ferme.length);
+    }).join('');
+    const sansCommentaires = horsBlocs(horsBlocs(source, '<!--', '-->'), '/*', '*/')
+      .split('\n').filter(ligne => !/^\s*\/\//.test(ligne)).join('\n');
     assert.doesNotMatch(sansCommentaires, /—|&#8212;|&mdash;/, 'tiret cadratin visible : ' + nom);
   }
 });
