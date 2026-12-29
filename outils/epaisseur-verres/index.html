@@ -362,8 +362,10 @@
     }
     @media print { .cgu-link { display: none; } }
     /* Feuille imprimée : la composition d'écran (analyses en pleine largeur) revient
-       à la disposition d'origine, saisies à gauche, 3D, épaisseurs et vues à droite. */
-    @media print {
+       à la disposition d'origine, saisies à gauche, 3D, épaisseurs et vues à droite.
+       Seulement sur une feuille large : en A4 portrait la page reste en une colonne,
+       comme à l'origine, sinon les dessins d'analyse sont coupés à droite. */
+    @media print and (min-width:861px) {
       .layout { grid-template-rows:auto 1fr; }
       .layout > .layout-col--form { grid-column:1;grid-row:1 / span 2; }
       .layout > .layout-col--results { grid-column:2;grid-row:1; }
@@ -779,6 +781,7 @@
     @media screen and (min-width:1121px) {
       .layout { grid-template-columns:minmax(480px,.9fr) minmax(0,1.1fr); }
       #viewport { height:clamp(240px,calc(100vh - 514px),460px); }
+      #view-3d.is-echelle-11 > #viewport { height:420px; }
     }
     @media screen and (min-width:1121px) and (min-height:520px) {
       /* Le panneau reste épinglé à l'intérieur de sa colonne, étirée sur la hauteur
@@ -795,7 +798,9 @@
          fenêtre. La vue garde la hauteur qu'il lui faut et le panneau reste calé en haut ;
          sur une fenêtre basse, c'est le bas du tableau qui passe sous l'écran, le temps
          de la comparaison. */
-      #view-3d.is-echelle-11 > #viewport { height:max(300px,clamp(120px,calc(100vh - 90px - var(--panneau-reste,424px)),460px)); }
+      /* Échelle 1:1 : la perspective est calée sur la hauteur de la vue. Elle garde donc
+         la hauteur d'origine (420 px), sinon la taille réelle affichée varie avec la fenêtre. */
+      #view-3d.is-echelle-11 > #viewport { height:420px; }
       .layout-col--results > #view-3d.is-echelle-11 { top:78px; }
       /* Une étape appelée par le bandeau s'aligne sur le haut du panneau. */
       .layout-col--form .form-card { scroll-margin-top:-50px; }
@@ -869,7 +874,7 @@
     @media screen and (max-width:1120px) and (max-height:520px) and (orientation:landscape) {
       /* Téléphone tenu en paysage : la vue 3D capte le doigt (elle tourne au lieu de
          faire défiler). Elle laisse donc une bande de page libre au lieu de remplir l'écran. */
-      #viewport { height:clamp(180px,calc(100vh - 170px),430px);min-height:0; }
+      #view-3d:not(.is-echelle-11) > #viewport { height:clamp(180px,calc(100vh - 170px),430px);min-height:0; }
     }
     @media screen and (prefers-reduced-motion:reduce) {
       .btn, .btn-photo, .readout, .vp-hint { transition:none; }
