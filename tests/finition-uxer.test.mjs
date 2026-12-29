@@ -220,7 +220,10 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   assert.ok(debut !== -1 && fin > debut, 'bloc UXER 04 introuvable');
   const bloc = epaisseur.slice(debut, fin);
   assert.doesNotMatch(bloc, /@media print/);
-  assert.match(bloc, /@media screen and \(min-width:1121px\) and \(min-height:680px\) \{\s*\.layout-col--results \{ position:sticky;/);
+  // Le panneau est épinglé dans sa colonne (et non la colonne dans la grille) : il ne peut pas recouvrir les analyses.
+  assert.match(bloc, /@media screen and \(min-width:1121px\) and \(min-height:560px\) \{[\s\S]{0,420}?\.layout-col--results \{ align-self:stretch;display:block; \}[\s\S]{0,260}?\.layout-col--results > #view-3d \{ position:sticky;top:min\(78px,calc\(100vh - var\(--panneau-h,0px\) - 12px\)\); \}/);
+  assert.match(epaisseur, /panneau\.style\.setProperty\('--panneau-h', panneau\.offsetHeight \+ 'px'\)/);
+  assert.doesNotMatch(bloc, /\.layout-col--results \{ position:sticky/);
   assert.match(bloc, /@media screen and \(prefers-reduced-motion:reduce\) \{[^}]*\.readout[^}]*transition:none;[^}]*\}\s*\.res-eyes td\.is-changed \{ animation:none; \}/);
   assert.match(epaisseur, /<a class="readout" id="readout" href="#view-3d" hidden>/);
   assert.match(epaisseur, /readout\.hidden = entries\[entries\.length - 1\]\.isIntersecting;/);

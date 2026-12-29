@@ -728,7 +728,10 @@
       .readout__label { font-size:12px;font-weight:600;opacity:.85; }
       .readout__go { margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px; }
       .readout:focus-visible { outline:2px solid #fff;outline-offset:-4px; }
-      .layout-col--form .form-card, #view-3d, #profiles { scroll-margin-top:124px; }
+      /* Le bandeau d'étapes reste en haut : la marge de défilement de la page lui
+         réserve sa place, pour les ancres comme pour un champ atteint au clavier. */
+      html { scroll-padding-top:76px; }
+      .layout-col--form .form-card, #view-3d, #profiles { scroll-margin-top:48px; }
 
       /* Résultat : la vue, sa barre, puis les épaisseurs du côté de chaque verre. */
       .layout-wide { display:grid;gap:14px; }
@@ -772,8 +775,14 @@
       .layout { grid-template-columns:minmax(480px,.9fr) minmax(0,1.1fr); }
       #viewport { height:clamp(240px,calc(100vh - 514px),460px); }
     }
-    @media screen and (min-width:1121px) and (min-height:680px) {
-      .layout-col--results { position:sticky;top:78px; }
+    @media screen and (min-width:1121px) and (min-height:560px) {
+      /* Le panneau reste épinglé à l'intérieur de sa colonne, étirée sur la hauteur
+         des saisies : il s'arrête avec elles et ne recouvre jamais les analyses
+         placées dessous (un élément de grille épinglé, lui, peut déborder de sa rangée). */
+      .layout-col--results { align-self:stretch;display:block; }
+      /* Écran trop court pour le panneau entier : il s'épingle par le bas, le tableau
+         des épaisseurs reste complet et le haut de la vue 3D passe sous le bandeau. */
+      .layout-col--results > #view-3d { position:sticky;top:min(78px,calc(100vh - var(--panneau-h,0px) - 12px)); }
     }
     @media screen and (max-width:680px) {
       .steps-dock { margin:0 -11px 14px; }
@@ -4167,6 +4176,15 @@
           event.preventDefault();
           tableau.scrollIntoView({ block: 'center', behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
         });
+      }
+
+      /* Hauteur réelle du panneau de résultat, lue par la règle d'épinglage (--panneau-h).
+         Affichage seul : aucun calcul métier ne la consulte. */
+      var panneau = document.getElementById('view-3d');
+      if (panneau && 'ResizeObserver' in window) {
+        new ResizeObserver(function () {
+          panneau.style.setProperty('--panneau-h', panneau.offsetHeight + 'px');
+        }).observe(panneau);
       }
 
       Array.prototype.forEach.call(links, function (link) {

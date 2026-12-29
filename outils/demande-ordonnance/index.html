@@ -255,7 +255,9 @@
     --grey:#59685e; --line:#d7dbd3; --light:#edf0e9;
     --bg:#f5f3ed; --white:#fffefa;
   }
-  html{scroll-behavior:smooth}
+  /* La barre d'actions est fixe en bas : un champ atteint au clavier s'arrête au-dessus d'elle. */
+  html{scroll-behavior:smooth;scroll-padding-bottom:104px}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
   body{background:var(--bg);padding:22px 18px 105px;isolation:auto}
   .topbar,.workspace-intro,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;margin-bottom:0;border-bottom:1px solid var(--line)}
