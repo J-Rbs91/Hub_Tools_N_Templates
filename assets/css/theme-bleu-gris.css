@@ -33,13 +33,44 @@
     --fe:#405e70; --pa:#405e70; --el:#405e70; --ec:#405e70; --tb:#405e70;
     --ec-d:#365362;
     --fe-alt:#f5f7f9; --pa-alt:#f5f7f9; --el-alt:#f5f7f9; --tb-alt:#f5f7f9;
+    /* Mouvement : deux durées et une courbe de décélération pour tout le hub.
+       --dur-1 répond à un geste (survol, appui), --dur-2 accompagne une
+       apparition (modale, message, contenu conditionnel). */
+    --dur-1:.12s; --dur-2:.18s; --ease-out:cubic-bezier(.2,.7,.2,1);
+    /* Actions rares ou destructives (niveau Minimal) : la même encre d'alerte au
+       survol et au focus, sur tous les écrans. */
+    --danger-ink:#a6322d; --danger-bg:#fbeeed; --danger-line:#d3a3a1;
   }
 
   /* Identité commune : fond neutre, contrôle bleu grisé et séparateurs fins. */
   body { background:var(--bg); color:var(--ink); }
   .topbar, .site-header, .app-hdr { background:var(--bg); color:var(--ink); border-color:var(--line); }
   .topbar .back-link, .site-header .back-link, .app-hdr .sub { color:var(--blue-d); }
-  .site-header .back-link:hover, .topbar .back-link:hover { background:var(--light); }
+  /* En-tête d'outil : le même lien de retour, en haut à gauche, et le même
+     gabarit de titre sur tous les écrans métier. */
+  .site-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:0 20px; padding-top:8px; padding-bottom:18px; }
+  .site-header .back-link { grid-column:1 / -1; justify-self:start; }
+  .site-header .back-link, .topbar .back-link {
+    order:-1; display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
+    border:0; border-radius:0; background:transparent;
+    color:var(--blue-d); font-size:14px; font-weight:600; text-decoration:none;
+  }
+  .site-header .back-link:hover, .topbar .back-link:hover {
+    background:transparent; color:var(--ink); text-decoration:underline; text-underline-offset:4px;
+  }
+  .site-header .hdr-title, .site-header h1.hdr-title, .workspace-intro h1, .app-hdr h1 {
+    font-size:clamp(26px,2.4vw,32px); font-weight:650; letter-spacing:-.035em; line-height:1.15;
+  }
+  @media (max-width:640px) {
+    .site-header { grid-template-columns:minmax(0,1fr); }
+  }
+  /* Liens de texte sans classe : l'accent du répertoire, pas le bleu du navigateur. */
+  main a:not([class]) { color:var(--blue-d); text-underline-offset:3px; }
+  main a:not([class]):hover { color:var(--ink); }
+  /* Lien CGU de bas de page : lisible et atteignable au doigt. */
+  .cgu-link { font-size:13px; }
+  .cgu-link a, .site-footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; }
+  .copy-btn { min-height:32px; font-size:13px; }
   .topbar__link, .store-settings-btn, .brand__name, .brand__mark svg,
   .footer-link, .site-footer a { color:var(--blue-d); }
   .brand__mark { border-color:var(--blue); }
@@ -84,6 +115,26 @@
   .btn--ghost:hover, .btn-ghost:hover, .btn-photo:hover, .back-link:hover { background:var(--light); }
   .ios-back { background:var(--blue-d); color:#fff; }
 
+  /* Appui : le retour est immédiat, sans attendre la transition du survol.
+     Les contours d'abord, les actions pleines ensuite (elles l'emportent). */
+  .btn:active, .btn-ghost:active, .btn-photo:active, .btn-blue:active, .regen:active,
+  .btn-second:active, .btn-del:active, .btn-undo:active,
+  .steps-nav a:active, .cash-nav a:active { background:var(--blue-100); transition-duration:0s; }
+  .btn--primary:active, .btn--go:active, .btn-save:active, .btn-primary:active,
+  .verrou-valider:active, button.action:not(.btn-ghost):not(.btn-blue):active {
+    background:var(--blue-900); border-color:var(--blue-900); transition-duration:0s;
+  }
+  .btn--danger:active { background:var(--danger-bg); }
+
+  /* Repère de mise à jour : une valeur ou une ligne qui vient de changer à la
+     suite d'une action faite ailleurs s'éclaire une fois, puis redevient neutre.
+     Jamais en boucle ; rien sous « mouvement réduit ». */
+  @keyframes repere-maj { from { background-color:var(--blue-100); } }
+  .vient-de-changer, tr.vient-de-changer > td { animation:repere-maj .7s var(--ease-out) 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .vient-de-changer, tr.vient-de-changer > td { animation:none; }
+  }
+
   /* Accents de sélection (notamment contours de verre et radio d'envoi). */
   .shape-btn, .mode, .eye-parameters, .advanced-panel { border-color:var(--border); }
   .shape-btn svg path { fill:#e5f0f3; stroke:#557d8e; }
@@ -97,11 +148,9 @@
   .mode.is-on { background:#ebf6f8; box-shadow:0 0 0 2px rgba(64,94,112,.11); }
   .mode:hover { border-color:var(--blue-300); }
   .onglets { background:var(--light); }
-  .sheet header, .sheet>header, .viewer-head,
-  .block--ferraille .block-hdr, .block--papier .block-hdr, .block--elec .block-hdr,
-  .block--comptage .block-hdr, .block--ecart .block-hdr, .block--history .block-hdr {
-    background:#edf6f8; color:var(--ink); border-color:var(--line);
-  }
+  .sheet header, .sheet>header { color:var(--ink); border-color:var(--line); }
+  .viewer-head { background:#edf6f8; color:var(--ink); border-color:var(--line); }
+  .block-hdr { color:var(--ink); border-color:var(--line); }
   .viewer-head h2,.block-hdr h2 { color:var(--ink); }
   .shape-btn span,.eye-parameters legend,.eye-code { color:var(--blue-d); }
 
@@ -122,14 +171,11 @@
   .preview-obj, .cur, .resultat-c, .rgpd-article .toc {
     background:#f1f8fb; border-color:var(--line);
   }
-  .cnt-table tbody tr:nth-child(even),
-  .history-table tbody tr:nth-child(even) td { background:#f8fafb; }
   .cnt-table tbody td { border-bottom-color:var(--line); }
   .comptage-total, .block-hdr h2::before { color:var(--blue-d); }
   .rgpd-article .g th { background:var(--light); }
 
   /* Formulaire Ordonnance : supprimons les fonds verts décoratifs. */
-  .body>table tr>td.obj { background:#f7f9fb; }
   .body>table tr.sect, .body>table tr.sect-act { border-bottom-color:var(--border); }
   .regen, .btn-blue { color:var(--blue-d);border-color:var(--blue); }
   .regen:hover, .btn-blue:hover { background:var(--blue-d);color:#fff; }

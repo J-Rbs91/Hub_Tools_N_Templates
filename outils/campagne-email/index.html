@@ -13,26 +13,11 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FAFBFC">
   <style>
-    /* ── Transition d'écran native + fond animé doux (cohérents avec le hub) ── */
+    /* ── Transition d'écran native (cohérente avec le hub) ── */
     @view-transition { navigation: auto; }
     body { position: relative; isolation: isolate; }
-    body::before {
-      content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(38% 42% at 16% 18%, rgba(31,111,178,.08), transparent 60%),
-        radial-gradient(34% 40% at 84% 16%, rgba(255,196,140,.10), transparent 62%),
-        radial-gradient(46% 52% at 78% 88%, rgba(46,139,87,.06), transparent 60%);
-      filter: blur(8px);
-      animation: bg-drift 38s ease-in-out infinite alternate;
-    }
-    @keyframes bg-drift {
-      0%   { transform: translate3d(-2%, -1.5%, 0) scale(1.04); }
-      50%  { transform: translate3d(1.5%, 2%, 0)  scale(1.09); }
-      100% { transform: translate3d(2.5%, -1%, 0) scale(1.05); }
-    }
     @media (prefers-reduced-motion: reduce) {
       @view-transition { navigation: none; }
-      body::before { animation: none; }
     }
 
     :root {
@@ -337,7 +322,6 @@
       --radius:5px;
     }
     body { background:#f5f3ed; color:var(--ink); }
-    body::before { display:none !important; animation:none !important; }
     :where(a,button,input,select,textarea):focus-visible { outline-color:#425d4f; }
     .ios-back { background:#354e42; box-shadow:0 4px 15px rgba(22,36,27,.18); border-radius:5px; }
 
@@ -400,6 +384,13 @@
       .rgpd-article { padding: 12px 11px 18px; }
       .rgpd-article table.g { min-width: 570px; }
     }
+    /* UXER 04 : tailles de lecture minimales à l'écran (2026-12). */
+    @media screen {
+      :root { --fs-hint: 12px; }
+      .btn { min-height: 44px; }
+      .rgpd-article .src { font-size: 12px; }
+      code { font-size: 12px; }
+    }
 </style>
   <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
 </head>
@@ -409,7 +400,7 @@
 
 <div class="wrap">
 
-  <div class="topbar"><a class="back-link" href="../../">&#8592; Retour aux outils</a></div>
+  <div class="topbar"><a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a></div>
 
   <header class="app-hdr">
     <h1>Campagne e-mail</h1>
@@ -417,7 +408,7 @@
   </header>
 
   <div class="notice">
-    <p class="notice__t">Outil non ouvert &#8212; ne pas utiliser sur une vraie liste de clients</p>
+    <p class="notice__t">Outil non ouvert : ne pas utiliser sur une vraie liste de clients</p>
     <p>
       Cette page n'est pas encore proposée dans le hub&nbsp;: écrire à une liste de clients engage
       le magasin, et les règles à respecter ne sont pas optionnelles.
@@ -434,8 +425,8 @@
     </p>
 
     <div class="row" style="margin-bottom:14px;">
-      <button type="button" class="btn btn--ghost" id="dl-modele">&#11015; Télécharger le modèle CSV</button>
-      <button type="button" class="btn btn--ghost" id="pick-file">&#128193; Choisir un fichier…</button>
+      <button type="button" class="btn btn--ghost" id="dl-modele">Télécharger le modèle CSV</button>
+      <button type="button" class="btn btn--ghost" id="pick-file">Choisir un fichier…</button>
       <input type="file" id="csv-file" accept=".csv,text/csv,text/plain" hidden>
     </div>
 
@@ -536,9 +527,9 @@
       <p class="fld__hint" id="tbl-more"></p>
 
       <div class="row" style="margin-top:12px;">
-        <button type="button" class="btn btn--ghost btn--sm" id="exp-suivi">&#11015; Exporter le suivi (CSV)</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="exp-suivi">Exporter le suivi (CSV)</button>
         <button type="button" class="btn btn--ghost btn--sm" id="reset-statuts">&#8635; Remettre tous les statuts à zéro</button>
-        <button type="button" class="btn btn--danger btn--sm" id="vider">&#128465; Vider la liste</button>
+        <button type="button" class="btn btn--danger btn--sm" id="vider">Vider la liste</button>
       </div>
     </div>
   </section>
@@ -646,7 +637,7 @@
         <p class="cur__who" id="cur-who">-</p>
         <p class="cur__mail" id="cur-mail"></p>
         <div class="row">
-          <button type="button" class="btn btn--primary" id="m-copy">&#128203; Copier le message</button>
+          <button type="button" class="btn btn--primary" id="m-copy">Copier le message</button>
           <button type="button" class="btn btn--ghost" id="m-mailto">&#9993; Ouvrir ma messagerie</button>
           <button type="button" class="btn btn--go" id="m-done">&#10003; Marquer envoyé</button>
           <button type="button" class="btn btn--ghost" id="m-skip">&#8677; Passer</button>
@@ -720,7 +711,7 @@
       </div>
 
       <div class="row">
-        <button type="button" class="btn btn--go" id="run-start">&#128640; Lancer l'envoi</button>
+        <button type="button" class="btn btn--go" id="run-start">Lancer l'envoi</button>
         <button type="button" class="btn btn--ghost" id="run-pause" hidden>&#9208; Pause</button>
         <button type="button" class="btn btn--danger" id="run-stop" hidden>&#9209; Arrêter</button>
       </div>
@@ -778,7 +769,7 @@
 
     <!-- Contenu de référence intégré dans l'outil, sans modifier les fonctions d'envoi. -->
     <details class="help rgpd-inline" id="rgpd-complet">
-      <summary>Écrire à ses clients : rappel RGPD complet — Consentement · Prospection</summary>
+      <summary>Écrire à ses clients : rappel RGPD complet : consentement, prospection</summary>
       <div class="help__body rgpd-article">
 
     <p class="lead">

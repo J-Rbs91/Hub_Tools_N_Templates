@@ -28,7 +28,7 @@
 <a class="ios-back" href="../../" aria-label="Retour &#224; l'accueil">&#8592; Retour</a>
 
 <div class="topbar">
-  <a class="back-link" href="../../">&#8592; Retour aux outils</a>
+  <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
   <button type="button" class="reverrouiller" id="reverrouiller">Verrouiller</button>
 </div>
 
@@ -75,7 +75,7 @@
 
       <div class="oeils">
       <div class="oeil-groupe">
-        <h3>OD, oeil droit</h3>
+        <h3>OD, œil droit</h3>
         <div class="grille-champs">
           <div class="champ">
             <label for="a-od-sph">Sphère (D) <span class="req" aria-hidden="true">*</span></label>
@@ -91,14 +91,14 @@
           </div>
           <div class="champ">
             <label for="a-od-vertex">DVO (mm)</label>
-            <input type="text" inputmode="decimal" id="a-od-vertex" aria-describedby="a-aide" value="15" aria-label="OD distance verre-oeil en millimètres">
+            <input type="text" inputmode="decimal" id="a-od-vertex" aria-describedby="a-aide" value="15" aria-label="OD distance verre-œil en millimètres">
           </div>
         </div>
         <div class="sortie" id="a-od-out" role="status" aria-live="polite"></div>
       </div>
 
       <div class="oeil-groupe">
-        <h3>OG, oeil gauche</h3>
+        <h3>OG, œil gauche</h3>
         <div class="grille-champs">
           <div class="champ">
             <label for="a-og-sph">Sphère (D) <span class="req" aria-hidden="true">*</span></label>
@@ -114,7 +114,7 @@
           </div>
           <div class="champ">
             <label for="a-og-vertex">DVO (mm)</label>
-            <input type="text" inputmode="decimal" id="a-og-vertex" aria-describedby="a-aide" value="15" aria-label="OG distance verre-oeil en millimètres">
+            <input type="text" inputmode="decimal" id="a-og-vertex" aria-describedby="a-aide" value="15" aria-label="OG distance verre-œil en millimètres">
           </div>
         </div>
         <div class="sortie" id="a-og-out" role="status" aria-live="polite"></div>
@@ -138,7 +138,7 @@
 
       <div class="oeils">
         <div class="oeil-groupe">
-          <h3>OD, oeil droit</h3>
+          <h3>OD, œil droit</h3>
 
           <div class="sous-groupe">
             <div class="sous-groupe-titre">Lentille portée</div>
@@ -175,7 +175,7 @@
               </div>
               <div class="champ">
                 <label for="b-od-dist">DVO (mm)</label>
-                <input type="text" inputmode="decimal" id="b-od-dist" aria-describedby="b-aide" value="15" aria-label="OD distance verre-oeil de la surréfraction en millimètres">
+                <input type="text" inputmode="decimal" id="b-od-dist" aria-describedby="b-aide" value="15" aria-label="OD distance verre-œil de la surréfraction en millimètres">
               </div>
             </div>
           </div>
@@ -205,7 +205,7 @@
         </div>
 
         <div class="oeil-groupe">
-          <h3>OG, oeil gauche</h3>
+          <h3>OG, œil gauche</h3>
 
           <div class="sous-groupe">
             <div class="sous-groupe-titre">Lentille portée</div>
@@ -242,7 +242,7 @@
               </div>
               <div class="champ">
                 <label for="b-og-dist">DVO (mm)</label>
-                <input type="text" inputmode="decimal" id="b-og-dist" aria-describedby="b-aide" value="15" aria-label="OG distance verre-oeil de la surréfraction en millimètres">
+                <input type="text" inputmode="decimal" id="b-og-dist" aria-describedby="b-aide" value="15" aria-label="OG distance verre-œil de la surréfraction en millimètres">
               </div>
             </div>
           </div>
@@ -292,7 +292,7 @@
 
       <div class="oeils">
       <div class="oeil-groupe">
-        <h3>OD, oeil droit</h3>
+        <h3>OD, œil droit</h3>
         <div class="grille-champs">
           <div class="champ">
             <label for="c-od-sph">Sphère cible (D) <span class="req" aria-hidden="true">*</span></label>
@@ -311,7 +311,7 @@
       </div>
 
       <div class="oeil-groupe">
-        <h3>OG, oeil gauche</h3>
+        <h3>OG, œil gauche</h3>
         <div class="grille-champs">
           <div class="champ">
             <label for="c-og-sph">Sphère cible (D) <span class="req" aria-hidden="true">*</span></label>
@@ -524,7 +524,7 @@
   function texteAffichableProbleme(p) {
     switch (p.code) {
       case 'SPHERE_MANQUANTE':
-        return 'la sphère est obligatoire dès qu\'un autre champ de cet oeil est renseigné.';
+        return 'la sphère est obligatoire dès qu\'un autre champ de cet œil est renseigné.';
       case 'SPHERE_INVALIDE':
         return 'la sphère doit être un nombre, par exemple -3,00.';
       case 'CYLINDRE_INVALIDE':
@@ -532,7 +532,7 @@
       case 'AXE_INVALIDE':
         return 'l\'axe doit être un nombre entre 0 et 180 degrés (0 étant lu comme 180).';
       case 'AXE_INCOHERENT_CYLINDRE_NUL':
-        return 'un axe a été renseigné alors que le cylindre est nul : incohérent, aucun calcul n\'a été effectué pour cet oeil.';
+        return 'un axe a été renseigné alors que le cylindre est nul : incohérent, aucun calcul n\'a été effectué pour cet œil.';
       case 'AXE_MANQUANT':
         return 'l\'axe est obligatoire dès que le cylindre n\'est pas nul.';
       case 'DISTANCE_NON_NUMERIQUE':
@@ -549,7 +549,7 @@
       case 'CALCUL_NON_INTERPRETABLE':
         return 'cette combinaison de puissance et de distance ne peut pas être calculée : vérifier la saisie.';
       case 'PRESCRIPTION_INVALIDE':
-        return 'la prescription saisie est incohérente ou incomplète pour cet oeil : vérifier sphère, cylindre et axe.';
+        return 'la prescription saisie est incohérente ou incomplète pour cet œil : vérifier sphère, cylindre et axe.';
       case 'AUCUN_RESULTAT':
         return 'aucune combinaison ni alternative trouvée dans le catalogue de démonstration pour cette cible.';
       default:
@@ -615,7 +615,7 @@
     }
 
     if (sphVide) {
-      return refusRx('sph', 'SPHERE_MANQUANTE', "la sphère est obligatoire dès qu'un autre champ de cet oeil est renseigné.");
+      return refusRx('sph', 'SPHERE_MANQUANTE', "la sphère est obligatoire dès qu'un autre champ de cet œil est renseigné.");
     }
     var sph = parseNombre(sphRaw);
     if (Number.isNaN(sph)) {
@@ -644,7 +644,7 @@
     }
 
     if (cyl === 0 && !axeVide) {
-      return refusRx('axe', 'AXE_INCOHERENT_CYLINDRE_NUL', "un axe a été renseigné alors que le cylindre est nul : incohérent, aucun calcul n'a été effectué pour cet oeil.");
+      return refusRx('axe', 'AXE_INCOHERENT_CYLINDRE_NUL', "un axe a été renseigné alors que le cylindre est nul : incohérent, aucun calcul n'a été effectué pour cet œil.");
     }
     if (cyl !== 0 && axeVide) {
       return refusRx('axe', 'AXE_MANQUANT', "l'axe est obligatoire dès que le cylindre n'est pas nul.");
@@ -666,7 +666,7 @@
      3. l'enchainement vers la recherche catalogue existait (les cibles y sont
         recopiees) mais depuis un onglet masque, donc invisible.             */
 
-  var NOM_OEIL = { od: "l'oeil droit", og: "l'oeil gauche" };
+  var NOM_OEIL = { od: "l'œil droit", og: "l'œil gauche" };
 
   function listerYeux(liste) {
     return liste.map(function (o) { return NOM_OEIL[o]; }).join(' et ');
@@ -733,7 +733,7 @@
   function rendreBilan(suiteId, blocId, bilan, textes, actionSucces) {
     var parties = [];
     if (bilan.calcules.length) {
-      parties.push(textes.succes(listerYeux(bilan.calcules)));
+      parties.push(textes.succes(listerYeux(bilan.calcules), bilan.calcules));
       if (bilan.reserve) { parties.push('Une réserve accompagne le résultat, elle est affichée avec lui.'); }
     }
     if (bilan.aCorriger.length) {
@@ -745,8 +745,13 @@
     if (bilan.aCorriger.length) {
       actions.push({ texte: 'Corriger la saisie', action: function () { focusPremierInvalide(blocId); } });
     }
-    if (bilan.calcules.length && actionSucces) { actions.push(actionSucces); }
+    /* Une suite indisponible n'est pas proposée ici : l'onglet grisé la signale déjà. */
+    if (bilan.calcules.length && actionSucces && !actionSucces.disabled) { actions.push(actionSucces); }
     rendreSuite(suiteId, parties.join(' '), actions);
+    /* Le bilan s'insère sous le bouton, que les résultats viennent de pousser vers
+       le bas : on l'amène dans l'écran, sans déplacement s'il y est déjà. */
+    var suite = document.getElementById(suiteId);
+    if (suite && !suite.hidden && suite.scrollIntoView) { suite.scrollIntoView({ block: 'nearest' }); }
   }
 
   /* Assignee par le bloc des onglets, en fin de script : les enchainements
@@ -756,6 +761,15 @@
   /* ══════════════ BLOC A ══════════════ */
 
   var dernieresCibles = { od: null, og: null };
+
+  /* Rappel des cibles à côté du bouton de calcul : sur téléphone, le résultat
+     de l'œil droit se trouve un écran plus haut que le bouton. Mêmes valeurs
+     et même écriture que dans les cartes ; aucun calcul ici. */
+  function lireCibles(yeux, ecrire) {
+    return yeux.map(function (oeil) {
+      return oeil.toUpperCase() + ' ' + ecrire(dernieresCibles[oeil]);
+    }).join('\xa0; ');
+  }
 
   /* Origine des cibles recopiees dans le bloc C, par oeil. Un champ rempli
      par un autre module doit dire d'ou il vient, sinon l'opticien retrouve
@@ -882,8 +896,12 @@
     renderDetailsA(theoriquesParOeil);
 
     rendreBilan('a-suite', 'bloc-a', bilan, {
-      succes: function (yeux) { return 'Correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
-      vide: "Aucun oeil renseigné : saisissez au moins une sphère, puis relancez le calcul.",
+      succes: function (yeux, liste) {
+        return 'Correction normée : ' + lireCibles(liste, function (cible) {
+          return cible.cyl ? formatRx(cible) : formatD(cible.sph);
+        }) + '. Détail par œil au-dessus.';
+      },
+      vide: "Aucun œil renseigné : saisissez au moins une sphère, puis relancez le calcul.",
     }, {
       texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',
       disabled: !catalogueDisponible(),
@@ -911,7 +929,7 @@
     }
     if (resultat.cible) { ligneDetail(dl, 'Nouvelle correction cible', formatRx(resultat.cible)); }
     if (!dl.hasChildNodes()) {
-      ligneDetail(dl, 'Calcul non effectué', 'aucune valeur intermédiaire disponible pour cet oeil');
+      ligneDetail(dl, 'Calcul non effectué', 'aucune valeur intermédiaire disponible pour cet œil');
     }
     det.appendChild(dl);
     return det;
@@ -1012,7 +1030,9 @@
     });
 
     rendreBilan('b-suite', 'bloc-b', bilan, {
-      succes: function (yeux) { return 'Nouvelle correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
+      succes: function (yeux, liste) {
+        return 'Nouvelle correction cible : ' + lireCibles(liste, formatRx) + '. Détail par œil au-dessus.';
+      },
       vide: "Aucune lentille portée renseignée : saisissez au moins sa sphère, puis relancez le calcul.",
     }, {
       texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',

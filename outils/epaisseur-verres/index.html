@@ -11,27 +11,11 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FAFBFC">
   <style>
-    /* ── Transition d'écran native + fond animé doux (cohérents avec le hub) ── */
+    /* ── Transition d'écran native (cohérente avec le hub) ── */
     @view-transition { navigation: auto; }
     body { position: relative; isolation: isolate; }
-    body::before {
-      content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(38% 42% at 16% 18%, rgba(31,111,178,.08), transparent 60%),
-        radial-gradient(34% 40% at 84% 16%, rgba(255,196,140,.10), transparent 62%),
-        radial-gradient(46% 52% at 78% 88%, rgba(46,139,87,.06), transparent 60%);
-      filter: blur(8px);
-      animation: bg-drift 38s ease-in-out infinite alternate;
-    }
-    @keyframes bg-drift {
-      0%   { transform: translate3d(-2%, -1.5%, 0) scale(1.04); }
-      50%  { transform: translate3d(1.5%, 2%, 0)  scale(1.09); }
-      100% { transform: translate3d(2.5%, -1%, 0) scale(1.05); }
-    }
-    @media print { body::before { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       @view-transition { navigation: none; }
-      body::before { animation: none; }
     }
     :root {
       --blue: #1F6FB2; --blue-d: #175A92; --ink: #1A2A3A; --bg: #F4F7FA;
@@ -309,19 +293,12 @@
     .profiles-nav { display: flex; align-items: center; gap: 7px; }
     .profiles-nav .btn {
       min-width: 38px; min-height: 38px; padding: 6px 10px; font-size: var(--fs-xl); line-height: 1;
-      animation: profiles-arrow-hint 3s ease-in-out infinite;
     }
-    .profiles-nav .btn:disabled { opacity: .4; cursor: not-allowed; animation: none; }
-    .profiles-nav .btn:hover, .profiles-nav .btn:focus-visible { animation: none; transform: translateX(0); }
+    .profiles-nav .btn:disabled { opacity: .4; cursor: not-allowed; }
     .profiles-status { min-width: 116px; text-align: center; font-size: var(--fs-hint); font-weight: 700; color: var(--grey); }
     .profiles-carousel { overflow: hidden; }
     .profiles-slide { display: none; min-width: 0; }
     .profiles-slide.is-active { display: block; }
-    @keyframes profiles-arrow-hint {
-      0%, 16.67%, 100% { transform: translateX(0); }
-      3.33%, 10% { transform: translateX(-2px); }
-      6.67%, 13.33% { transform: translateX(2px); }
-    }
     .profiles-slide h3 { font-size: var(--fs-base); color: var(--blue-d); margin-bottom: 10px; }
     .profiles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .profile-eye { min-width: 0; padding: 10px; background: #F8FBFE; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
@@ -372,9 +349,6 @@
       .profiles-status { min-width: 90px; }
       .compare-viewers, .compare-profiles { grid-template-columns: 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .profiles-nav .btn { animation: none; }
-    }
 
     /* Mesure de fréquentation : mention discrète, jamais imprimée. */
     .cgu-link {
@@ -387,6 +361,14 @@
       color: var(--grey, #5A6B7B);
     }
     @media print { .cgu-link { display: none; } }
+    /* Feuille imprimée : la composition d'écran (analyses en pleine largeur) revient
+       à la disposition d'origine, saisies à gauche, 3D, épaisseurs et vues à droite. */
+    @media print {
+      .layout { grid-template-rows:auto 1fr; }
+      .layout > .layout-col--form { grid-column:1;grid-row:1 / span 2; }
+      .layout > .layout-col--results { grid-column:2;grid-row:1; }
+      .layout > .layout-wide { grid-column:2;grid-row:2; }
+    }
 
     /* UXER : identité Répertoire professionnel. Mise en forme uniquement. */
     :root {
@@ -395,7 +377,6 @@
       --radius:5px;
     }
     body { background:#f5f3ed; color:var(--ink); }
-    body::before { display:none !important; animation:none !important; }
     :where(a,button,input,select,textarea):focus-visible { outline-color:#425d4f; }
     .ios-back { background:#354e42; box-shadow:0 4px 15px rgba(22,36,27,.18); border-radius:5px; }
 
@@ -433,7 +414,7 @@
       .steps-nav {
         position:sticky;top:0;z-index:26;background:rgba(245,243,237,.98);
         display:flex;overflow-x:auto;gap:4px;padding:9px 0;margin:0 0 18px;
-        border-top:1px solid #b7c3b7;border-bottom:1px solid var(--line);
+        border-top:1px solid var(--border,#c4d8e0);border-bottom:1px solid var(--line);
         scrollbar-width:thin;white-space:nowrap;
       }
       .steps-nav a {
@@ -442,8 +423,8 @@
         font-size:12px;font-weight:650;transition:background .12s ease;
       }
       .steps-nav a span { font-size:10px;font-weight:750;opacity:.65;font-variant-numeric:tabular-nums; }
-      .steps-nav a:hover { background:#e7ebe5; }
-      .steps-nav a[aria-current="location"] { background:#e3ebe2;color:#273f32; }
+      .steps-nav a:hover { background:var(--light,#edf6f8); }
+      .steps-nav a[aria-current="location"] { background:var(--light,#edf6f8);color:#273f32; }
       .steps-nav a:focus-visible { outline:2px solid var(--blue);outline-offset:-2px; }
       .layout { display:grid;grid-template-columns:minmax(465px,.86fr) minmax(0,1.14fr);align-items:start;gap:18px; }
       .layout-col { min-width:0; }
@@ -462,42 +443,42 @@
       .field { min-width:0;margin-bottom:16px; }
       .field > label { color:var(--ink);font-size:12px;font-weight:650;margin-bottom:7px; }
       input:not([type=checkbox]):not([type=range]):not([type=file]), select {
-        min-height:43px;color:var(--ink);font-size:14px;border:1px solid #bdc8be;
+        min-height:43px;color:var(--ink);font-size:14px;border:1px solid var(--border,#c4d8e0);
         border-radius:4px;background:#fff;padding:9px 11px;
       }
       input:not([type=checkbox]):not([type=range]):focus,select:focus {
-        border-color:var(--blue);outline:2px solid rgba(66,93,79,.3);outline-offset:1px;
+        border-color:var(--blue);outline:2px solid rgba(64,94,112,.3);outline-offset:1px;
       }
-      select:disabled { background:#eff1ed;color:#6a756b; }
+      select:disabled { background:var(--light,#edf6f8);color:var(--grey,#626e7c); }
       input[type=checkbox],input[type=range] { accent-color:var(--blue); }
       .shapes { grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0; }
       .shape-cell { min-width:0; }
       .shape-btn {
         position:relative;min-height:94px;gap:9px;justify-content:center;
-        border:1px solid #cdd6cb;border-radius:5px;background:#fdfefa;
+        border:1px solid var(--border,#c4d8e0);border-radius:5px;background:var(--white,#fff);
         padding:14px 8px 12px;
       }
       .shape-btn svg { width:100%;height:43px; }
       .shape-btn svg path { fill:#e4ebe4;stroke:#4c6857;stroke-width:2; }
       .shape-btn span { color:var(--ink);font-size:12px;font-weight:650;line-height:1.25; }
-      .shape-btn:hover { background:#f3f7f1;border-color:var(--blue); }
+      .shape-btn:hover { background:var(--light,#edf6f8);border-color:var(--blue); }
       .shape-btn.active, .shape-perso .shape-btn.active {
-        border:2px solid var(--blue);background:#e9f0e7;
-        box-shadow:0 0 0 2px rgba(66,93,79,.08);padding:13px 7px 11px;
+        border:2px solid var(--blue);background:var(--light,#edf6f8);
+        box-shadow:0 0 0 2px rgba(64,94,112,.08);padding:13px 7px 11px;
       }
       .shape-btn.active::after { content:"✓";position:absolute;top:5px;right:9px;color:var(--blue-d);font-size:12px;font-weight:800; }
       .shape-btn.active svg path, .shape-perso .shape-btn.active svg path { fill:#c9dbc8;stroke:#354e42; }
       .shape-btn.active span, .shape-perso .shape-btn.active span { color:var(--blue-d); }
-      .shape-del { width:27px;height:27px;top:-7px;right:-7px;border-color:#bfcabd;color:#a1342b;border-radius:50%; }
+      .shape-del { width:27px;height:27px;top:-7px;right:-7px;border-color:var(--border,#c4d8e0);color:#a1342b;border-radius:50%; }
       .hint { font-size:11px;color:var(--grey);line-height:1.5; }
       .btn,.btn-photo {
         min-height:40px;display:inline-flex;align-items:center;justify-content:center;
-        border:1px solid #b7c6b8;border-radius:4px;background:transparent;
+        border:1px solid var(--border,#c4d8e0);border-radius:4px;background:transparent;
         color:var(--blue-d);font-size:12px;font-weight:650;padding:9px 12px;
       }
-      .btn:hover,.btn-photo:hover { background:#eaf0e7; }
+      .btn:hover,.btn-photo:hover { background:var(--light,#edf6f8); }
       .btn:focus-visible { outline:2px solid var(--blue);outline-offset:2px; }
-      .btn-photo { width:100%;margin-top:0;border-style:solid;background:#f5f7f3; }
+      .btn-photo { width:100%;margin-top:0;border-style:solid;background:transparent; }
       .frame-dimensions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
       .frame-dimensions .field { min-width:0; }
       .check { font-weight:600;font-size:12px;color:var(--ink);gap:10px;align-items:flex-start;line-height:1.45; }
@@ -513,8 +494,6 @@
       .eye-name { display:none; }
       .eyes td input { min-width:0;width:100%;min-height:40px!important;padding:8px 3px!important;text-align:center;font-size:12px!important; }
       .eyes-actions { margin-top:15px; }
-      .eyes-actions .btn { min-height:39px; }
-      .results-card { background:#fdfefa; }
       .res-eyes { font-variant-numeric:tabular-nums; }
       .res-eyes th,.res-eyes td { padding:11px 6px;border-bottom:1px solid var(--line); }
       .res-eyes thead th { text-transform:none;letter-spacing:0;font-weight:650;font-size:10px; }
@@ -523,7 +502,7 @@
       #merid { color:var(--grey); }
       .notes { background:#fdf5e7;border-radius:4px;border-color:#e8c489;font-size:11px; }
       .viewer-card { padding:0; }
-      .viewer-head { padding:17px 18px;background:#eef1eb;gap:12px; }
+      .viewer-head { padding:17px 18px;background:var(--light,#edf6f8);gap:12px; }
       .viewer-head h2 { display:flex;align-items:center;gap:12px; }
       .viewer-badge { font-size:11px;color:var(--grey); }
       #viewport { height:420px; }
@@ -532,13 +511,12 @@
         border-radius:3px;color:#f2f5f4;font-size:10px;line-height:1.45;max-width:700px;
       }
       .vp-sides { color:#edf1f5; }
-      .viewer-tools { padding:15px 18px 20px; }
       .btn-row { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 10px; }
       .btn-row .btn { width:100%;min-height:43px; }
       .btn-row .btn--emphasis { border-color:var(--blue);background:var(--blue);color:#fff; }
       .btn-row .btn--emphasis:hover { background:var(--blue-d); }
       .advanced-panel {
-        border:1px solid var(--line);background:#fcfdf9;border-radius:4px;margin:0 0 10px;
+        border:1px solid var(--line);background:var(--bg,#fafbfc);border-radius:4px;margin:0 0 10px;
         overflow:hidden;
       }
       .advanced-panel summary {
@@ -548,15 +526,13 @@
       .advanced-panel summary::-webkit-details-marker { display:none; }
       .advanced-panel summary::before { content:"＋";color:var(--blue-d);margin-right:3px;font-size:15px; }
       .advanced-panel[open] summary::before { content:"−"; }
-      .advanced-panel summary:hover { background:#eef2ec; }
+      .advanced-panel summary:hover { background:var(--light,#edf6f8); }
       .advanced-panel summary:focus-visible { outline:2px solid var(--blue);outline-offset:-2px; }
       .advanced-inner,.cal { padding:15px 14px;border-top:1px solid var(--line);margin:0; }
       .advanced-inner>.field { margin-bottom:3px; }
       .advanced-panel--cal { margin-top:10px; }
       .cal { background:transparent;font-size:11px; }
       .cal .hint { margin-top:0; }
-      .viewer-display { margin:16px 0 0; }
-      .viewer-display .subhead { font-size:11px;margin:10px 0; }
       .vp-legend { margin:13px 0; }
       .profiles-card { margin-top:14px!important; }
       .profiles-head { align-items:center;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:17px; }
@@ -565,8 +541,8 @@
       .profiles-slide h3 { font-size:12px;letter-spacing:0;font-weight:650; }
       .compare-card { scroll-margin-top:90px; }
       .pm__hd { background:var(--blue-d); }
-      .pm__ft { background:#f5f3ed; }
-      .pm-side button.on { background:#e5efe2;border-color:var(--blue);box-shadow:0 0 0 2px rgba(66,93,79,.1); }
+      .pm__ft { background:var(--bg,#fafbfc); }
+      .pm-side button.on { background:var(--light,#edf6f8);border-color:var(--blue);box-shadow:0 0 0 2px rgba(64,94,112,.1); }
       .cgu-link { margin-top:16px; }
     }
     @media screen and (max-width:1120px) {
@@ -606,7 +582,7 @@
       .eyes tbody { display:grid;gap:12px; }
       .eyes tbody tr {
         display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-        border:1px solid var(--line);background:#fbfcf8;border-radius:4px;padding:13px 12px;
+        border:1px solid var(--line);background:var(--bg,#fafbfc);border-radius:4px;padding:13px 12px;
       }
       .eyes tbody th { grid-column:1/-1;display:flex;gap:9px;align-items:baseline;padding:0 0 8px;border-bottom:1px solid var(--line); }
       .eye-name { display:inline;font-size:11px;color:var(--grey);font-weight:550; }
@@ -616,9 +592,6 @@
       .eyes td input { font-size:14px!important;text-align:left!important;padding:9px 10px!important; }
       .eyes-actions { justify-content:stretch; }
       .eyes-actions .btn { width:100%; }
-      .res-eyes { display:block;overflow-x:auto;max-width:100%; }
-      .res-eyes thead th { white-space:nowrap; }
-      .res-eyes td { white-space:nowrap; }
       .viewer-head { padding:14px 13px; }
       .viewer-tools { padding:13px 12px 16px; }
       #viewport { height:min(72vw,380px);min-height:270px; }
@@ -649,7 +622,7 @@
       .subsection-title { font-size:12px;color:var(--blue-d);letter-spacing:0;font-weight:750;
         margin:18px 0 13px;padding-bottom:9px;border-bottom:1px solid var(--line);text-transform:none; }
       .eye-parameters-group { display:grid;gap:10px;min-width:0; }
-      .eye-parameters { border:1px solid var(--line);border-radius:5px;margin:0;padding:13px 14px 2px;min-width:0;background:#f8faf6; }
+      .eye-parameters { border:1px solid var(--line);border-radius:5px;margin:0;padding:13px 14px 2px;min-width:0;background:var(--bg,#fafbfc); }
       .eye-parameters legend { padding:0 7px;margin-left:1px;font-size:12px;color:var(--blue-d);font-weight:700; }
       .eye-parameters legend span { font-size:11px;color:var(--grey);font-weight:550;margin-left:6px; }
       .eye-fields { display:grid;gap:10px;min-width:0; }
@@ -667,46 +640,242 @@
       .special-base .hint { margin-top:8px; }
       .eyes-actions { margin-top:16px; }
       .eyes-actions .btn { width:100%; }
-      .viewer-primary { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px; }
-      .viewer-primary .check--primary { min-height:47px;border:1px solid var(--line);background:#f8faf6;
-        padding:12px;display:flex;align-items:center;gap:9px;margin:0;border-radius:4px;font-size:12px; }
-      .viewer-primary .btn--emphasis { min-height:47px;grid-row:1 / span 2;grid-column:2; }
-      .viewer-primary .check--primary input[type=checkbox] { width:19px;height:19px; }
-      #frame-options { border:1px solid #c9d5cb;border-radius:5px;padding:13px 14px 2px;
-        margin:6px 0 12px;background:#f9fbf7; }
+      #frame-options { border:1px solid var(--border,#c4d8e0);border-radius:5px;padding:13px 14px 2px;
+        margin:6px 0 12px;background:var(--bg,#fafbfc); }
       #frame-options[hidden] { display:none!important; }
       #frame-options>.check { padding:6px 0; }
       #frame-options .advanced-panel { margin-top:10px;margin-bottom:12px; }
       #frame-options .advanced-panel .advanced-inner { padding:13px; }
       #frame-options .advanced-inner>.field { margin:0; }
-      .viewer-secondary { margin:13px 0;grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .viewer-secondary .btn { background:#fffefa; }
       .thickness-summary { margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line); }
-      .thickness-summary .res-eyes { display:block;overflow-x:auto;max-width:100%; }
-      .thickness-summary .res-eyes th,.thickness-summary .res-eyes td { white-space:nowrap; }
       .thickness-summary #merid { margin-top:12px;font-size:12px;line-height:1.6; }
       .profiles-carousel { padding-top:4px; }
       .profiles-slide h3 { padding-bottom:10px;border-bottom:1px solid var(--line); }
       .profiles-head { flex-wrap:wrap; }
     }
     @media screen and (min-width:1121px) {
-      .layout { grid-template-columns:minmax(480px,.9fr) minmax(0,1.1fr); }
     }
     @media screen and (max-width:680px) {
       .eye-parameters { padding:11px 10px 2px; }
       .eye-fields--rx { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .eye-fields--rx .field:last-child { grid-column:1/-1;max-width:calc(50% - 5px); }
       .glass-fields { grid-template-columns:minmax(0,1fr);gap:0; }
-      .viewer-primary { grid-template-columns:minmax(0,1fr); }
-      .viewer-primary .btn--emphasis { grid-row:auto;grid-column:auto; }
-      .viewer-primary .check--primary { min-height:44px; }
-      .viewer-secondary { grid-template-columns:repeat(2,minmax(0,1fr)); }
       #frame-options { padding:11px 12px 2px; }
       .thickness-summary { margin-bottom:16px;padding-bottom:15px; }
-      .thickness-summary .res-eyes { font-size:11px; }
       .profiles-card .profiles-head { margin-bottom:13px; }
     }
-</style>
+
+    /* UXER 04 : finition (2026-12) et composition (seconde passe).
+       Aucune règle de calcul, de forme ni de rendu.
+       Composition : ce que l'on règle est à gauche (01 à 05) ; ce que l'on
+       obtient, vue 3D et épaisseurs, est à droite et reste à l'écran pendant
+       la saisie ; les analyses détaillées occupent la pleine largeur dessous.
+       Niveaux d'expressivité : l'épaisseur la plus forte de chaque verre est
+       le résultat primaire ; la vue 3D l'illustre ; les réglages de vue et
+       de montage restent utilitaires. */
+    .layout-wide { grid-column:1 / -1;min-width:0; }
+    .res-eyes caption { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+    .res-eyes th, .res-eyes td, .res-eyes th:first-child, .res-eyes td:first-child { text-align:center; }
+    .readout { display:none; }
+    .vp-hint__tactile { display:none; }
+    @media (pointer:coarse) {
+      .vp-hint__souris { display:none; }
+      .vp-hint__tactile { display:inline; }
+    }
+    @media screen {
+      :root { --fs-hint:12px;--fs-micro:12px; }
+      .steps-nav a { min-height:44px;padding:9px 12px;font-size:14px;font-weight:600; }
+      .steps-nav a span { font-size:12px;opacity:1;color:var(--grey); }
+      .check { min-height:44px;align-items:center; }
+      input[type=range] { min-height:28px; }
+      .card h2, .viewer-head h2, .profiles-head h2 { font-size:17px; }
+      .step-index { font-size:12px; }
+      .field > label, .eye-fields .field label, .check { font-size:14px;font-weight:550; }
+      .hint, .form-instruction, .slider-ends, .viewer-badge, .profiles-status { font-size:13px; }
+      input:not([type=checkbox]):not([type=range]):not([type=file]), select { min-height:44px;font-size:16px; }
+      .shape-btn span { font-size:13px; }
+      .profiles-nav .btn { min-width:44px;min-height:44px; }
+      .btn, .btn-photo { min-height:44px;font-size:14px;transition:background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease; }
+      .btn-photo { margin-top:10px; }
+
+      /* OD / OG : un filet et un repère fort, plus de caisson teinté par œil. */
+      main .eye-parameters { border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0 0; }
+      main .eye-parameters legend { padding:0 12px 0 0;margin:0;font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--ink); }
+      main .eye-parameters legend span { font-size:13px;font-weight:500;letter-spacing:0; }
+      .eye-parameters-group { gap:6px;margin-bottom:6px; }
+
+      /* Réglages repliés : le signe et le libellé se lisent ensemble, à gauche. */
+      main .advanced-panel { border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent; }
+      main .advanced-panel + .advanced-panel { border-top:0; }
+      .advanced-panel summary { justify-content:flex-start;gap:10px;min-height:44px;padding:10px 0;font-size:14px;font-weight:600;color:var(--blue-d); }
+      .advanced-panel summary::before { width:14px;margin-right:0;text-align:center; }
+      .advanced-panel summary:hover { background:transparent;color:var(--ink); }
+      .advanced-inner, .cal { padding:14px 0 16px;border-top:0; }
+      .cal { font-size:13px; }
+
+      /* Navigation et lecture en direct, épinglées ensemble. La lecture
+         n'apparaît que lorsque le tableau des épaisseurs est hors de l'écran. */
+      .steps-dock { position:sticky;top:0;z-index:26;margin:0 0 18px; }
+      main .steps-nav { position:static;margin:0; }
+      .readout {
+        position:absolute;top:100%;left:0;right:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;
+        padding:9px 14px;background:var(--blue-d);color:#fff;text-decoration:none;font-size:14px;font-weight:650;
+        font-variant-numeric:tabular-nums;box-shadow:0 8px 14px -10px rgba(20,35,45,.5);
+        transition:opacity var(--dur-2,.18s) var(--ease-out,ease),transform var(--dur-2,.18s) var(--ease-out,ease);
+      }
+      .readout[hidden] { display:none; }
+      @starting-style { .readout { opacity:0;transform:translateY(-6px); } }
+      .readout__label { font-size:12px;font-weight:600;opacity:.85; }
+      .readout__go { margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px; }
+      .readout:focus-visible { outline:2px solid #fff;outline-offset:-4px; }
+      /* Le bandeau d'étapes reste en haut : la marge de défilement de la page lui
+         réserve sa place et celle de la lecture en direct qui peut s'y ajouter, pour
+         les ancres comme pour un champ atteint au clavier (y compris en remontant). */
+      html { scroll-padding-top:128px; }
+      /* La réserve ci-dessus vaut pour le contenu, pas pour le bandeau collant lui-même :
+         sans cette exception, tabuler dans ses liens ramenait la page vers le haut. */
+      .steps-dock a { scroll-margin-top:-240px; }
+      .layout-col--form .form-card, #view-3d, #profiles, .compare-card { scroll-margin-top:0; }
+
+      .compare-viewer-hint { font-size:12px;color:rgba(255,255,255,.85); }
+      /* Résultat : la vue, sa barre, puis les épaisseurs du côté de chaque verre. */
+      .layout-wide { display:grid;gap:14px; }
+      .layout-wide .card { margin:0!important; }
+      .layout-wide .profiles-carousel, .layout-wide .compare-slots, .layout-wide .compare-viewers, .layout-wide .compare-profiles { max-width:1040px; }
+      main .viewer-head { background:transparent;border-bottom:1px solid var(--line); }
+      main .viewer-head { flex-wrap:wrap;padding:10px 18px;min-height:64px; }
+      .viewer-head .btn { margin-left:auto; }
+      .viewer-badge { display:none; }
+      .vp-hint { font-size:12px;left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:6px 12px;transition:opacity var(--dur-2,.18s) ease; }
+      #viewport.dragging .vp-hint { opacity:0; }
+      .viewer-bar { display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line); }
+      .viewer-bar .check { margin:0 0 0 8px; }
+      .viewer-bar .vp-legend { margin:0 0 0 auto;font-size:13px; }
+      .viewer-bar .vp-legend-overhang { flex-basis:100%;margin:0; }
+      #view-3d .advanced-panel--cal { display:none;margin:0 18px;border-top:0; }
+      #view-3d.is-echelle-11 .advanced-panel--cal { display:block; }
+      #view-3d .thickness-summary { margin:0;padding:2px 18px 0;border-bottom:0; }
+      .res-eyes { table-layout:fixed; }
+      .res-eyes thead th { width:36%;padding:12px 6px 9px;font-size:15px;font-weight:700;color:var(--ink); }
+      .res-eyes tbody th { font-size:13px;font-weight:500;color:var(--grey); }
+      .res-eyes tbody th, .res-eyes tbody td { padding:7px 6px;font-variant-numeric:tabular-nums; }
+      .res-eyes tbody td { font-size:15px;font-weight:500;color:var(--ink); }
+      .res-eyes tbody td.big { font-size:22px;font-weight:750;line-height:1.2; }
+      .res-eyes tbody tr:last-child th, .res-eyes tbody tr:last-child td { border-bottom:0; }
+      .res-eyes td.is-changed { animation:res-maj .7s var(--ease-out,ease) 1; }
+      .thickness-summary #merid { margin-top:0;font-size:13px;line-height:1.6; }
+      main .notes { font-size:13px;line-height:1.5; }
+      #view-3d .thickness-summary:has(.merid-line), #view-3d .thickness-summary:has(.notes li) { padding-bottom:14px; }
+
+      /* Montage : la case, puis ses options en retrait. */
+      #form-mount > .check { margin:0; }
+      main #frame-options { border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;margin:2px 0 0 9px;padding:0 0 0 16px; }
+      #frame-options > .check { min-height:44px;align-items:center;padding:0; }
+      #frame-options .advanced-panel { margin:4px 0 0; }
+      #frame-options .advanced-panel .advanced-inner { padding:14px 0 16px; }
+      .profiles-slide h3 { font-size:14px; }
+    }
+    @keyframes res-maj { from { background:var(--blue-100,#dde7ee); } to { background:transparent; } }
+    @media screen and (min-width:1121px) {
+      .layout { grid-template-columns:minmax(480px,.9fr) minmax(0,1.1fr); }
+      #viewport { height:clamp(240px,calc(100vh - 514px),460px); }
+    }
+    @media screen and (min-width:1121px) and (min-height:520px) {
+      /* Le panneau reste épinglé à l'intérieur de sa colonne, étirée sur la hauteur
+         des saisies : il s'arrête avec elles et ne recouvre jamais les analyses
+         placées dessous (un élément de grille épinglé, lui, peut déborder de sa rangée). */
+      .layout-col--results { align-self:stretch;display:block; }
+      /* La vue 3D prend la hauteur qui reste une fois le titre, la barre et le tableau
+         placés (--panneau-reste, mesuré) : le panneau entier tient dans la fenêtre. */
+      #viewport { height:clamp(120px,calc(100vh - 90px - var(--panneau-reste,424px)),460px); }
+      /* Dernier recours si le panneau dépasse encore : il s'épingle par le bas, le
+         tableau reste complet. */
+      .layout-col--results > #view-3d { position:sticky;top:min(78px,calc(100vh - var(--panneau-h,0px) - 12px)); }
+      /* Échelle 1:1 : le verre s'affiche en vraie grandeur et ne rétrécit pas avec la
+         fenêtre. La vue garde la hauteur qu'il lui faut et le panneau reste calé en haut ;
+         sur une fenêtre basse, c'est le bas du tableau qui passe sous l'écran, le temps
+         de la comparaison. */
+      #view-3d.is-echelle-11 > #viewport { height:max(300px,clamp(120px,calc(100vh - 90px - var(--panneau-reste,424px)),460px)); }
+      .layout-col--results > #view-3d.is-echelle-11 { top:78px; }
+      /* Une étape appelée par le bandeau s'aligne sur le haut du panneau. */
+      .layout-col--form .form-card { scroll-margin-top:-50px; }
+      /* La dernière étape est plus courte que le panneau : sans rien dessous, le panneau
+         quitterait l'écran avec elle, alors qu'elle règle justement la vue 3D. La colonne
+         se prolonge donc de la hauteur manquante, et les deux se terminent ensemble. */
+      .layout-col--form::after { content:"";display:block;height:max(0px,calc(var(--panneau-h,0px) - var(--derniere-h,100vh))); }
+      /* Le résultat est déjà à l'écran : son raccourci ne sert que sans épinglage. */
+      .steps-nav a[href="#view-3d"] { display:none; }
+    }
+    @media screen and (min-width:1121px) and (min-height:520px) and (max-height:820px) {
+      /* Fenêtre basse (portable) : le panneau se resserre pour laisser sa place à la vue 3D. */
+      main .viewer-head { padding-top:6px;padding-bottom:6px; }
+      .thickness-summary .res-eyes td, .thickness-summary .res-eyes th { padding-top:4px;padding-bottom:4px; }
+      .viewer-bar { padding-top:6px;padding-bottom:6px; }
+    }
+    @media screen and (min-width:1121px) and (min-height:520px) and (max-height:759px) {
+      /* Fenêtre de navigateur ordinaire sur un portable 1366 x 768 : empilés, la vue 3D
+         et le tableau ne tiennent pas ensemble sous le bandeau. Ils se placent côte à
+         côte ; la barre d'outils puis les notes suivent sur toute la largeur. L'échelle
+         1:1 a besoin de toute la largeur pour la paire de verres : elle garde l'empilement. */
+      .layout-col--results > #view-3d:not(.is-echelle-11) { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);grid-template-rows:auto auto auto auto auto;top:78px; }
+      #view-3d:not(.is-echelle-11) > .viewer-head { grid-column:1 / -1; }
+      /* Étirée sur sa rangée, la vue prend ce que la fenêtre laisse une fois le titre, la
+         barre et les notes placés (--panneau-reste), sans descendre sous le tableau. */
+      #view-3d:not(.is-echelle-11) > #viewport { grid-column:1;grid-row:2;align-self:stretch;height:auto;min-height:clamp(200px,calc(100vh - 90px - var(--panneau-reste,130px)),320px); }
+      /* Hors flux, le canevas ne dicte pas la hauteur de la rangée par sa taille de tampon. */
+      #view-3d:not(.is-echelle-11) > #viewport canvas { position:absolute;top:0;left:0; }
+      /* Le tableau et ses notes deviennent des éléments de la grille du panneau. */
+      #view-3d:not(.is-echelle-11) > .thickness-summary { display:contents; }
+      #view-3d:not(.is-echelle-11) .res-eyes { grid-column:2;grid-row:2;align-self:start;width:calc(100% - 20px);margin:0 10px; }
+      #view-3d:not(.is-echelle-11) .res-eyes thead th { width:38%; }
+      #view-3d:not(.is-echelle-11) .res-eyes tbody th, #view-3d:not(.is-echelle-11) .res-eyes tbody td { padding-left:2px;padding-right:2px; }
+      #view-3d:not(.is-echelle-11) .res-eyes tbody td.big { font-size:18px;white-space:nowrap; }
+      #view-3d:not(.is-echelle-11) > .viewer-bar { grid-column:1 / -1;grid-row:3;border-bottom:0;border-top:1px solid var(--line); }
+      #view-3d:not(.is-echelle-11) #merid { grid-column:1 / -1;grid-row:4;padding:0 18px; }
+      #view-3d:not(.is-echelle-11) #merid:not(:empty) { padding-bottom:12px; }
+      #view-3d:not(.is-echelle-11) .notes { grid-column:1 / -1;grid-row:5;margin-left:18px;margin-right:18px; }
+      #view-3d:not(.is-echelle-11) .notes:not(:empty) { margin-bottom:14px; }
+    }
+    @media screen and (max-width:680px) {
+      .steps-dock { margin:0 -11px 14px; }
+      main .steps-nav { margin:0; }
+      .steps-nav a { padding:9px 10px;font-size:13px; }
+      html { scroll-padding-top:144px; }
+      .readout { display:grid;grid-template-columns:auto 1fr;gap:1px 18px;padding:7px 11px 8px;font-size:14px; }
+      .readout[hidden] { display:none; }
+      .readout__label { grid-column:1;grid-row:1; }
+      .readout__go { grid-column:2;grid-row:1;justify-self:end;margin:0; }
+      .readout__val { grid-row:2; }
+      main .viewer-head { padding:8px 12px;gap:8px; }
+      .viewer-head .btn { padding:8px 10px;font-size:13px; }
+      .frame-dimensions .field > label { font-size:13px; }
+      .eye-fields--rx { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+      .eye-fields--rx .field:last-child { grid-column:auto;max-width:none; }
+      .eye-fields input { padding-left:8px!important;padding-right:8px!important; }
+      .eye-fields .field { display:flex;flex-direction:column;justify-content:flex-end; }
+      .viewer-bar { padding:10px 12px; }
+      .viewer-bar .btn { flex:1 1 40%;padding-left:8px;padding-right:8px; }
+      .viewer-bar .check { margin:0; }
+      .viewer-bar .vp-legend { margin-left:auto; }
+      #view-3d .advanced-panel--cal { margin:0 12px; }
+      #view-3d .thickness-summary { padding:2px 12px 0; }
+      .res-eyes tbody td.big { font-size:20px; }
+    }
+    @media screen and (max-width:350px) {
+      .eye-fields--rx { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      /* La lecture en direct peut y tenir sur trois lignes. */
+      html { scroll-padding-top:168px; }
+    }
+    @media screen and (max-width:1120px) and (max-height:520px) and (orientation:landscape) {
+      /* Téléphone tenu en paysage : la vue 3D capte le doigt (elle tourne au lieu de
+         faire défiler). Elle laisse donc une bande de page libre au lieu de remplir l'écran. */
+      #viewport { height:clamp(180px,calc(100vh - 170px),430px);min-height:0; }
+    }
+    @media screen and (prefers-reduced-motion:reduce) {
+      .btn, .btn-photo, .readout, .vp-hint { transition:none; }
+      .res-eyes td.is-changed { animation:none; }
+    }
+  </style>
   <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
 </head>
 <body>
@@ -714,21 +883,30 @@
   <a class="ios-back" href="../../" aria-label="Retour à l'accueil">&#8592; Retour</a>
 
   <header class="site-header">
-    <a class="back-link" href="../../">&#8592; Retour</a>
+    <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
     <div class="header-copy">
       <h1 class="hdr-title">Épaisseur des verres</h1>
     </div>
   </header>
 
   <main>
+    <div class="steps-dock">
     <nav class="steps-nav" aria-label="Navigation du calcul d’épaisseur">
       <a href="#form-shape"><span>01</span>Forme</a>
       <a href="#form-monture"><span>02</span>Cotes</a>
       <a href="#form-verre"><span>03</span>Verre</a>
       <a href="#form-measures"><span>04</span>Mesures</a>
-      <a href="#view-3d"><span>05</span>3D</a>
+      <a href="#form-mount"><span>05</span>Montage</a>
+      <a href="#view-3d">Résultat</a>
       <a href="#profiles"><span>06</span>Vues</a>
     </nav>
+    <a class="readout" id="readout" href="#view-3d" hidden>
+      <span class="readout__label">Épaisseur maxi</span>
+      <span class="readout__val" id="readout-od"></span>
+      <span class="readout__val" id="readout-og"></span>
+      <span class="readout__go">Voir le résultat</span>
+    </a>
+    </div>
     <div class="layout">
 
       <!-- ── COLONNE GAUCHE : parcours de saisie ── -->
@@ -868,28 +1046,10 @@
           </div>
         </section>
 
-
-
-      </div>
-
-      <!-- ── COLONNE DROITE : résultats, 3D et profils ── -->
-      <div class="layout-col layout-col--results">
-
-
-      <section class="card viewer-card" id="view-3d">
-        <div class="viewer-head"><h2><span class="step-index">05</span> Affichage 3D</h2><span class="viewer-badge" id="vp-engine">…</span></div>
-        <div id="viewport">
-          <div class="vp-sides"><span>OD</span><span>OG</span></div>
-          <div class="vp-overlay" id="vp-overlay">Chargement de la 3D…</div>
-          <div class="ruler" id="ruler" hidden></div>
-          <div class="vp-hint">Glisser pour tourner · molette / pincer pour zoomer · clic droit, Maj+glisser ou deux doigts pour déplacer le centre de rotation</div>
-        </div>
-        <div class="viewer-tools">
-          <div class="viewer-primary">
-            <label class="check check--primary"><input type="checkbox" id="btn-11"> Échelle 1:1</label>
-            <button class="btn btn--emphasis" type="button" id="compare-save">Enregistrer pour comparer (0/2)</button>
-            <label class="check check--primary"><input type="checkbox" id="show-frame" checked> Afficher la monture</label>
-          </div>
+        <!-- ── 05 : montage dans la monture, visible dans la vue 3D ── -->
+        <section class="card form-card" id="form-mount">
+          <div class="card-heading"><span class="step-index">05</span><div><h2>Montage dans la monture</h2></div></div>
+          <label class="check"><input type="checkbox" id="show-frame" checked> Afficher la monture</label>
           <div class="frame-options" id="frame-options">
             <label class="check"><input type="checkbox" id="show-overhang"> Colorer les dépassements du verre</label>
             <label class="check"><input type="checkbox" id="m-bevel-auto"> Montage optimisé</label>
@@ -924,25 +1084,57 @@
               </div>
             </details>
           </div>
-          <div class="btn-row viewer-secondary">
-            <button class="btn" type="button" id="btn-reset-vue">Recentrer la vue</button>
-            <button class="btn" type="button" id="btn-coupe">Vue de profil</button>
-          </div>
+        </section>
+
+
+
+      </div>
+
+      <!-- ── COLONNE DROITE : résultats, 3D et profils ── -->
+      <div class="layout-col layout-col--results">
+
+
+      <section class="card viewer-card" id="view-3d" aria-labelledby="result-title">
+        <div class="viewer-head"><h2 id="result-title">Résultat</h2><span class="viewer-badge" id="vp-engine">…</span><button class="btn" type="button" id="compare-save">Enregistrer pour comparer (0/2)</button></div>
+        <div id="viewport">
+          <div class="vp-sides"><span>OD</span><span>OG</span></div>
+          <div class="vp-overlay" id="vp-overlay">Chargement de la 3D…</div>
+          <div class="ruler" id="ruler" hidden></div>
+          <div class="vp-hint"><span class="vp-hint__souris">Glisser : tourner · Molette : zoomer · Clic droit ou Maj+glisser : déplacer le centre de rotation</span><span class="vp-hint__tactile">Un doigt : tourner · Pincer : zoomer · Deux doigts : déplacer le centre de rotation</span></div>
+        </div>
+        <div class="viewer-bar">
+          <button class="btn" type="button" id="btn-reset-vue">Recentrer la vue</button>
+          <button class="btn" type="button" id="btn-coupe">Vue de profil</button>
+          <label class="check"><input type="checkbox" id="btn-11"> Échelle 1:1</label>
           <div class="vp-legend"><span><i class="sw-lens"></i>verre</span><span><i class="sw-frame"></i>monture</span></div>
           <div class="vp-legend vp-legend-overhang" id="overhang-legend" hidden>
             <span><i class="sw-front"></i>dépassement avant</span>
             <span><i class="sw-back"></i>dépassement arrière</span>
           </div>
-          <details class="advanced-panel advanced-panel--cal">
-            <summary><span>Calibrer l’échelle 1:1</span></summary>
-            <div class="cal">
-            <div class="hint" style="margin-bottom:4px;">Étalonner la règle à la molette en mesurant l’écran. <button class="btn" type="button" id="cal-reset">Réinitialiser</button></div>
-            <div class="cal-state" id="cal-state"></div>
-          </div>
-          </details>
+        </div>
+        <details class="advanced-panel advanced-panel--cal">
+          <summary><span>Calibrer l’échelle 1:1</span></summary>
+          <div class="cal">
+          <div class="hint" style="margin-bottom:4px;">Étalonner la règle à la molette en mesurant l’écran. <button class="btn" type="button" id="cal-reset">Réinitialiser</button></div>
+          <div class="cal-state" id="cal-state"></div>
+        </div>
+        </details>
+        <div class="thickness-summary">
+          <table class="res-eyes">
+            <caption>Épaisseurs calculées, œil droit et œil gauche</caption>
+            <thead>
+              <tr><th scope="col" id="res-col-od">OD</th><td></td><th scope="col" id="res-col-og">OG</th></tr>
+            </thead>
+            <tbody id="res-body"></tbody>
+          </table>
+          <div id="merid"></div>
+          <div class="notes" id="notes"></div>
         </div>
       </section>
+      </div>
 
+      <!-- ── PLEINE LARGEUR : analyses détaillées et comparaison ── -->
+      <div class="layout-wide">
       <section class="card profiles-card" id="profiles" aria-labelledby="profiles-title">
         <div class="profiles-head">
           <h2 id="profiles-title"><span class="step-index">06</span> Vues et analyse des épaisseurs</h2>
@@ -951,16 +1143,6 @@
             <span class="profiles-status" id="profiles-status" aria-live="polite"></span>
             <button class="btn" type="button" id="profiles-next" aria-label="Vue suivante">&#8594;</button>
           </div>
-        </div>
-        <div class="thickness-summary">
-          <table class="res-eyes">
-            <thead>
-              <tr><th>Œil</th><th>Indice</th><th>Ép. maxi bord</th><th>Ép. mini bord</th><th>Ép. centre</th><th>Ø utile</th></tr>
-            </thead>
-            <tbody id="res-body"></tbody>
-          </table>
-          <div id="merid"></div>
-          <div class="notes" id="notes"></div>
         </div>
         <div class="profiles-carousel" id="profiles-carousel" aria-label="Vues 2D des verres">
           <article class="profiles-slide is-active" data-profile-title="Vue de face">
@@ -1936,39 +2118,59 @@
       if (renderer3d) { renderer3d.update(buildScene(models)); }
     }
 
+    /* Dernières valeurs affichées, pour signaler discrètement celles qui viennent de changer. */
+    var resultatPrecedent = {};
+
     function renderResult() {
       var body = el('res-body');
       while (body.firstChild) { body.removeChild(body.firstChild); }
+      var eyes = [['od', 'OD', models.od], ['og', 'OG', models.og]];
 
-      [['OD', models.od], ['OG', models.og]].forEach(function (pair) {
-        var name = pair[0], m = pair[1];
-        var diamUtile = m.blank - BLANK_MARGIN;  // Ø utile = 2 × rayon maxi, sans marge de taillage
-        var tr = document.createElement('tr');
-
-        var th = document.createElement('th');
-        th.appendChild(document.createTextNode(name + ' '));
+      // En-têtes de colonne : un œil par colonne, du côté du verre correspondant dans la vue 3D.
+      eyes.forEach(function (eye) {
+        var th = el('res-col-' + eye[0]), m = eye[2];
+        while (th.firstChild) { th.removeChild(th.firstChild); }
+        th.appendChild(document.createTextNode(eye[1] + ' '));
         var b = document.createElement('span');
         b.className = 'badge ' + m.type;
         b.textContent = m.type === 'pos' ? '+' : m.type === 'neg' ? '−' : 'torique';
-        th.appendChild(b); tr.appendChild(th);
+        th.appendChild(b);
+      });
 
-        var tdN = document.createElement('td');
-        tdN.textContent = m.n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        tr.appendChild(tdN);
-
-        var tdEdgeMax = document.createElement('td');
-        tdEdgeMax.className = 'big'; tdEdgeMax.textContent = fmt(m.etMax); tr.appendChild(tdEdgeMax);
-
-        var tdEdgeMin = document.createElement('td');
-        tdEdgeMin.className = 'big'; tdEdgeMin.textContent = fmt(m.etMin); tr.appendChild(tdEdgeMin);
-
-        var tdCenter = document.createElement('td');
-        tdCenter.className = 'big'; tdCenter.textContent = fmt(m.CT); tr.appendChild(tdCenter);
-
-        var tdD = document.createElement('td');
-        tdD.innerHTML = '<span class="big">' + fmt0(diamUtile) + '</span>'; tr.appendChild(tdD);
-
+      // Une ligne par grandeur, le libellé au centre. L'épaisseur la plus forte de chaque
+      // verre (au bord ou au centre selon la correction) porte l'accent.
+      var rows = [
+        ['max', 'Bord maxi', function (m) { return fmt(m.etMax); }, function (m) { return m.etMax >= m.CT; }],
+        ['min', 'Bord mini', function (m) { return fmt(m.etMin); }, null],
+        ['ct', 'Centre', function (m) { return fmt(m.CT); }, function (m) { return m.CT >= m.etMax; }],
+        // Ø utile = 2 × rayon maxi, sans marge de taillage
+        ['du', 'Ø utile', function (m) { return fmt0(m.blank - BLANK_MARGIN); }, null],
+        ['n', 'Indice', function (m) { return m.n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }, null]
+      ];
+      var affiche = {};
+      rows.forEach(function (row) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th');
+        th.scope = 'row'; th.id = 'res-row-' + row[0]; th.textContent = row[1];
+        eyes.forEach(function (eye, i) {
+          var m = eye[2], td = document.createElement('td'), cle = row[0] + '-' + eye[0];
+          td.textContent = row[2](m);
+          td.setAttribute('headers', 'res-col-' + eye[0] + ' ' + th.id);
+          if (row[3] && row[3](m)) { td.className = 'big'; }
+          affiche[cle] = td.textContent;
+          if (resultatPrecedent[cle] !== undefined && resultatPrecedent[cle] !== td.textContent) { td.classList.add('is-changed'); }
+          tr.appendChild(td);
+          if (i === 0) { tr.appendChild(th); }
+        });
         body.appendChild(tr);
+      });
+      resultatPrecedent = affiche;
+
+      // Lecture en direct, affichée quand le tableau est hors de l'écran : l'épaisseur
+      // la plus forte de chaque verre, avec l'endroit où elle se trouve.
+      eyes.forEach(function (eye) {
+        var m = eye[2], auBord = m.etMax >= m.CT;
+        el('readout-' + eye[0]).textContent = eye[1] + ' ' + fmt(auBord ? m.etMax : m.CT) + (auBord ? ' au bord' : ' au centre');
       });
 
       // Bord dans les deux méridiens principaux (verres toriques).
@@ -2576,7 +2778,14 @@
     // tx/ty/tz = point de pivot (centre de rotation) en coordonnées modèle. Par défaut au centre
     // de la scène (origine), il peut être DÉPLACÉ par « pan » (glisser à deux doigts, clic droit ou
     // Maj+glisser) et reste BORNÉ à la boîte englobante de la monture (sceneBox).
-    var view = { rx: -0.5, ry: 0.0, dist: 1.8, tx: 0, ty: 0, tz: 0 };
+    /* Recul par défaut : 1,8 quand la vue est large ; davantage quand elle est plus étroite
+       que la paire de verres (téléphone), pour que les deux verres tiennent dans le cadre. */
+    function distParDefaut() {
+      var cadre = document.getElementById('viewport');
+      var ratio = cadre && cadre.clientHeight ? cadre.clientWidth / cadre.clientHeight : 2;
+      return Math.max(1.8, Math.min(6, 1.8 * 1.52 / ratio));
+    }
+    var view = { rx: -0.5, ry: 0.0, dist: distParDefaut(), tx: 0, ty: 0, tz: 0 };
     var sceneBox = null;        // { minX,maxX,minY,maxY,minZ,maxZ } de la géométrie principale
     var sceneRadius3D = 60;     // rayon de la scène principale (échelle du pan)
     function clampPivot() {
@@ -2858,7 +3067,7 @@
           clampPivot();   // garde le pivot dans la nouvelle boîte après un recalcul
           resize(); frame();
         },
-        resetView: function () { view.rx = -0.5; view.ry = 0.0; view.dist = 1.8; view.tx = 0; view.ty = 0; view.tz = 0; frame(); },
+        resetView: function () { view.rx = -0.5; view.ry = 0.0; view.dist = distParDefaut(); view.tx = 0; view.ty = 0; view.tz = 0; frame(); },
         profile: function () { view.rx = 0; view.ry = Math.PI / 2; frame(); },
         refresh: function () { resize(); frame(); }
       };
@@ -4013,6 +4222,85 @@
   <script>
     (function () {
       var links = document.querySelectorAll('.steps-nav a[href^="#"]');
+      var mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* Lecture en direct : montrée seulement quand le tableau des épaisseurs
+         n'est pas à l'écran, pour suivre le résultat pendant la saisie. */
+      var readout = document.getElementById('readout');
+      var tableau = document.querySelector('#view-3d .res-eyes');
+      var dock = document.querySelector('.steps-dock');
+      if (readout && tableau && dock && 'IntersectionObserver' in window) {
+        /* En haut de page, le bandeau n'est pas encore épinglé : la lecture, posée
+           sous lui, recouvrirait le premier titre. Elle attend qu'il le soit. */
+        var tableauVu = true;
+        var majLecture = function () {
+          /* Jamais masquée pendant qu'elle porte le focus : le clavier le perdrait. */
+          readout.hidden = (tableauVu || dock.getBoundingClientRect().top > 0.5) && !readout.contains(document.activeElement);
+        };
+        readout.addEventListener('focusout', function () { setTimeout(majLecture, 0); });
+        new IntersectionObserver(function (entries) {
+          tableauVu = entries[entries.length - 1].isIntersecting;
+          majLecture();
+        }, { threshold: 0.2 }).observe(tableau);
+        window.addEventListener('scroll', majLecture, { passive: true });
+        window.addEventListener('resize', majLecture);
+        readout.addEventListener('click', function (event) {
+          event.preventDefault();
+          tableau.scrollIntoView({ block: 'center', behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
+        });
+      }
+
+      /* Hauteur réelle du panneau de résultat, lue par la règle d'épinglage (--panneau-h).
+         Affichage seul : aucun calcul métier ne la consulte. */
+      var panneau = document.getElementById('view-3d');
+      var vue3d = document.getElementById('viewport');
+      var cadre = document.querySelector('.layout');
+      /* Échelle 1:1 : l'état est porté par une classe, que les règles d'écran lisent
+         (la vue garde alors la place du verre en vraie grandeur). Affichage seul. */
+      var caseEchelle = document.getElementById('btn-11');
+      if (panneau && caseEchelle) {
+        var majEchelle = function () { panneau.classList.toggle('is-echelle-11', caseEchelle.checked); };
+        caseEchelle.addEventListener('change', majEchelle);
+        majEchelle();
+      }
+      var hauteurVue = vue3d ? vue3d.clientHeight : 0;
+      if (panneau && vue3d && cadre && 'ResizeObserver' in window) {
+        /* Les mesures sont écrites à l'image suivante : les écrire dans l'observateur
+           redimensionnait le panneau pendant sa propre observation. */
+        var mesurePrevue = false;
+        var largeurVue = vue3d.clientWidth;
+        var mesurerPanneau = function () {
+          mesurePrevue = false;
+          cadre.style.setProperty('--panneau-h', panneau.offsetHeight + 'px');
+          /* Ce que le panneau occupe hors de la vue 3D : la vue prend le reste. */
+          cadre.style.setProperty('--panneau-reste', (panneau.offsetHeight - vue3d.offsetHeight) + 'px');
+          /* Le rendu 3D ne se recale que sur un redimensionnement de fenêtre : on le lui
+             signale quand la vue change de taille sans que la fenêtre ait bougé. */
+          if (vue3d.clientHeight !== hauteurVue || vue3d.clientWidth !== largeurVue) {
+            hauteurVue = vue3d.clientHeight;
+            largeurVue = vue3d.clientWidth;
+            window.dispatchEvent(new Event('resize'));
+          }
+        };
+        var observerPanneau = new ResizeObserver(function () {
+          if (mesurePrevue) { return; }
+          mesurePrevue = true;
+          requestAnimationFrame(mesurerPanneau);
+        });
+        observerPanneau.observe(panneau);
+        observerPanneau.observe(vue3d);
+        /* Hauteur de la dernière étape de saisie : la colonne se prolonge de ce qui
+           lui manque pour que le panneau reste épinglé jusqu'à elle (--derniere-h). */
+        var colonneSaisie = document.querySelector('.layout-col--form');
+        var etapes = colonneSaisie ? colonneSaisie.querySelectorAll('.form-card') : [];
+        var derniere = etapes.length ? etapes[etapes.length - 1] : null;
+        if (derniere) {
+          new ResizeObserver(function () {
+            cadre.style.setProperty('--derniere-h', derniere.offsetHeight + 'px');
+          }).observe(derniere);
+        }
+      }
+
       Array.prototype.forEach.call(links, function (link) {
         link.addEventListener('click', function (event) {
           var target = document.getElementById(link.getAttribute('href').slice(1));

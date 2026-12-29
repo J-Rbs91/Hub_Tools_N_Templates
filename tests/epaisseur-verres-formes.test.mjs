@@ -52,17 +52,25 @@ for (const [key, shape] of Object.entries(shapes)) {
 }
 
 test('parcours UXER : les sept sections métiers restent navigables', () => {
-  const sections = ['form-shape', 'form-monture', 'form-verre', 'form-measures', 'view-3d', 'profiles'];
+  const sections = ['form-shape', 'form-monture', 'form-verre', 'form-measures', 'form-mount', 'view-3d', 'profiles'];
   for (const id of sections) {
     assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, 'section absente ou dupliquée : ' + id);
     assert.ok(html.includes('href="#' + id + '"'), 'lien de navigation absent : ' + id);
   }
-  const viewsAt = html.indexOf('id="profiles"');
-  const visualsAt = html.indexOf('id="view-3d"');
+  // Composition revue en décembre 2026 (seconde passe UXER, à la demande du propriétaire) :
+  // la synthèse des épaisseurs quitte la section d'analyse pour rejoindre la vue 3D, dans la
+  // colonne de résultat qui reste à l'écran pendant la saisie ; les vues détaillées suivent.
+  const formAt = html.indexOf('class="layout-col layout-col--form"');
+  const mountAt = html.indexOf('id="form-mount"');
   const outputsAt = html.indexOf('class="layout-col layout-col--results"');
+  const visualsAt = html.indexOf('id="view-3d"');
+  const viewportAt = html.indexOf('id="viewport"');
   const summaryAt = html.indexOf('class="thickness-summary"');
-  assert.ok(outputsAt < visualsAt && visualsAt < viewsAt && viewsAt < summaryAt,
-    'la 3D doit précéder les vues, avec la synthèse dans la section analyse');
+  const wideAt = html.indexOf('class="layout-wide"');
+  const viewsAt = html.indexOf('id="profiles"');
+  assert.ok(formAt < mountAt && mountAt < outputsAt, 'les réglages de montage font partie de la colonne de saisie');
+  assert.ok(outputsAt < visualsAt && visualsAt < viewportAt && viewportAt < summaryAt && summaryAt < wideAt && wideAt < viewsAt,
+    'la vue 3D puis la synthèse des épaisseurs forment le résultat ; les vues détaillées viennent ensuite en pleine largeur');
 });
 
 test('parcours UXER : champs OD/OG, monture et assistant photo préservés', () => {
