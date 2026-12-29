@@ -68,7 +68,9 @@ test('parcours UXER : les sept sections métiers restent navigables', () => {
   const summaryAt = html.indexOf('class="thickness-summary"');
   const wideAt = html.indexOf('class="layout-wide"');
   const viewsAt = html.indexOf('id="profiles"');
-  assert.ok(formAt < mountAt && mountAt < outputsAt, 'les réglages de montage font partie de la colonne de saisie');
+  assert.ok(formAt < outputsAt && viewportAt < mountAt && mountAt < html.indexOf('class="viewer-bar"'),
+    'le montage suit la 3D avant les commandes de vue');
+  assert.match(html.slice(mountAt, summaryAt), /<h2 id="mount-title">Montage<\/h2>/);
   assert.ok(outputsAt < visualsAt && visualsAt < viewportAt && viewportAt < summaryAt && summaryAt < wideAt && wideAt < viewsAt,
     'la vue 3D puis la synthèse des épaisseurs forment le résultat ; les vues détaillées viennent ensuite en pleine largeur');
 });
