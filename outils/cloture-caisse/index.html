@@ -735,6 +735,8 @@
       .cash-col { display:contents; }
       #pieces { grid-area:pieces; } #billets { grid-area:billets; } #paiements { grid-area:paiements; }
       #especes { grid-area:especes; } #ecart { grid-area:ecart; }
+      /* Ni l'action d'effacement ni les lignes « Rétablir » ne font partie de la feuille. */
+      #btn-reset, #prefill-reste, .history-removed { display:none; }
     }
     @media print and (max-width:900px) {
       .cash-layout { grid-template-columns:1fr 1fr;grid-template-areas:"pieces billets" "paiements ." "especes ecart"; }
@@ -818,16 +820,24 @@
       .history-table:has(.history-empty){min-width:0}
       .history-table:has(.history-empty) thead{display:none}
       .history-empty{font-style:normal;text-align:left;padding:18px 16px}
-      .btn-del{border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease}
-      .btn-del:hover,.btn-del:focus-visible{color:#a6322d;background:#fbeeed;border-color:#d3a3a1;text-decoration:none}
+      .btn-del{border-color:var(--line);background:transparent;color:var(--ink-2,#3d4d5c);font-weight:550;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
+      .btn-del:hover,.btn-del:focus-visible{color:#a6322d;background:#fbeeed;border-color:#d3a3a1}
+
+      /* Seconde passe. Une clôture retirée reste à sa place avec « Rétablir » ;
+         une quantité reportée de la veille reste marquée tant qu'elle n'a pas
+         été vue ; « Effacer la saisie » rejoint l'enregistrement qu'elle concerne. */
+      main .history-table tbody tr.history-removed td{background:var(--bg,#f6f8fa);color:var(--grey);font-size:15px}
+      .history-removed-note{font-size:13px}
+      .btn-undo{min-height:44px;padding:9px 14px;border:1px solid var(--blue-d);border-radius:4px;background:var(--white,#fff);color:var(--blue-d);font:inherit;font-size:15px;font-weight:650;cursor:pointer;transition:background-color var(--dur-1,.12s) ease}
+      .btn-undo:hover{background:var(--blue-50,#eef3f6)}
+      #btn-reset{display:block;width:100%;margin-top:8px;border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px}
+      #btn-reset:hover,#btn-reset:focus-visible{color:#a6322d;background:#fbeeed;text-decoration:none}
+      main .cnt-table .qty-input.is-report{border-style:dashed;color:var(--grey);font-weight:500}
+      #prefill-reste{font-weight:650}
       .btn-reset{cursor:pointer;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
 
       /* Message de retour, avec une action de rattrapage éventuelle. */
       .toast{display:flex;align-items:center;gap:6px 16px;max-width:calc(100vw - 40px);padding:10px 16px;transition:opacity var(--dur-2,.18s) ease-out,transform var(--dur-2,.18s) var(--ease-out,ease-out)}
-      .toast.show{pointer-events:auto}
-      .toast button{min-height:40px;margin:-4px -6px -4px 0;padding:0 10px;border:0;border-radius:3px;background:transparent;color:#fff;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-      .toast button:hover{background:rgba(255,255,255,.14)}
-      .toast button:focus-visible{outline:2px solid #fff;outline-offset:1px}
     }
     @media screen and (max-width:1120px){
       .cash-layout{grid-template-columns:repeat(2,minmax(0,1fr));
@@ -838,9 +848,25 @@
     }
     @media screen and (max-width:640px){
       .cash-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"pieces" "billets" "especes" "paiements" "ecart"}
-      main .history-table{min-width:760px}
-      main .history-table thead th,main .history-table tbody td{padding-left:10px;padding-right:10px}
-      main .history-table th:first-child,main .history-table td:first-child{position:sticky;left:0;background:var(--white,#fff);box-shadow:1px 0 0 var(--line)}
+      /* Historique : chaque clôture tient dans la largeur, la date et l'écart
+         en tête, plus de défilement latéral pour atteindre l'écart ou l'action. */
+      main .history-table{display:block;min-width:0}
+      main .history-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      main .history-table tbody{display:block}
+      main .history-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:end;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+      main .history-table tbody tr:last-child{border-bottom:0}
+      main .history-table tbody td{display:block;padding:0;border:0;text-align:left;white-space:normal;font-size:16px}
+      main .history-table tbody td[data-label]::before{content:attr(data-label);display:block;color:var(--grey);font-size:13px;font-weight:500}
+      main .history-table tbody td:nth-child(1){grid-column:1;grid-row:1;font-weight:650}
+      main .history-table tbody td:nth-child(1)::before{display:none}
+      main .history-table tbody td:nth-child(7){grid-column:2;grid-row:1;text-align:right}
+      main .history-table tbody td:nth-child(7)::before{display:inline;margin-right:8px}
+      main .history-table tbody td:nth-child(8){text-align:right}
+      main .history-table tbody tr.history-removed td:first-child{grid-column:1 / -1;grid-row:auto;font-weight:400;padding:0;background:transparent}
+      main .history-table tbody tr.history-removed td:last-child{grid-column:1 / -1;background:transparent}
+      main .history-table tbody tr.history-removed{background:var(--bg,#f6f8fa)}
+      .history-removed-note{display:block}
+      main .history-table .history-empty{grid-column:1 / -1}
       main .cnt-table tbody td{padding:6px 7px}
       .toast{left:11px;right:11px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:none;justify-content:space-between}
       body.is-ios .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
@@ -1020,6 +1046,7 @@
           <div class="remise-alert" id="remise-alert" role="status" aria-live="polite" style="display:none"></div>
 
           <button class="btn-save" id="btn-save" type="button">Enregistrer le comptage</button>
+          <button class="btn-reset" id="btn-reset" type="button">Effacer la saisie</button>
 
         </div>
       </section>
@@ -1032,6 +1059,7 @@
         <h2>Historique</h2>
         <span class="block-badge" id="history-count">0 entr&#233;e</span>
       </div>
+      <p class="sr-only" id="history-status" role="status" aria-live="polite"></p>
       <div class="history-body" role="region" aria-label="Historique des clôtures, défilement horizontal" tabindex="0">
         <table class="history-table">
           <caption class="sr-only">Historique des clôtures de caisse</caption>
@@ -1056,15 +1084,11 @@
       </div>
     </section>
 
-    <div class="actions-bar">
-      <button class="btn-reset" id="btn-reset" type="button">Effacer les saisies</button>
-    </div>
-
   </main>
 
   <footer class="site-footer">Usage interne · Historique local · <a href="../../cgu/">CGU</a></footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button type="button" id="toast-action" hidden></button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span></div>
 
   <script>
     /* ── CONSTANTES ── */
@@ -1355,7 +1379,7 @@
       if (ref > 0 || document.getElementById('ref').value !== '') {
         var ecart = r2(totalCaisse - ref);
         if (Math.abs(ecart) < 0.005) { ecart = 0; }   // évite un « +-0,00 » (zéro négatif après arrondi)
-        ecartEl.textContent = (ecart >= 0 ? '+' : '') + fmt(ecart);
+        ecartEl.textContent = (ecart > 0.005 ? '+' : '') + fmt(ecart);   // signe réservé à un excédent réel, comme dans l'historique
         ecartEl.className = 'er-val ' + (ecart > 0.005 ? 'pos' : ecart < -0.005 ? 'neg' : 'zero');
       } else {
         ecartEl.textContent = '-';
@@ -1404,6 +1428,56 @@
       return arr.slice(0, HISTORY_DAYS);
     }
 
+    /* ── HISTORIQUE : retrait et rétablissement ──
+       Une clôture retirée garde sa ligne et son bouton « Rétablir » jusqu'à la
+       fermeture de la page : sans délai, et quoi qu'il se passe ensuite (autre
+       suppression, enregistrement, autre message). Rien n'est stocké en plus. */
+    var retirees = [];
+    function memeEntree(a, b) {
+      return !!a && !!b && a.date === b.date && (a.ts || 0) === (b.ts || 0);
+    }
+    function retirerEntree(entry) {
+      saveHistoryData(loadHistory().filter(function (e) { return !memeEntree(e, entry); }));
+      retirees = retirees.filter(function (e) { return !memeEntree(e, entry); });
+      retirees.push(entry);
+      renderHistory();
+      focusHistorique('.btn-undo', entry);
+      annoncerHistorique('Clôture du ' + entry.date + ' supprimée. Bouton Rétablir disponible dans l’historique.');
+    }
+    function retablirEntree(entry) {
+      var suite = capHistory(loadHistory().concat([entry]));
+      if (!suite.some(function (e) { return memeEntree(e, entry); })) {
+        // Une clôture plus récente du même jour, ou quinze clôtures plus récentes : la règle
+        // de l'historique l'écarterait aussitôt. On le dit, et la ligne reste proposée.
+        showToast('Clôture du ' + entry.date + ' non rétablie : l’historique contient déjà une clôture plus récente à sa place.');
+        return false;
+      }
+      saveHistoryData(suite);
+      retirees = retirees.filter(function (e) { return !memeEntree(e, entry); });
+      renderHistory();
+      focusHistorique('.btn-del', entry);
+      annoncerHistorique('Clôture du ' + entry.date + ' rétablie.');
+      return true;
+    }
+    /* Un nouveau comptage pour un jour retiré le remplace : sa ligne « Rétablir » n'a plus d'objet. */
+    function oublierRetireesDu(date) {
+      retirees = retirees.filter(function (e) { return e.date !== date; });
+    }
+    /* ── fin retrait et rétablissement ── */
+
+    function annoncerHistorique(msg) {
+      document.getElementById('history-status').textContent = msg;
+    }
+    function focusHistorique(selector, entry) {
+      var boutons = document.querySelectorAll('#history-tbody ' + selector);
+      for (var i = 0; i < boutons.length; i++) {
+        if (boutons[i].dataset.date === entry.date && boutons[i].dataset.ts === String(entry.ts || 0)) {
+          boutons[i].focus();
+          return;
+        }
+      }
+    }
+
     function renderHistory() {
       var data = loadHistory();
       var tbody = document.getElementById('history-tbody');
@@ -1415,7 +1489,7 @@
         tbody.removeChild(tbody.firstChild);
       }
 
-      if (data.length === 0) {
+      if (data.length === 0 && retirees.length === 0) {
         var emptyTr = document.createElement('tr');
         var emptyTd = document.createElement('td');
         emptyTd.className = 'history-empty';
@@ -1426,27 +1500,61 @@
         return;
       }
 
-      data.forEach(function(entry, i) {
+      // Les clôtures retirées gardent leur place dans l'ordre chronologique.
+      var lignes = data.map(function (e) { return { entry: e, retiree: false }; })
+        .concat(retirees.map(function (e) { return { entry: e, retiree: true }; }));
+      lignes.sort(function (a, b) { return (b.entry.ts || 0) - (a.entry.ts || 0); });
+
+      lignes.forEach(function (ligne) {
+        var entry = ligne.entry;
         var tr = document.createElement('tr');
-        // L'écart n'a de sens qu'avec un « Montant logiciel métier » saisi : sinon on affiche « — »
+
+        if (ligne.retiree) {
+          tr.className = 'history-removed';
+          var tdMsg = document.createElement('td');
+          tdMsg.colSpan = 7;
+          tdMsg.textContent = 'Clôture du ' + entry.date + ' supprimée. ';
+          var note = document.createElement('span');
+          note.className = 'history-removed-note';
+          note.textContent = 'Rétablissement possible tant que cette page reste ouverte.';
+          tdMsg.appendChild(note);
+          tr.appendChild(tdMsg);
+          var tdUndo = document.createElement('td');
+          tdUndo.className = 'h-r';
+          var btnUndo = document.createElement('button');
+          btnUndo.className = 'btn-undo';
+          btnUndo.type = 'button';
+          btnUndo.textContent = 'Rétablir';
+          btnUndo.setAttribute('aria-label', 'Rétablir la clôture du ' + entry.date);
+          btnUndo.dataset.date = entry.date;
+          btnUndo.dataset.ts = String(entry.ts || 0);
+          btnUndo.addEventListener('click', function () { retablirEntree(entry); });
+          tdUndo.appendChild(btnUndo);
+          tr.appendChild(tdUndo);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        // L'écart n'a de sens qu'avec un « Montant logiciel métier » saisi : sinon on affiche « - »
         // (comme l'affichage vivant) plutôt qu'un écart trompeur égal au total de la caisse.
         var hasEcart = typeof entry.ecart === 'number' && isFinite(entry.ecart);
         var ecartCls = !hasEcart ? 'ht-zero' : entry.ecart > 0.005 ? 'ht-pos' : entry.ecart < -0.005 ? 'ht-neg' : 'ht-zero';
         var ecartSign = hasEcart && entry.ecart > 0.005 ? '+' : '';
 
         var cells = [
-          { cls: '', text: entry.date },
-          { cls: 'h-r ht-bold', text: fmt(entry.comptage) },
-          { cls: 'h-r', text: fmt(typeof entry.reserve === 'number' ? entry.reserve : entry.fond || 0) },
-          { cls: 'h-r', text: typeof entry.fondCible === 'number' ? fmt(entry.fondCible) : '-' },
-          { cls: 'h-r', text: typeof entry.sortie === 'number' ? fmt(entry.sortie) : '-' },
-          { cls: 'h-r', text: entry.ref > 0 ? fmt(entry.ref) : '-' },
-          { cls: 'h-r ' + ecartCls, text: hasEcart ? ecartSign + fmt(entry.ecart) : '-' }
+          { cls: '', label: 'Date', text: entry.date },
+          { cls: 'h-r ht-bold', label: 'Pièces + billets', text: fmt(entry.comptage) },
+          { cls: 'h-r', label: 'Réserve monnaie', text: fmt(typeof entry.reserve === 'number' ? entry.reserve : entry.fond || 0) },
+          { cls: 'h-r', label: 'Fond cible', text: typeof entry.fondCible === 'number' ? fmt(entry.fondCible) : '-' },
+          { cls: 'h-r', label: 'Sortie', text: typeof entry.sortie === 'number' ? fmt(entry.sortie) : '-' },
+          { cls: 'h-r', label: 'Logiciel métier', text: entry.ref > 0 ? fmt(entry.ref) : '-' },
+          { cls: 'h-r ' + ecartCls, label: 'Écart', text: hasEcart ? ecartSign + fmt(entry.ecart) : '-' }
         ];
 
         cells.forEach(function(c) {
           var td = document.createElement('td');
           if (c.cls) { td.className = c.cls; }
+          td.dataset.label = c.label;
           td.textContent = c.text;
           tr.appendChild(td);
         });
@@ -1457,26 +1565,10 @@
         btnDel.className = 'btn-del';
         btnDel.type = 'button';
         btnDel.textContent = 'Supprimer';
-        btnDel.dataset.idx = i;
-        btnDel.addEventListener('click', function() {
-          var idx = parseInt(this.dataset.idx, 10);
-          var d = loadHistory();
-          var removed = d.splice(idx, 1)[0];
-          saveHistoryData(d);
-          renderHistory();
-          // Suppression sans confirmation préalable, mais rattrapable : l'entrée
-          // retirée revient à sa place tant que le message est affiché.
-          showToast('Entrée du ' + (removed ? removed.date : '') + ' supprimée', removed ? {
-            label: 'Annuler',
-            run: function() {
-              var again = loadHistory();
-              again.push(removed);
-              saveHistoryData(capHistory(again));
-              renderHistory();
-              showToast('Entrée rétablie');
-            }
-          } : null);
-        });
+        btnDel.setAttribute('aria-label', 'Supprimer la clôture du ' + entry.date);
+        btnDel.dataset.date = entry.date;
+        btnDel.dataset.ts = String(entry.ts || 0);
+        btnDel.addEventListener('click', function() { retirerEntree(entry); });
         tdDel.appendChild(btnDel);
         tr.appendChild(tdDel);
 
@@ -1539,8 +1631,11 @@
       data.unshift(entry);
       data = capHistory(data);   // dédoublonne (garde le plus récent) + plafond 15 jours
       saveHistoryData(data);
+      oublierRetireesDu(dateStr);
       renderHistory();
-      saisieNonEnregistree = false;
+      fixerReference();
+      memoriserSaisie();
+      marquerReportsVus();
       showToast(existsToday ? 'Comptage du jour mis à jour' : 'Comptage enregistré ✔');
     }
 
@@ -1554,13 +1649,13 @@
       if (last.coins) {
         last.coins.forEach(function(qty, i) {
           var el = document.getElementById('coin-qty-' + i);
-          if (el && qty > 0) { el.value = qty; }
+          if (el && qty > 0) { el.value = qty; el.classList.add('is-report'); }
         });
       }
       if (last.bills) {
         last.bills.forEach(function(qty, i) {
           var el = document.getElementById('bill-qty-' + i);
-          if (el && qty > 0) { el.value = qty; }
+          if (el && qty > 0) { el.value = qty; el.classList.add('is-report'); }
         });
       }
       var lastReserve = typeof last.reserve === 'number' ? last.reserve : last.fond;
@@ -1570,34 +1665,46 @@
 
       var banner = document.getElementById('prefill-banner');
       banner.textContent = 'Comptage pré-rempli depuis la dernière clôture du ' + last.date + '. Vérifiez et ajustez les quantités avant d’enregistrer.';
-      banner.style.display = 'flex';
+      var reste = document.createElement('span');
+      reste.id = 'prefill-reste';
+      reste.setAttribute('aria-live', 'off');
+      banner.appendChild(reste);
+      banner.style.display = 'block';
+      majResteReports();
+    }
+
+    /* Une quantité reportée reste marquée tant que son champ n'a pas été visité ou modifié :
+       on voit d'un coup d'œil ce qui vient encore de la veille. Affichage seul. */
+    function majResteReports() {
+      var reste = document.getElementById('prefill-reste');
+      if (!reste) { return; }
+      var n = document.querySelectorAll('.qty-input.is-report').length;
+      reste.textContent = n === 0 ? ' Toutes les quantités reportées ont été vues.'
+        : n === 1 ? ' 1 quantité reportée reste à voir.' : ' ' + n + ' quantités reportées restent à voir.';
+    }
+    function marquerReportVu(event) {
+      var champ = event.target;
+      if (champ && champ.classList && champ.classList.contains('is-report')) {
+        champ.classList.remove('is-report');
+        majResteReports();
+      }
+    }
+    function marquerReportsVus() {
+      Array.prototype.forEach.call(document.querySelectorAll('.qty-input.is-report'), function (champ) {
+        champ.classList.remove('is-report');
+      });
+      majResteReports();
     }
 
     /* ── TOAST ── */
     var toastTimer;
-    var toastRun = null;
-    /* `action` (facultatif) : { label, run }. Le message reste alors affiché
-       plus longtemps, le temps de se raviser. */
-    function showToast(msg, action) {
+    function showToast(msg) {
       var el = document.getElementById('toast');
-      var btn = document.getElementById('toast-action');
       document.getElementById('toast-msg').textContent = msg;
-      toastRun = action ? action.run : null;
-      btn.hidden = !action;
-      btn.textContent = action ? action.label : '';
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() {
-        el.classList.remove('show');
-        toastRun = null;
-        btn.hidden = true;
-      }, action ? 7000 : 2600);
+      toastTimer = setTimeout(function() { el.classList.remove('show'); }, msg.length > 60 ? 6000 : 2600);
     }
-    document.getElementById('toast-action').addEventListener('click', function() {
-      var run = toastRun;
-      toastRun = null;
-      if (run) { run(); }
-    });
 
     /* ── RESET ── */
     function resetForm() {
@@ -1609,7 +1716,9 @@
       document.getElementById('reserve-monnaie').value = reserveDefaut().toFixed(2);
       document.getElementById('fond-cible').value = fondCibleDefaut() ? fondCibleDefaut().toFixed(2) : '';
       document.getElementById('prefill-banner').style.display = 'none';
-      saisieNonEnregistree = false;
+      marquerReportsVus();
+      fixerReference();
+      memoriserSaisie();
       calculate();
       showToast('Formulaire réinitialisé');
     }
@@ -1669,14 +1778,72 @@
 
     /* ── SAISIE EN COURS ──
        Les quantités et montants tapés ne vivent que dans la page tant que le
-       comptage n'est pas enregistré. Quitter ou recharger par mégarde demande
-       donc confirmation au navigateur ; rien n'est stocké en plus. */
-    var saisieNonEnregistree = false;
+       comptage n'est pas enregistré. Deux protections, sans rien ajouter au
+       stockage durable :
+       - la saisie en cours est gardée dans sessionStorage, le temps de l'onglet,
+         et reprise après un rechargement ou un aller-retour involontaire ;
+       - fermer ou quitter la page avec une saisie différente de l'état de
+         départ demande confirmation au navigateur (là où il le permet). */
+    var SS_SAISIE = 'cloture-saisie-v1';
+    function champsSaisie() {
+      return Array.prototype.slice.call(document.querySelectorAll('#coins-tbody input, #bills-tbody input, #elec-tbody input, #ref'));
+    }
+    /* Vide, « 0 » et « 0,00 » désignent la même saisie : rien. */
+    function normaliserValeur(valeur) {
+      var n = parseFloat(String(valeur).replace(',', '.'));
+      return isFinite(n) && n !== 0 ? String(n) : '';
+    }
+    var saisieDeReference = '';
+    function etatSaisie() {
+      return champsSaisie().map(function (champ) { return normaliserValeur(champ.value); }).join('|');
+    }
+    function fixerReference() { saisieDeReference = etatSaisie(); }
+    function saisieModifiee() { return etatSaisie() !== saisieDeReference; }
+    function jourCourant() {
+      return new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+    function memoriserSaisie() {
+      try {
+        if (saisieModifiee()) {
+          sessionStorage.setItem(SS_SAISIE, JSON.stringify({
+            jour: jourCourant(),
+            valeurs: champsSaisie().map(function (champ) { return champ.value; })
+          }));
+        } else {
+          sessionStorage.removeItem(SS_SAISIE);
+        }
+      } catch (e) { /* stockage de session indisponible : la confirmation de sortie reste active */ }
+    }
+    function reprendreSaisie() {
+      var brouillon = null;
+      try { brouillon = JSON.parse(sessionStorage.getItem(SS_SAISIE) || 'null'); } catch (e) { brouillon = null; }
+      var champs = champsSaisie();
+      if (!brouillon || brouillon.jour !== jourCourant() || !Array.isArray(brouillon.valeurs) ||
+          brouillon.valeurs.length !== champs.length) { return false; }
+      champs.forEach(function (champ, i) {
+        var valeur = typeof brouillon.valeurs[i] === 'string' ? brouillon.valeurs[i] : '';
+        if (normaliserValeur(champ.value) !== normaliserValeur(valeur)) { champ.classList.remove('is-report'); }
+        champ.value = valeur;
+      });
+      return true;
+    }
+
+    fixerReference();   // état de départ : vide, ou report de la dernière clôture
+    if (reprendreSaisie() && saisieModifiee()) {
+      var bandeau = document.getElementById('prefill-banner');
+      bandeau.textContent = 'Saisie en cours rétablie après rechargement de la page. Elle n’est pas encore enregistrée.';
+      bandeau.style.display = 'block';
+      calculate();
+    }
     ['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref'].forEach(function(id) {
-      document.getElementById(id).addEventListener('input', function() { saisieNonEnregistree = true; });
+      document.getElementById(id).addEventListener('input', memoriserSaisie);
+    });
+    ['coins-tbody', 'bills-tbody'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', marquerReportVu);
+      document.getElementById(id).addEventListener('focusout', marquerReportVu);
     });
     window.addEventListener('beforeunload', function(event) {
-      if (!saisieNonEnregistree) { return; }
+      if (!saisieModifiee()) { return; }
       event.preventDefault();
       event.returnValue = '';
     });

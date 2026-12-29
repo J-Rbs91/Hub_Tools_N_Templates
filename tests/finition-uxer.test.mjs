@@ -40,13 +40,87 @@ test('accueil : actions de modale toujours visibles, outils fermés toujours abs
   assert.doesNotMatch(accueil, /outils\/campagne-email\//, 'la campagne e-mail ne doit pas être proposée');
 });
 
-test('caisse : saisie protégée, suppression rattrapable, impression conservée', () => {
-  assert.match(caisse, /addEventListener\('beforeunload'/);
-  assert.match(caisse, /saisieNonEnregistree/);
-  assert.match(caisse, /id="toast-action"/);
-  assert.match(caisse, /label:\s*'Annuler'/);
+/* Exécute le vrai code de retrait et de rétablissement de la caisse, extrait du
+   script de la page, avec un historique en mémoire à la place de localStorage. */
+function historiqueDeCaisse(entrees) {
+  const bloc = (debut, fin) => {
+    const a = caisse.indexOf(debut);
+    const b = caisse.indexOf(fin, a);
+    assert.ok(a !== -1 && b > a, 'bloc introuvable : ' + debut);
+    return caisse.slice(a, b);
+  };
+  const source = 'var HISTORY_DAYS = 15;\n'
+    + bloc('    function capHistory(data) {', '    /* ── HISTORIQUE : retrait et rétablissement ──')
+    + bloc('    var retirees = [];', '    /* ── fin retrait et rétablissement ── */')
+    + '\nreturn { retirerEntree, retablirEntree, oublierRetireesDu, capHistory, retirees: () => retirees };';
+  const etat = { stock: entrees.slice(), messages: [], annonces: [], focus: [] };
+  const api = new Function('loadHistory', 'saveHistoryData', 'renderHistory', 'focusHistorique', 'annoncerHistorique', 'showToast', source)(
+    () => etat.stock.slice(),
+    suite => { etat.stock = suite.slice(); },
+    () => {},
+    (selecteur, entree) => etat.focus.push(selecteur + ' ' + entree.date),
+    message => etat.annonces.push(message),
+    message => etat.messages.push(message),
+  );
+  return { ...api, etat, dates: () => etat.stock.map(entree => entree.date) };
+}
+const cloture = (jour, ts) => ({ date: jour + '/12/2026', ts, comptage: 100 + ts });
+
+test('caisse : deux suppressions successives restent toutes deux rattrapables', () => {
+  const [a, b, c] = [cloture('28', 3), cloture('27', 2), cloture('26', 1)];
+  const h = historiqueDeCaisse([a, b, c]);
+  h.retirerEntree(a);
+  h.retirerEntree(b);
+  assert.deepEqual(h.dates(), ['26/12/2026']);
+  assert.deepEqual(h.retirees().map(entree => entree.date), ['28/12/2026', '27/12/2026']);
+  assert.deepEqual(h.etat.focus, ['.btn-undo 28/12/2026', '.btn-undo 27/12/2026'], 'le focus suit la ligne retirée');
+  // La première suppression se rattrape encore après la seconde, et dans n'importe quel ordre.
+  assert.equal(h.retablirEntree(a), true);
+  assert.equal(h.retablirEntree(b), true);
+  assert.deepEqual(h.dates(), ['28/12/2026', '27/12/2026', '26/12/2026'], 'ordre chronologique retrouvé');
+  assert.equal(h.retirees().length, 0);
+  assert.deepEqual(h.etat.messages, [], 'aucune notification ne porte l’annulation');
+});
+
+test('caisse : un nouveau comptage du même jour remplace la ligne à rétablir', () => {
+  const [a, b] = [cloture('29', 5), cloture('28', 3)];
+  const h = historiqueDeCaisse([a, b]);
+  h.retirerEntree(a);
+  const nouveau = cloture('29', 9);
+  h.etat.stock = h.capHistory([nouveau, ...h.etat.stock]);
+  h.oublierRetireesDu(nouveau.date);
+  assert.equal(h.retirees().length, 0);
+  assert.deepEqual(h.etat.stock.map(entree => entree.ts), [9, 3]);
+});
+
+test('caisse : un rétablissement impossible le dit et ne perd rien de plus', () => {
+  const [a, b] = [cloture('29', 5), cloture('28', 3)];
+  const h = historiqueDeCaisse([a, b]);
+  h.retirerEntree(a);
+  // Un autre onglet a enregistré entre-temps un comptage plus récent pour ce jour.
+  h.etat.stock = [cloture('29', 9), b];
+  assert.equal(h.retablirEntree(a), false);
+  assert.deepEqual(h.etat.stock.map(entree => entree.ts), [9, 3], 'historique intact');
+  assert.equal(h.retirees().length, 1, 'la ligne reste proposée');
+  assert.match(h.etat.messages[0], /non rétablie/);
+});
+
+test('caisse : la garde de sortie ignore une saisie revenue à son point de départ', () => {
+  const debut = caisse.indexOf('    function normaliserValeur(valeur) {');
+  const fin = caisse.indexOf('    var saisieDeReference');
+  assert.ok(debut !== -1 && fin > debut, 'normaliserValeur introuvable');
+  const normaliser = new Function(caisse.slice(debut, fin) + '\nreturn normaliserValeur;')();
+  assert.deepEqual(['', '0', '0,00', '0.0', ' '].map(normaliser), ['', '', '', '', '']);
+  assert.deepEqual(['5', '05', '12,50', '12.5'].map(normaliser), ['5', '5', '12.5', '12.5']);
+  assert.match(caisse, /addEventListener\('beforeunload', function\(event\) \{\s*if \(!saisieModifiee\(\)\) \{ return; \}/);
+  assert.match(caisse, /sessionStorage\.setItem\(SS_SAISIE/);
+  assert.doesNotMatch(caisse, /localStorage\.setItem\(SS_SAISIE/, 'la saisie en cours ne rejoint pas le stockage durable');
+});
+
+test('caisse : impression conservée, ordre des sections inchangé', () => {
   assert.match(caisse, /@media print \{\s*\.cash-layout \{ display:grid;grid-template-columns:repeat\(6,1fr\)/);
   assert.match(caisse, /"pieces pieces billets billets paiements paiements" "especes especes especes ecart ecart ecart"/);
+  assert.match(caisse, /#btn-reset, #prefill-reste, \.history-removed \{ display:none; \}/);
   const ordre = ['id="pieces"', 'id="billets"', 'id="especes"', 'id="paiements"', 'id="ecart"', 'id="historique"'].map(id => caisse.indexOf(id));
   assert.ok(ordre.every((position, i) => position > 0 && (i === 0 || position > ordre[i - 1])), 'ordre des sections de caisse modifié');
 });
