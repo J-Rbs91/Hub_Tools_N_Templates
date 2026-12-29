@@ -52,3 +52,11 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 - Le calculateur d'épaisseur peut réorganiser la saisie sans changer les identifiants métier, les algorithmes et les contours OD/OG.
 - Aucun lien actif ajouté pour Campagne e-mail.
 - Éviter les catalogues de composants ou animations génériques sans rôle métier.
+
+## 8. Finition 2026-12
+- En-tête d'outil commun : lien « ← Outils » en haut à gauche, titre sans sur-titre ; règle partagée dans `assets/css/theme-bleu-gris.css`.
+- Niveaux d'expressivité : aucun niveau Expo. Primaire pour le titre de page et le résultat métier ; un seul bouton plein par zone ; aides, unités et numéros restent en retrait.
+- Lecture : 12 px au minimum, 16 px dans les champs de saisie, cibles de 44 px.
+- Mouvement : jetons `--dur-1`, `--dur-2`, `--ease-out` ; transitions CSS déclenchées, interruptibles, neutralisées sous `prefers-reduced-motion`.
+- Les finitions d'écran des outils vivent dans des blocs « UXER 04 » limités à l'écran ; toute réorganisation du HTML d'un outil imprimable s'accompagne d'une règle d'impression et d'une comparaison avant/après.
+- Constats et preuves : `docs/audits/ux/excellence-ux-2026-12-29.md`.

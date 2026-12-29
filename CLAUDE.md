@@ -9,7 +9,7 @@ under the repository's own Pages URL. Pure HTML/CSS/JS — **no build step, no p
 manager, no backend, no database**. The UI and all user-facing text are in **French**.
 
 Store-specific identity (shop name, address, phone, e-mail, default cash float) is **not hardcoded**:
-each shop fills it once via the hub's "⚙ Mon magasin" modal, and it is kept in a shared
+each shop fills it once via the hub's "Mon magasin" modal, and it is kept in a shared
 `localStorage` profile (see "Shared store profile" below) that every tool reads.
 
 Hard privacy constraint: **no user data ever leaves the browser**. No cookies, no network calls
@@ -53,6 +53,7 @@ never extend this exception to patient or tool data.
 - La première mission (PR #96) préservait `outils/demande-ordonnance/index.html`. La mission UXER suivante refond uniquement son **interface de saisie** sur une branche distincte ; conserver strictement ses champs, son JavaScript et ses sorties Gmail, et isoler ses nouveaux styles en `@media screen` pour ne pas perturber l'impression A4.
 - **Phase 2 UXER (calculateur épaisseur) :** la navigation et les groupes de saisie sont réorganisés. Préserver les neuf formes, leur orientation OD/OG, les contrôles de mesure, le moteur de calcul et les rendus 3D/2D ; vérifier les contrats statiques et la recette mobile avant fusion.
 - Les outils existants restent des pages autonomes ; ne pas y importer la feuille de style du hub.
+- **Finition 2026-12 :** en-tête d'outil commun (« ← Outils » à gauche), 12 px minimum et 16 px dans les champs, cibles de 44 px, jetons de mouvement `--dur-1/--dur-2/--ease-out` dans le thème. Les finitions d'écran vivent dans des blocs « UXER 04 » ; le CSS d'origine des outils pilote l'impression et ne se supprime pas. `tests/finition-uxer.test.mjs` garde ces contrats ; constats dans `docs/audits/ux/excellence-ux-2026-12-29.md`.
 
 ## Architecture
 

@@ -1302,6 +1302,9 @@
       /* Le geste retour d'Android referme la popup au lieu de quitter l'outil —
          un formulaire à moitié rempli ne se rattrape pas. */
       Couches.ouvrir('champs-vides', closeBlankModal);
+      /* Le clavier entre dans la fenêtre : sans cela le focus reste sur le
+         bouton de la barre, derrière le voile. */
+      document.getElementById('blank-complete').focus();
       return;
     }
     doCopy();
@@ -1421,6 +1424,12 @@
     blankModal.addEventListener('click', function(e){ if(e.target===blankModal) blankValidate(); });
     document.addEventListener('keydown', function(e){
       if(e.key==='Escape' && !blankModal.hidden) blankValidate();
+      /* Tab reste entre les deux boutons tant que la fenêtre est ouverte. */
+      if(e.key==='Tab' && !blankModal.hidden){
+        var bc=document.getElementById('blank-complete'), bv=document.getElementById('blank-valider');
+        e.preventDefault();
+        (document.activeElement===bc ? bv : bc).focus();
+      }
     });
   });
 
