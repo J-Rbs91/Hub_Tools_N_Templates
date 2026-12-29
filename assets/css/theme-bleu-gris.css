@@ -33,6 +33,10 @@
     --fe:#405e70; --pa:#405e70; --el:#405e70; --ec:#405e70; --tb:#405e70;
     --ec-d:#365362;
     --fe-alt:#f5f7f9; --pa-alt:#f5f7f9; --el-alt:#f5f7f9; --tb-alt:#f5f7f9;
+    /* Mouvement : deux durées et une courbe de décélération pour tout le hub.
+       --dur-1 répond à un geste (survol, appui), --dur-2 accompagne une
+       apparition (modale, message, contenu conditionnel). */
+    --dur-1:.12s; --dur-2:.18s; --ease-out:cubic-bezier(.2,.7,.2,1);
   }
 
   /* Identité commune : fond neutre, contrôle bleu grisé et séparateurs fins. */
