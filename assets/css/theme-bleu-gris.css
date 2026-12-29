@@ -101,11 +101,10 @@
   .mode.is-on { background:#ebf6f8; box-shadow:0 0 0 2px rgba(64,94,112,.11); }
   .mode:hover { border-color:var(--blue-300); }
   .onglets { background:var(--light); }
-  .sheet header, .sheet>header, .viewer-head,
-  .block--ferraille .block-hdr, .block--papier .block-hdr, .block--elec .block-hdr,
-  .block--comptage .block-hdr, .block--ecart .block-hdr, .block--history .block-hdr {
+  .sheet header, .sheet>header, .viewer-head {
     background:#edf6f8; color:var(--ink); border-color:var(--line);
   }
+  .block-hdr { color:var(--ink); border-color:var(--line); }
   .viewer-head h2,.block-hdr h2 { color:var(--ink); }
   .shape-btn span,.eye-parameters legend,.eye-code { color:var(--blue-d); }
 
@@ -126,8 +125,6 @@
   .preview-obj, .cur, .resultat-c, .rgpd-article .toc {
     background:#f1f8fb; border-color:var(--line);
   }
-  .cnt-table tbody tr:nth-child(even),
-  .history-table tbody tr:nth-child(even) td { background:#f8fafb; }
   .cnt-table tbody td { border-bottom-color:var(--line); }
   .comptage-total, .block-hdr h2::before { color:var(--blue-d); }
   .rgpd-article .g th { background:var(--light); }

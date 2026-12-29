@@ -729,6 +729,109 @@
     }
     @media screen and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .site-footer a{color:var(--ec-d,#354e42);font-weight:600;text-underline-offset:3px}
+
+    /* UXER 04 : finition (2026-12). Hiérarchie, densité et retours d'action.
+       Niveaux d'expressivité : l'écart et le total des espèces sont les deux
+       seuls éléments primaires ; « Enregistrer » est l'action primaire ; les
+       totaux de bloc sont secondaires ; libellés, valeurs faciales et lignes
+       vides sont tertiaires ; suppression et remise à zéro restent discrètes
+       tant qu'on ne les vise pas. */
+    @media screen {
+      /* Trois colonnes indépendantes : pièces ; billets puis total des espèces ;
+         paiements puis écart. Chaque résultat se lit sous ce qui le produit,
+         et l'ordre des champs à la touche Entrée reste celui d'avant. */
+      .cash-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-bottom:14px}
+      .cash-col{display:grid;gap:14px;min-width:0}
+      .block--comptage .block-hdr h2::before{content:"03"}
+      .block--elec .block-hdr h2::before{content:"04"}
+      .cash-nav{margin-bottom:18px}
+      main .prefill-banner{font-weight:500}
+
+      /* En-têtes de bloc : un titre et un filet, sans aplat. */
+      .block-hdr,.block--ferraille .block-hdr,.block--papier .block-hdr,.block--elec .block-hdr,
+      .block--comptage .block-hdr,.block--ecart .block-hdr,.block--history .block-hdr{
+        background:transparent;padding:15px 16px 13px;
+      }
+      .block-hdr h2{font-size:18px}
+      .block-hdr h2::before{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-weight:500;letter-spacing:0;margin-right:11px;color:var(--muted-2,#6b7280)}
+
+      /* Tables de comptage : le chiffre saisi et le total de bloc portent le
+         poids ; le reste se lit sans concurrencer. */
+      main .cnt-table thead th{padding:9px 12px;font-size:14px;font-weight:550;color:var(--grey)}
+      main .cnt-table tbody td{padding:6px 12px;border-bottom-color:var(--line)}
+      main .cnt-table tbody tr:last-child td{border-bottom:0}
+      main .cnt-table tbody tr:nth-child(even){background:transparent}
+      main .cnt-table tbody tr:focus-within{background:var(--blue-50,#eff6f9)}
+      main .cnt-table tbody td.td-lbl{font-weight:500}
+      main .cnt-table tbody td.td-r{font-weight:550}
+      main .cnt-table tbody tr.is-zero td.td-r{color:var(--muted-2,#6b7280);font-weight:400}
+      main .cnt-table tfoot td{padding:13px 12px;font-weight:650;background:transparent;border-top:1px solid var(--border,#c4d8e0)}
+      main .fond-row{background:transparent;padding:12px}
+      main .fond-row label{font-weight:550}
+
+      /* Espèces comptées : le total sur une ligne, sa décomposition dessous. */
+      .comptage-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 16px;padding:16px 16px 14px;text-align:left}
+      .comptage-lbl{margin:0;font-weight:550}
+      .comptage-total{font-size:clamp(30px,2.7vw,38px);text-align:right;letter-spacing:-.035em}
+      .comptage-sub{display:none}
+      .comptage-breakdown{grid-column:1 / -1;justify-content:flex-start;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+      .cb-item{text-align:left}
+      .cb-item .cb-val{font-size:16px;font-weight:600}
+      .cb-item .cb-lbl{font-weight:500;color:var(--grey)}
+      .cb-sep{font-size:16px;color:var(--muted-2,#6b7280)}
+
+      /* Écart : la valeur est l'information ; « rien à comparer » se
+         distingue d'une caisse juste. */
+      .ecart-body{padding:16px}
+      .ecart-field label{font-weight:550}
+      main .ecart-result{background:transparent;border-width:1px 0;border-radius:0;padding:14px 2px}
+      .er-lbl{font-weight:550}
+      .er-val.zero{color:var(--ink)}
+      .er-val.zero.is-empty{color:var(--muted-2,#6b7280);font-weight:400}
+      .btn-save{cursor:pointer;transition:background-color var(--dur-1,.12s) ease}
+      .btn-save:active{background:var(--blue-900,#213c49)}
+
+      /* Historique : le compteur est une information, la suppression une
+         action rare. Sans entrée, le message tient dans l'écran. */
+      .block--history .block-badge{border:0;padding:0;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--grey)}
+      main .history-table{min-width:880px}
+      main .history-table thead th{font-weight:550;border-bottom-width:1px}
+      main .history-table tbody tr:nth-child(even) td{background:transparent}
+      main .history-table tbody tr:last-child td{border-bottom:0}
+      .history-table .ht-bold{font-weight:600}
+      .history-table:has(.history-empty){min-width:0}
+      .history-table:has(.history-empty) thead{display:none}
+      .history-empty{font-style:normal;text-align:left;padding:18px 16px}
+      .btn-del{border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease}
+      .btn-del:hover,.btn-del:focus-visible{color:#a6322d;background:#fbeeed;border-color:#d3a3a1;text-decoration:none}
+      .btn-reset{cursor:pointer;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
+
+      /* Message de retour, avec une action de rattrapage éventuelle. */
+      .toast{display:flex;align-items:center;gap:6px 16px;max-width:calc(100vw - 40px);padding:10px 16px;transition:opacity var(--dur-2,.18s) ease-out,transform var(--dur-2,.18s) var(--ease-out,ease-out)}
+      .toast.show{pointer-events:auto}
+      .toast button{min-height:40px;margin:-4px -6px -4px 0;padding:0 10px;border:0;border-radius:3px;background:transparent;color:#fff;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+      .toast button:hover{background:rgba(255,255,255,.14)}
+      .toast button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+    }
+    @media screen and (max-width:1120px){
+      .cash-layout{grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-areas:"pieces billets" "especes especes" "paiements ecart"}
+      .cash-col{display:contents}
+      #pieces{grid-area:pieces}#billets{grid-area:billets}#especes{grid-area:especes}
+      #paiements{grid-area:paiements}#ecart{grid-area:ecart}
+    }
+    @media screen and (max-width:640px){
+      .cash-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"pieces" "billets" "especes" "paiements" "ecart"}
+      main .history-table{min-width:760px}
+      main .history-table thead th,main .history-table tbody td{padding-left:10px;padding-right:10px}
+      main .history-table th:first-child,main .history-table td:first-child{position:sticky;left:0;background:var(--white,#fff);box-shadow:1px 0 0 var(--line)}
+      main .cnt-table tbody td{padding:6px 7px}
+      .toast{left:11px;right:11px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:none;justify-content:space-between}
+      body.is-ios .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+    }
+    @media screen and (prefers-reduced-motion:reduce){
+      .toast{transition:opacity var(--dur-1,.12s) linear;transform:none}
+    }
   </style>
   <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
 </head>
@@ -740,7 +843,7 @@
     <a class="back-link" href="../../">&#8592; Retour</a>
     <div class="hdr-info">
       <p class="page-kicker">OUTIL MÉTIER / CAISSE</p>
-      <h1 class="hdr-title">Comptage de caisse</h1>
+      <h1 class="hdr-title">Clôture de caisse</h1>
       <div class="hdr-sub" id="hdr-sub">Mon magasin</div>
     </div>
     <div class="hdr-date" id="js-date"></div>
@@ -748,13 +851,12 @@
 
   <main>
 
-    <p class="cash-intro">Saisis les quantités et les montants, puis vérifie l’écart avant d’enregistrer le comptage.</p>
 
     <nav class="cash-nav" aria-label="Accès aux sections">
       <a href="#pieces">Pièces</a>
       <a href="#billets">Billets</a>
-      <a href="#paiements">Paiements</a>
       <a href="#especes">Espèces</a>
+      <a href="#paiements">Paiements</a>
       <a href="#ecart">Écart</a>
       <a href="#historique">Historique</a>
     </nav>
@@ -762,10 +864,10 @@
     <!-- ── BANDEAU REPORT DE LA VEILLE ── -->
     <div class="prefill-banner" id="prefill-banner" role="status" aria-live="polite" style="display:none"></div>
 
-    <!-- ── TOP ROW : 3 blocs ── -->
-    <div class="grid-top">
-
-      <!-- LA FERRAILLE (pièces) -->
+    <!-- ── SAISIE ET RÉSULTATS : trois colonnes. Les espèces se totalisent sous
+         les billets, l'écart se lit sous les paiements. ── -->
+    <div class="cash-layout">
+      <div class="cash-col">
       <section class="block block--ferraille" id="pieces">
         <div class="block-hdr">
           <h2>Pièces</h2>
@@ -791,8 +893,8 @@
         </table>
         </div>
       </section>
-
-      <!-- LE PAPIER (billets) -->
+      </div>
+      <div class="cash-col">
       <section class="block block--papier" id="billets">
         <div class="block-hdr">
           <h2>Billets</h2>
@@ -823,39 +925,6 @@
           <span class="fond-eur">&#8364;</span>
         </div>
       </section>
-
-      <!-- L'ÉLECTRONIQUE -->
-      <section class="block block--elec" id="paiements">
-        <div class="block-hdr">
-          <h2>Paiements</h2>
-          <span class="block-badge">Paiements</span>
-        </div>
-        <div class="count-table-scroll" role="region" aria-label="Comptage des paiements électroniques, défilement horizontal" tabindex="0">
-          <table class="cnt-table">
-            <caption class="sr-only">Comptage des paiements électroniques</caption>
-            <thead>
-              <tr>
-                <th>Moyen de paiement</th>
-                <th class="th-r">Montant</th>
-              </tr>
-            </thead>
-            <tbody id="elec-tbody"></tbody>
-            <tfoot>
-              <tr>
-                <td>Total &#233;lectronique</td>
-                <td class="td-r" id="total-elec">0,00&#160;&#8364;</td>
-              </tr>
-            </tfoot>
-        </table>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- ── BOTTOM ROW : 2 blocs ── -->
-    <div class="grid-bottom">
-
-      <!-- COMPTAGE ESPÈCES -->
       <section class="block block--comptage" id="especes">
         <div class="block-hdr">
           <h2>Espèces comptées</h2>
@@ -883,8 +952,32 @@
           </div>
         </div>
       </section>
-
-      <!-- CALCUL DE L'ÉCART -->
+      </div>
+      <div class="cash-col">
+      <section class="block block--elec" id="paiements">
+        <div class="block-hdr">
+          <h2>Paiements</h2>
+          <span class="block-badge">Paiements</span>
+        </div>
+        <div class="count-table-scroll" role="region" aria-label="Comptage des paiements électroniques, défilement horizontal" tabindex="0">
+          <table class="cnt-table">
+            <caption class="sr-only">Comptage des paiements électroniques</caption>
+            <thead>
+              <tr>
+                <th>Moyen de paiement</th>
+                <th class="th-r">Montant</th>
+              </tr>
+            </thead>
+            <tbody id="elec-tbody"></tbody>
+            <tfoot>
+              <tr>
+                <td>Total &#233;lectronique</td>
+                <td class="td-r" id="total-elec">0,00&#160;&#8364;</td>
+              </tr>
+            </tfoot>
+        </table>
+        </div>
+      </section>
       <section class="block block--ecart" id="ecart">
         <div class="block-hdr">
           <h2>Écart de caisse</h2>
@@ -915,7 +1008,7 @@
 
         </div>
       </section>
-
+      </div>
     </div>
 
     <!-- ── TABLEAU HISTORIQUE ── -->
@@ -956,7 +1049,7 @@
 
   <footer class="site-footer">Usage interne · Historique local · <a href="../../cgu/">CGU</a></footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button type="button" id="toast-action" hidden></button></div>
 
   <script>
     /* ── CONSTANTES ── */
@@ -980,7 +1073,7 @@
       { label: '5 €',   value: 5   }
     ];
 
-    var ELEC = ['CB', 'Sans Contact', 'Amex', 'Autre'];
+    var ELEC = ['CB', 'Sans contact', 'Amex', 'Autre'];
 
     var LS_CAISSE = 'cloture-caisse-v1';
     // Clé historique conservée pour ne pas perdre la valeur déjà saisie.
@@ -1196,6 +1289,13 @@
       });
     }
 
+    /* Affichage seul : une ligne sans montant s'efface derrière celles qui en
+       portent un, pour que le regard tombe sur ce qui a été compté. */
+    function markZeroRow(totalCellId, line) {
+      var row = document.getElementById(totalCellId).parentNode;
+      if (line > 0) { row.classList.remove('is-zero'); } else { row.classList.add('is-zero'); }
+    }
+
     /* ── CALCULS ── */
     function calculate() {
       var totalCoins = 0;
@@ -1203,6 +1303,7 @@
         var qty = qtyValue(document.getElementById('coin-qty-' + i));
         var line = r2(qty * coin.value);
         document.getElementById('coin-tot-' + i).textContent = fmt(line);
+        markZeroRow('coin-tot-' + i, line);
         totalCoins = r2(totalCoins + line);
       });
       document.getElementById('total-coins').textContent = fmt(totalCoins);
@@ -1213,6 +1314,7 @@
         var qty = qtyValue(document.getElementById('bill-qty-' + i));
         var line = r2(qty * bill.value);
         document.getElementById('bill-tot-' + i).textContent = fmt(line);
+        markZeroRow('bill-tot-' + i, line);
         totalBills = r2(totalBills + line);
       });
       document.getElementById('total-bills').textContent = fmt(totalBills);
@@ -1242,7 +1344,7 @@
         ecartEl.className = 'er-val ' + (ecart > 0.005 ? 'pos' : ecart < -0.005 ? 'neg' : 'zero');
       } else {
         ecartEl.textContent = '-';
-        ecartEl.className = 'er-val zero';
+        ecartEl.className = 'er-val zero is-empty';   // pas de montant logiciel : rien à comparer
       }
 
       var fondCible = r2(parseFloat(document.getElementById('fond-cible').value) || 0);
@@ -1344,10 +1446,21 @@
         btnDel.addEventListener('click', function() {
           var idx = parseInt(this.dataset.idx, 10);
           var d = loadHistory();
-          d.splice(idx, 1);
+          var removed = d.splice(idx, 1)[0];
           saveHistoryData(d);
           renderHistory();
-          showToast('Entrée supprimée');
+          // Suppression sans confirmation préalable, mais rattrapable : l'entrée
+          // retirée revient à sa place tant que le message est affiché.
+          showToast('Entrée du ' + (removed ? removed.date : '') + ' supprimée', removed ? {
+            label: 'Annuler',
+            run: function() {
+              var again = loadHistory();
+              again.push(removed);
+              saveHistoryData(capHistory(again));
+              renderHistory();
+              showToast('Entrée rétablie');
+            }
+          } : null);
         });
         tdDel.appendChild(btnDel);
         tr.appendChild(tdDel);
@@ -1412,6 +1525,7 @@
       data = capHistory(data);   // dédoublonne (garde le plus récent) + plafond 15 jours
       saveHistoryData(data);
       renderHistory();
+      saisieNonEnregistree = false;
       showToast(existsToday ? 'Comptage du jour mis à jour' : 'Comptage enregistré ✔');
     }
 
@@ -1446,13 +1560,29 @@
 
     /* ── TOAST ── */
     var toastTimer;
-    function showToast(msg) {
+    var toastRun = null;
+    /* `action` (facultatif) : { label, run }. Le message reste alors affiché
+       plus longtemps, le temps de se raviser. */
+    function showToast(msg, action) {
       var el = document.getElementById('toast');
-      el.textContent = msg;
+      var btn = document.getElementById('toast-action');
+      document.getElementById('toast-msg').textContent = msg;
+      toastRun = action ? action.run : null;
+      btn.hidden = !action;
+      btn.textContent = action ? action.label : '';
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2600);
+      toastTimer = setTimeout(function() {
+        el.classList.remove('show');
+        toastRun = null;
+        btn.hidden = true;
+      }, action ? 7000 : 2600);
     }
+    document.getElementById('toast-action').addEventListener('click', function() {
+      var run = toastRun;
+      toastRun = null;
+      if (run) { run(); }
+    });
 
     /* ── RESET ── */
     function resetForm() {
@@ -1464,6 +1594,7 @@
       document.getElementById('reserve-monnaie').value = reserveDefaut().toFixed(2);
       document.getElementById('fond-cible').value = fondCibleDefaut() ? fondCibleDefaut().toFixed(2) : '';
       document.getElementById('prefill-banner').style.display = 'none';
+      saisieNonEnregistree = false;
       calculate();
       showToast('Formulaire réinitialisé');
     }
@@ -1520,6 +1651,21 @@
       calculate();
     });
     document.getElementById('ref').addEventListener('input', calculate);
+
+    /* ── SAISIE EN COURS ──
+       Les quantités et montants tapés ne vivent que dans la page tant que le
+       comptage n'est pas enregistré. Quitter ou recharger par mégarde demande
+       donc confirmation au navigateur ; rien n'est stocké en plus. */
+    var saisieNonEnregistree = false;
+    ['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', function() { saisieNonEnregistree = true; });
+    });
+    window.addEventListener('beforeunload', function(event) {
+      if (!saisieNonEnregistree) { return; }
+      event.preventDefault();
+      event.returnValue = '';
+    });
+
     document.getElementById('btn-save').addEventListener('click', saveEntry);
     document.getElementById('btn-reset').addEventListener('click', resetForm);
 
