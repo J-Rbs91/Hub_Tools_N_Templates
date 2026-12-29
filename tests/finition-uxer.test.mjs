@@ -117,6 +117,38 @@ test('caisse : la garde de sortie ignore une saisie revenue à son point de dép
   assert.doesNotMatch(caisse, /localStorage\.setItem\(SS_SAISIE/, 'la saisie en cours ne rejoint pas le stockage durable');
 });
 
+test('caisse : la saisie reprise après rechargement comprend la réserve de monnaie', () => {
+  const debut = caisse.indexOf("    var SS_SAISIE = 'cloture-saisie-v1';");
+  const fin = caisse.indexOf('    fixerReference();   // état de départ');
+  assert.ok(debut !== -1 && fin > debut, 'bloc de reprise introuvable');
+  const champs = ['#coins-tbody input', '#bills-tbody input', '#elec-tbody input', '#ref', '#reserve-monnaie']
+    .map(cle => ({ cle, value: '', classList: { remove() {} } }));
+  const stock = new Map();
+  const api = new Function('document', 'sessionStorage', caisse.slice(debut, fin) +
+    '\nreturn { fixerReference, saisieModifiee, memoriserSaisie, reprendreSaisie };')(
+    { querySelectorAll: selecteur => champs.filter(champ => selecteur.split(', ').includes(champ.cle)) },
+    { getItem: cle => (stock.has(cle) ? stock.get(cle) : null), setItem: (cle, valeur) => stock.set(cle, valeur), removeItem: cle => stock.delete(cle) },
+  );
+  const reserve = champs[4];
+  reserve.value = '53.80';              // report de la dernière clôture
+  api.fixerReference();
+  assert.equal(api.saisieModifiee(), false);
+  reserve.value = '60';                 // seule la réserve change
+  assert.equal(api.saisieModifiee(), true, 'une réserve modifiée est une saisie à protéger');
+  api.memoriserSaisie();
+  assert.ok(stock.has('cloture-saisie-v1'), 'brouillon absent');
+  reserve.value = '53.80';              // rechargement : le report revient
+  api.fixerReference();
+  assert.equal(api.reprendreSaisie(), true);
+  assert.equal(reserve.value, '60', 'la réserve saisie doit revenir avec le reste');
+  assert.match(caisse, /\['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref', 'reserve-monnaie'\]\.forEach\(function\(id\) \{\s*document\.getElementById\(id\)\.addEventListener\('input', memoriserSaisie\);/);
+});
+
+test('caisse : historique en fiches tant que le tableau ne tient pas dans la largeur', () => {
+  assert.match(caisse, /@media screen and \(max-width:1099px\)\{\s*main \.history-table\{display:block;min-width:0\}/);
+  assert.match(caisse, /@media screen and \(min-width:641px\) and \(max-width:1099px\)\{\s*main \.history-table tbody tr\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/);
+});
+
 test('caisse : impression conservée, ordre des sections inchangé', () => {
   assert.match(caisse, /@media print \{\s*\.cash-layout \{ display:grid;grid-template-columns:repeat\(6,1fr\)/);
   assert.match(caisse, /"pieces pieces billets billets paiements paiements" "especes especes especes ecart ecart ecart"/);
@@ -221,12 +253,29 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   const bloc = epaisseur.slice(debut, fin);
   assert.doesNotMatch(bloc, /@media print/);
   // Le panneau est épinglé dans sa colonne (et non la colonne dans la grille) : il ne peut pas recouvrir les analyses.
-  assert.match(bloc, /@media screen and \(min-width:1121px\) and \(min-height:560px\) \{[\s\S]{0,420}?\.layout-col--results \{ align-self:stretch;display:block; \}[\s\S]{0,260}?\.layout-col--results > #view-3d \{ position:sticky;top:min\(78px,calc\(100vh - var\(--panneau-h,0px\) - 12px\)\); \}/);
-  assert.match(epaisseur, /panneau\.style\.setProperty\('--panneau-h', panneau\.offsetHeight \+ 'px'\)/);
+  const epingle = bloc.slice(bloc.indexOf('@media screen and (min-width:1121px) and (min-height:650px) {'));
+  assert.ok(epingle.length > 100, 'règle d’épinglage introuvable');
+  assert.match(epingle, /\.layout-col--results \{ align-self:stretch;display:block; \}/);
+  assert.match(epingle, /\.layout-col--results > #view-3d \{ position:sticky;top:min\(78px,calc\(100vh - var\(--panneau-h,0px\) - 12px\)\); \}/);
+  // La vue 3D prend la hauteur restante : le panneau entier tient dans une fenêtre basse.
+  assert.match(epingle, /#viewport \{ height:clamp\(120px,calc\(100vh - 90px - var\(--panneau-reste,424px\)\),460px\); \}/);
+  // La colonne de saisie se prolonge : le panneau reste épinglé jusqu'à la dernière étape, qui règle la vue 3D.
+  assert.match(epingle, /\.layout-col--form::after \{ content:"";display:block;height:max\(0px,calc\(var\(--panneau-h,0px\) - var\(--derniere-h,100vh\)\)\); \}/);
+  assert.match(epingle, /\.steps-nav a\[href="#view-3d"\] \{ display:none; \}/);
+  for (const variable of ['--panneau-h', '--panneau-reste', '--derniere-h']) {
+    assert.ok(epaisseur.includes("cadre.style.setProperty('" + variable + "'"), variable + ' non mesurée');
+  }
+  // Le rendu 3D est prévenu quand sa hauteur change sans redimensionnement de fenêtre.
+  assert.match(epaisseur, /if \(vue3d\.clientHeight !== hauteurVue\) \{\s*hauteurVue = vue3d\.clientHeight;\s*window\.dispatchEvent\(new Event\('resize'\)\);/);
   assert.doesNotMatch(bloc, /\.layout-col--results \{ position:sticky/);
   assert.match(bloc, /@media screen and \(prefers-reduced-motion:reduce\) \{[^}]*\.readout[^}]*transition:none;[^}]*\}\s*\.res-eyes td\.is-changed \{ animation:none; \}/);
   assert.match(epaisseur, /<a class="readout" id="readout" href="#view-3d" hidden>/);
-  assert.match(epaisseur, /readout\.hidden = entries\[entries\.length - 1\]\.isIntersecting;/);
+  // La lecture en direct attend que le bandeau soit épinglé : en haut de page elle recouvrirait le premier titre.
+  assert.match(epaisseur, /readout\.hidden = tableauVu \|\| dock\.getBoundingClientRect\(\)\.top > 0\.5;/);
+  assert.match(epaisseur, /tableauVu = entries\[entries\.length - 1\]\.isIntersecting;/);
+  // La place du bandeau et de la lecture est réservée au défilement (champ atteint au clavier, ancre).
+  assert.match(bloc, /html \{ scroll-padding-top:128px; \}/);
+  assert.match(bloc, /@media screen and \(max-width:680px\) \{[^@]*?html \{ scroll-padding-top:144px; \}/);
 });
 
 test('lentilles : « œil » écrit correctement dans les textes visibles', () => {
@@ -286,6 +335,12 @@ test('ordonnance : la suite à donner change l’objet du mail, la page le signa
   assert.equal(c.mailSubject(), 'Demande de consultation ophtalmologique');
   assert.equal(c.etatObjetCopie(c.mailSubject()), 'change');
   assert.match(c.messageCopie(), /reste à copier/);
+});
+
+test('ordonnance : notification centrée dans la largeur, bouton copié encore bouton', () => {
+  assert.match(ordonnance, /\.toast\{left:16px;right:16px;margin:0 auto;width:fit-content;max-width:min\(560px,calc\(100% - 32px\)\)/);
+  assert.match(ordonnance, /#copy-subject\.is-done\{color:var\(--blue-d\);background:var\(--blue-50,#f1f5f7\)\}/);
+  assert.doesNotMatch(ordonnance, /#copy-subject\.is-done\{border-color:transparent/);
 });
 
 test('ordonnance : l’objet du mail se lit après la suite à donner, hors impression', () => {

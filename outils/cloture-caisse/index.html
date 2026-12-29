@@ -620,7 +620,7 @@
       .qty-input{width:82px}
       .amt-input{width:152px;max-width:100%}
       .qty-input:focus,.amt-input:focus,.fond-input:focus,.ref-input:focus{
-        outline:2px solid rgba(66,93,79,.32);outline-offset:1px;border-color:var(--co);
+        outline:2px solid rgba(64,94,112,.32);outline-offset:1px;border-color:var(--co);
       }
       .fond-row{background:#f7f8f4;border-top:1px solid var(--line);padding:14px 12px;gap:8px}
       .fond-row label,.fond-eur{color:var(--grey);font-size:16px;font-weight:650}
@@ -830,8 +830,14 @@
     }
     @media screen and (max-width:640px){
       .cash-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"pieces" "billets" "especes" "paiements" "ecart"}
-      /* Historique : chaque clôture tient dans la largeur, la date et l'écart
-         en tête, plus de défilement latéral pour atteindre l'écart ou l'action. */
+      main .cnt-table tbody td{padding:6px 7px}
+      .toast{left:11px;right:11px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:none;justify-content:space-between}
+      body.is-ios .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+    }
+    /* Historique en fiches tant que le tableau ne tient pas dans la largeur (il lui
+       faut 1 050 px) : sur tablette comme sur téléphone, l'écart et l'action restent
+       à l'écran sans défilement latéral. */
+    @media screen and (max-width:1099px){
       main .history-table{display:block;min-width:0}
       main .history-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       main .history-table tbody{display:block}
@@ -849,9 +855,11 @@
       main .history-table tbody tr.history-removed{background:var(--bg,#f6f8fa)}
       .history-removed-note{display:block}
       main .history-table .history-empty{grid-column:1 / -1}
-      main .cnt-table tbody td{padding:6px 7px}
-      .toast{left:11px;right:11px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:none;justify-content:space-between}
-      body.is-ios .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+    }
+    @media screen and (min-width:641px) and (max-width:1099px){
+      main .history-table tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+      main .history-table tbody td:nth-child(7){grid-column:4}
+      main .history-table tbody td:nth-child(8){grid-column:4}
     }
     @media screen and (prefers-reduced-motion:reduce){
       .toast{transition:opacity var(--dur-1,.12s) linear;transform:none}
@@ -1691,7 +1699,7 @@
 
     /* ── RESET ── */
     function resetForm() {
-      if (!window.confirm('Réinitialiser tous les champs ? L’historique sera conservé.')) { return; }
+      if (!window.confirm('Effacer toute la saisie en cours ? L’historique sera conservé.')) { return; }
       COINS.forEach(function(_, i) { document.getElementById('coin-qty-' + i).value = ''; });
       BILLS.forEach(function(_, i) { document.getElementById('bill-qty-' + i).value = ''; });
       ELEC.forEach(function(_, i) { document.getElementById('elec-' + i).value = ''; });
@@ -1769,8 +1777,11 @@
          départ demande confirmation au navigateur (là où il le permet). */
     var SS_SAISIE = 'cloture-saisie-v1';
     function champsSaisie() {
-      return Array.prototype.slice.call(document.querySelectorAll('#coins-tbody input, #bills-tbody input, #elec-tbody input, #ref'));
+      return Array.prototype.slice.call(document.querySelectorAll('#coins-tbody input, #bills-tbody input, #elec-tbody input, #ref, #reserve-monnaie'));
     }
+    /* La réserve de monnaie en fait partie : au rechargement, le report de la
+       dernière clôture la remplace, et elle entre dans le calcul de l'écart.
+       Le fond cible, lui, est déjà conservé à chaque frappe. */
     /* Vide, « 0 » et « 0,00 » désignent la même saisie : rien. */
     function normaliserValeur(valeur) {
       var n = parseFloat(String(valeur).replace(',', '.'));
@@ -1818,7 +1829,7 @@
       bandeau.style.display = 'block';
       calculate();
     }
-    ['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref'].forEach(function(id) {
+    ['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref', 'reserve-monnaie'].forEach(function(id) {
       document.getElementById(id).addEventListener('input', memoriserSaisie);
     });
     ['coins-tbody', 'bills-tbody'].forEach(function(id) {

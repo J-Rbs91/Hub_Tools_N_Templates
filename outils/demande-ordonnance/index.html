@@ -298,7 +298,7 @@
   .body>table tr#introRow{border-top:1px solid var(--line)}
   .body>table tr#introRow>td{padding:12px 16px!important}
   input[type=text],select.p-civ{min-height:38px;border:1px solid var(--border,#c4d8e0);border-radius:4px;background:#fff;padding:7px 10px;font-size:14px;color:var(--ink)}
-  input[type=text]:focus,select.p-civ:focus,textarea:focus{outline:2px solid rgba(66,93,79,.3);outline-offset:1px;border-color:var(--blue);background:#fff}
+  input[type=text]:focus,select.p-civ:focus,textarea:focus{outline:2px solid rgba(64,94,112,.3);outline-offset:1px;border-color:var(--blue);background:#fff}
   textarea{background:#fff;border-color:var(--border,#c4d8e0);border-radius:4px;font-size:13px;padding:11px 12px}
   textarea[data-k="intro"]{min-height:110px;max-height:240px}
   textarea[data-k="commentaire"]{min-height:125px;max-height:300px}
@@ -447,7 +447,14 @@
   .body>table tr.row-solo>td.obj{display:none}
   .body>table tr.row-solo>td:not(.obj){padding-left:0;padding-right:0}
   #mail-subject-row{margin-top:10px;border-top:1px solid var(--border)}
-  #copy-subject.is-done{border-color:transparent;color:var(--grey);background:transparent}
+  /* Copié : le bouton garde son allure de bouton, il reste utilisable. */
+  .regen{min-height:44px}
+  #copy-subject.is-done{color:var(--blue-d);background:var(--blue-50,#f1f5f7)}
+  /* Le nom dispose de la place que la date n'utilise pas. */
+  @media (min-width:701px){ .pgrid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)} }
+  /* Notification : centrée dans la largeur disponible, plus dans sa moitié droite. */
+  .toast{left:16px;right:16px;margin:0 auto;width:fit-content;max-width:min(560px,calc(100% - 32px));transform:translateY(20px);text-align:center}
+  .toast.show{transform:translateY(0)}
   #copy-subject.is-done::before{content:"✓ ";font-weight:700}
   #mail-subject-note{margin:6px 0 0;color:#8a4b08;font-size:14px;font-weight:600}
   .bar .btn-quiet{border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px}
