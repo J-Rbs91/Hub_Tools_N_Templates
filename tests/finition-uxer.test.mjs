@@ -294,3 +294,18 @@ test('ordonnance : l’objet du mail se lit après la suite à donner, hors impr
   assert.match(ordonnance, /#suite-placeholder,#mail-subject-row\{display:none!important\}/, 'ligne absente de la feuille imprimée');
   assert.match(ordonnance, /clearTimeout\(toastTimer\);/, 'un message ne doit pas disparaître avec l’échéance du précédent');
 });
+
+test('lentilles : le bilan rappelle les cibles calculées à côté du bouton', () => {
+  const debut = lentilles.indexOf('  function lireCibles(yeux, ecrire) {');
+  const fin = lentilles.indexOf('  /* Origine des cibles recopiees', debut);
+  assert.ok(debut !== -1 && fin > debut, 'lireCibles introuvable');
+  const lireCibles = new Function('dernieresCibles', lentilles.slice(debut, fin) + '\nreturn lireCibles;')(
+    { od: { sph: -3.5 }, og: { sph: -2.5 } },
+  );
+  const ecrire = cible => 'sph ' + cible.sph;
+  assert.equal(lireCibles(['od', 'og'], ecrire), 'OD sph -3.5\xa0; OG sph -2.5');
+  assert.equal(lireCibles(['og'], ecrire), 'OG sph -2.5', 'un œil non calculé ne figure pas dans le rappel');
+  // Le bilan vient à l'écran après le calcul, et une suite indisponible n'y est pas proposée.
+  assert.match(lentilles, /suite\.scrollIntoView\(\{ block: 'nearest' \}\)/);
+  assert.match(lentilles, /actionSucces && !actionSucces\.disabled/);
+});

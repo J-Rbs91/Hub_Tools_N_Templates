@@ -733,7 +733,7 @@
   function rendreBilan(suiteId, blocId, bilan, textes, actionSucces) {
     var parties = [];
     if (bilan.calcules.length) {
-      parties.push(textes.succes(listerYeux(bilan.calcules)));
+      parties.push(textes.succes(listerYeux(bilan.calcules), bilan.calcules));
       if (bilan.reserve) { parties.push('Une réserve accompagne le résultat, elle est affichée avec lui.'); }
     }
     if (bilan.aCorriger.length) {
@@ -745,8 +745,13 @@
     if (bilan.aCorriger.length) {
       actions.push({ texte: 'Corriger la saisie', action: function () { focusPremierInvalide(blocId); } });
     }
-    if (bilan.calcules.length && actionSucces) { actions.push(actionSucces); }
+    /* Une suite indisponible n'est pas proposée ici : l'onglet grisé la signale déjà. */
+    if (bilan.calcules.length && actionSucces && !actionSucces.disabled) { actions.push(actionSucces); }
     rendreSuite(suiteId, parties.join(' '), actions);
+    /* Le bilan s'insère sous le bouton, que les résultats viennent de pousser vers
+       le bas : on l'amène dans l'écran, sans déplacement s'il y est déjà. */
+    var suite = document.getElementById(suiteId);
+    if (suite && !suite.hidden && suite.scrollIntoView) { suite.scrollIntoView({ block: 'nearest' }); }
   }
 
   /* Assignee par le bloc des onglets, en fin de script : les enchainements
@@ -756,6 +761,15 @@
   /* ══════════════ BLOC A ══════════════ */
 
   var dernieresCibles = { od: null, og: null };
+
+  /* Rappel des cibles à côté du bouton de calcul : sur téléphone, le résultat
+     de l'œil droit se trouve un écran plus haut que le bouton. Mêmes valeurs
+     et même écriture que dans les cartes ; aucun calcul ici. */
+  function lireCibles(yeux, ecrire) {
+    return yeux.map(function (oeil) {
+      return oeil.toUpperCase() + ' ' + ecrire(dernieresCibles[oeil]);
+    }).join('\xa0; ');
+  }
 
   /* Origine des cibles recopiees dans le bloc C, par oeil. Un champ rempli
      par un autre module doit dire d'ou il vient, sinon l'opticien retrouve
@@ -882,7 +896,11 @@
     renderDetailsA(theoriquesParOeil);
 
     rendreBilan('a-suite', 'bloc-a', bilan, {
-      succes: function (yeux) { return 'Correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
+      succes: function (yeux, liste) {
+        return 'Correction normée : ' + lireCibles(liste, function (cible) {
+          return cible.cyl ? formatRx(cible) : formatD(cible.sph);
+        }) + '. Détail par œil au-dessus.';
+      },
       vide: "Aucun œil renseigné : saisissez au moins une sphère, puis relancez le calcul.",
     }, {
       texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',
@@ -1012,7 +1030,9 @@
     });
 
     rendreBilan('b-suite', 'bloc-b', bilan, {
-      succes: function (yeux) { return 'Nouvelle correction cible calculée pour ' + yeux + ', affichée au-dessus.'; },
+      succes: function (yeux, liste) {
+        return 'Nouvelle correction cible : ' + lireCibles(liste, formatRx) + '. Détail par œil au-dessus.';
+      },
       vide: "Aucune lentille portée renseignée : saisissez au moins sa sphère, puis relancez le calcul.",
     }, {
       texte: catalogueDisponible() ? 'Chercher ces cibles au catalogue' : 'Recherche catalogue (prochainement)',

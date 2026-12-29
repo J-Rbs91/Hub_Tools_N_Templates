@@ -255,6 +255,8 @@ button.action:hover { background: var(--lentilles-accent-dark); }
 }
 .provenance { margin: 0 0 18px; }
 .suite-texte, .provenance-texte { flex: 1 1 220px; min-width: 0; }
+/* Le bilan amené à l'écran après un calcul garde une marge sous lui. */
+.suite { scroll-margin-bottom: 16px; }
 .bandeau-demo {
   margin: 0 0 18px; padding: 12px 14px;
   color: var(--lentilles-warning); background: var(--lentilles-warning-surface);
