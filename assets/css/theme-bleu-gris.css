@@ -37,6 +37,9 @@
        --dur-1 répond à un geste (survol, appui), --dur-2 accompagne une
        apparition (modale, message, contenu conditionnel). */
     --dur-1:.12s; --dur-2:.18s; --ease-out:cubic-bezier(.2,.7,.2,1);
+    /* Actions rares ou destructives (niveau Minimal) : la même encre d'alerte au
+       survol et au focus, sur tous les écrans. */
+    --danger-ink:#a6322d; --danger-bg:#fbeeed; --danger-line:#d3a3a1;
   }
 
   /* Identité commune : fond neutre, contrôle bleu grisé et séparateurs fins. */
@@ -111,6 +114,26 @@
   .btn--ghost, .btn-ghost, .btn-photo, .btn-blue, .btn-reset, .back-link { color:var(--blue-d); }
   .btn--ghost:hover, .btn-ghost:hover, .btn-photo:hover, .back-link:hover { background:var(--light); }
   .ios-back { background:var(--blue-d); color:#fff; }
+
+  /* Appui : le retour est immédiat, sans attendre la transition du survol.
+     Les contours d'abord, les actions pleines ensuite (elles l'emportent). */
+  .btn:active, .btn-ghost:active, .btn-photo:active, .btn-blue:active, .regen:active,
+  .btn-second:active, .btn-del:active, .btn-undo:active,
+  .steps-nav a:active, .cash-nav a:active { background:var(--blue-100); transition-duration:0s; }
+  .btn--primary:active, .btn--go:active, .btn-save:active, .btn-primary:active,
+  .verrou-valider:active, button.action:not(.btn-ghost):not(.btn-blue):active {
+    background:var(--blue-900); border-color:var(--blue-900); transition-duration:0s;
+  }
+  .btn--danger:active { background:var(--danger-bg); }
+
+  /* Repère de mise à jour : une valeur ou une ligne qui vient de changer à la
+     suite d'une action faite ailleurs s'éclaire une fois, puis redevient neutre.
+     Jamais en boucle ; rien sous « mouvement réduit ». */
+  @keyframes repere-maj { from { background-color:var(--blue-100); } }
+  .vient-de-changer, tr.vient-de-changer > td { animation:repere-maj .7s var(--ease-out) 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .vient-de-changer, tr.vient-de-changer > td { animation:none; }
+  }
 
   /* Accents de sélection (notamment contours de verre et radio d'envoi). */
   .shape-btn, .mode, .eye-parameters, .advanced-panel { border-color:var(--border); }

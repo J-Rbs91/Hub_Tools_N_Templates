@@ -10,27 +10,11 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FAFBFC">
 <style>
-  /* ── Transition d'écran native + fond animé doux (cohérents avec le hub) ── */
+  /* ── Transition d'écran native (cohérente avec le hub) ── */
   @view-transition { navigation: auto; }
   body{ position: relative; isolation: isolate; }
-  body::before{
-    content:""; position:fixed; inset:-25%; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(38% 42% at 16% 18%, rgba(31,111,178,.08), transparent 60%),
-      radial-gradient(34% 40% at 84% 16%, rgba(255,196,140,.10), transparent 62%),
-      radial-gradient(46% 52% at 78% 88%, rgba(46,139,87,.06), transparent 60%);
-    filter:blur(8px);
-    animation:bg-drift 38s ease-in-out infinite alternate;
-  }
-  @keyframes bg-drift{
-    0%{transform:translate3d(-2%,-1.5%,0) scale(1.04)}
-    50%{transform:translate3d(1.5%,2%,0) scale(1.09)}
-    100%{transform:translate3d(2.5%,-1%,0) scale(1.05)}
-  }
-  @media print{ body::before{display:none} }
   @media (prefers-reduced-motion: reduce){
     @view-transition { navigation: none; }
-    body::before{animation:none}
   }
   :root{
     --blue:#1F6FB2; --blue-d:#175A92; --ink:#1A2A3A; --grey:#5A6B7B;
@@ -273,7 +257,6 @@
   }
   html{scroll-behavior:smooth}
   body{background:var(--bg);padding:22px 18px 105px;isolation:auto}
-  body::before{display:none;animation:none}
   .topbar,.workspace-intro,.help,.sheet{max-width:920px;margin-left:auto;margin-right:auto}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;margin-bottom:0;border-bottom:1px solid var(--line)}
   .topbar__name{order:-1;font-size:12px;font-weight:700;letter-spacing:.065em;color:var(--blue-d)}
@@ -288,7 +271,7 @@
   .help[open]{background:var(--white);border:1px solid var(--line);padding:10px 16px;border-radius:4px}
   .help li{margin-bottom:4px}
   .sheet{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
-  .sheet>header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:16px 20px;background:#ecefe8;color:var(--ink);border:1px solid var(--line);border-radius:5px}
+  .sheet>header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:16px 20px;background:var(--light,#edf6f8);color:var(--ink);border:1px solid var(--line);border-radius:5px}
   .sheet>header h1{color:var(--ink);font-weight:650;font-size:15px;letter-spacing:-.02em}
   .sheet>header .meta{color:var(--grey);font-size:11px;opacity:1}
   .body{padding:0}
@@ -297,29 +280,29 @@
   .body>table tr{display:grid;grid-template-columns:minmax(165px,28%) minmax(0,1fr);align-items:stretch;width:100%;background:var(--white);border:1px solid var(--line);border-top:0}
   .body>table tr>td{display:block;min-width:0;padding:15px 18px;border:0;font-size:13px}
   .body>table tr>td[colspan="2"]{grid-column:1/-1}
-  .body>table tr>td.obj{width:auto;padding-top:19px;background:#fafaf6;color:var(--grey);font-size:12px;font-weight:650;border-right:1px solid var(--line)}
+  .body>table tr>td.obj{width:auto;padding-top:19px;background:var(--bg,#fafbfc);color:var(--grey);font-size:12px;font-weight:650;border-right:1px solid var(--line)}
   .body>table tr>td.obj.sub{color:var(--ink)}
-  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
+  .body>table tr.sect{display:block;margin-top:30px;background:transparent;border:0;border-bottom:1px solid var(--border,#c4d8e0)}
   .body>table tr.sect td{display:block;background:transparent;border:0;padding:0 0 11px;color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
   .body>table tr.sect#objet{margin-top:24px}
-  .body>table tr.sect-act{display:block;margin-top:24px;background:transparent;border:0;border-bottom:1px solid #aebbaf}
+  .body>table tr.sect-act{display:block;margin-top:24px;background:transparent;border:0;border-bottom:1px solid var(--border,#c4d8e0)}
   .body>table tr.sect-act td{padding:0 0 11px;background:transparent;border:0}
   .sect-act .lbl{color:var(--ink);font-size:15px;font-weight:650;letter-spacing:-.02em;text-transform:none}
-  .regen{color:var(--blue-d);border-color:#b9c7ba;border-radius:4px;background:transparent;padding:7px 10px;font-size:11px}
+  .regen{color:var(--blue-d);border-color:var(--border,#c4d8e0);border-radius:4px;background:transparent;padding:7px 10px;font-size:11px}
   .regen:hover{background:var(--blue-d);color:#fff}
   .mail-subject-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   #mail-subject{flex:1 1 190px;overflow-wrap:anywhere;line-height:1.5;color:var(--ink);font-weight:600;user-select:text}
   #copy-subject:disabled{opacity:.5;cursor:default}
   .body>table tr#introRow{border-top:1px solid var(--line)}
   .body>table tr#introRow>td{padding:12px 16px!important}
-  input[type=text],select.p-civ{min-height:38px;border:1px solid #bdc8be;border-radius:4px;background:#fff;padding:7px 10px;font-size:14px;color:var(--ink)}
+  input[type=text],select.p-civ{min-height:38px;border:1px solid var(--border,#c4d8e0);border-radius:4px;background:#fff;padding:7px 10px;font-size:14px;color:var(--ink)}
   input[type=text]:focus,select.p-civ:focus,textarea:focus{outline:2px solid rgba(66,93,79,.3);outline-offset:1px;border-color:var(--blue);background:#fff}
-  textarea{background:#fff;border-color:#bdc8be;border-radius:4px;font-size:13px;padding:11px 12px}
+  textarea{background:#fff;border-color:var(--border,#c4d8e0);border-radius:4px;font-size:13px;padding:11px 12px}
   textarea[data-k="intro"]{min-height:110px;max-height:240px}
   textarea[data-k="commentaire"]{min-height:125px;max-height:300px}
-  .opt{display:flex;gap:11px;align-items:flex-start;padding:10px 8px;margin:0;border-bottom:1px solid #ecede7;cursor:pointer}
+  .opt{display:flex;gap:11px;align-items:flex-start;padding:10px 8px;margin:0;border-bottom:1px solid var(--line,#dbe7eb);cursor:pointer}
   .opt:last-child{border-bottom:0}
-  .opt:hover{background:#f3f5ef}
+  .opt:hover{background:var(--light,#edf6f8)}
   .opt input{width:18px;height:18px;margin-top:1px;accent-color:var(--blue)}
   .opt .txt{font-size:13px;line-height:1.5}
   .opt .sub{font-style:normal;font-size:11px;line-height:1.5;margin-top:3px}
@@ -348,8 +331,8 @@
   .btn-blue:hover{color:#fff;background:var(--blue-d)}
   .btn-primary{background:var(--blue);border-color:var(--blue)}
   .btn-primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
-  .btn-ghost{color:var(--blue-d);background:transparent;border-color:#bdc8be}
-  .btn-ghost:hover{background:#edf0e9}
+  .btn-ghost{color:var(--blue-d);background:transparent;border-color:var(--border,#c4d8e0)}
+  .btn-ghost:hover{background:var(--light,#edf6f8)}
   .ov-box{background:var(--white);border:1px solid var(--line);border-radius:5px}
   .ov-title{font-weight:650;letter-spacing:-.02em}
   .toast{background:var(--ink);border-radius:5px}
@@ -466,7 +449,7 @@
   #copy-subject.is-done::before{content:"✓ ";font-weight:700}
   #mail-subject-note{margin:6px 0 0;color:#8a4b08;font-size:14px;font-weight:600}
   .bar .btn-quiet{border-color:transparent;background:transparent;color:var(--grey);font-weight:550;text-decoration:underline;text-underline-offset:3px}
-  .bar .btn-quiet:hover,.bar .btn-quiet:focus-visible{color:#a6322d;background:#fbeeed;text-decoration:none}
+  .bar .btn-quiet:hover,.bar .btn-quiet:focus-visible{color:var(--danger-ink,#a6322d);background:var(--danger-bg,#fbeeed);text-decoration:none}
   @media (max-width:680px){ .bar .btn-quiet{flex:0 0 auto;padding-left:12px;padding-right:12px} }
 
   .bar{padding:10px 14px}
@@ -934,6 +917,7 @@
   /* Dernier objet copié : le bouton le dit tant que l'objet affiché est le même,
      et la ligne signale un objet qui a changé depuis (motif ou suite modifiés). */
   let objetCopie='';
+  let objetAffiche='';
   function etatObjetCopie(subject){
     return !objetCopie ? 'jamais' : subject===objetCopie ? 'copie' : 'change';
   }
@@ -1063,7 +1047,16 @@
     const subject=mailSubject();
     const subjectLabel=document.getElementById('mail-subject');
     const subjectButton=document.getElementById('copy-subject');
-    if(subjectLabel) subjectLabel.textContent=subject||'Sélectionnez un motif de courrier.';
+    if(subjectLabel){
+      subjectLabel.textContent=subject||'Sélectionnez un motif de courrier.';
+      // L'objet découle de choix faits ailleurs : quand il change, il s'éclaire une fois.
+      if(subject&&objetAffiche&&subject!==objetAffiche){
+        subjectLabel.classList.remove('vient-de-changer');
+        void subjectLabel.offsetWidth;
+        subjectLabel.classList.add('vient-de-changer');
+      }
+      objetAffiche=subject;
+    }
     if(subjectButton){
       subjectButton.disabled=!subject;
       const etat=subject ? etatObjetCopie(subject) : 'jamais';

@@ -309,3 +309,30 @@ test('lentilles : le bilan rappelle les cibles calculées à côté du bouton', 
   assert.match(lentilles, /suite\.scrollIntoView\(\{ block: 'nearest' \}\)/);
   assert.match(lentilles, /actionSucces && !actionSucces\.disabled/);
 });
+
+test('système : aucune animation en boucle, un seul repère de mise à jour', () => {
+  for (const [nom, source] of Object.entries({ theme, caisse, ordonnance, epaisseur, lentilles, campagne, accueil })) {
+    // Une animation est bornée : jamais « infinite » dans une feuille du hub.
+    const css = source.replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(css, /animation[^;{}]*\binfinite\b/, 'animation en boucle dans : ' + nom);
+  }
+  assert.match(theme, /@keyframes repere-maj \{ from \{ background-color:var\(--blue-100\); \} \}/);
+  assert.match(theme, /\.vient-de-changer, tr\.vient-de-changer > td \{ animation:repere-maj \.7s var\(--ease-out\) 1; \}/);
+  assert.match(theme, /@media \(prefers-reduced-motion: reduce\) \{\s*\.vient-de-changer, tr\.vient-de-changer > td \{ animation:none; \}/);
+});
+
+test('système : les teintes de la couche verte ne reviennent pas dans les règles d’écran', () => {
+  const residus = ['#bdc7bd', '#e7eae4', '#ecede7', '#fdfefa', '#f5f7f3', '#eff1ed', '#b7c6b8', '#eaf0e7', '#edf0e9'];
+  for (const [nom, source] of Object.entries({ caisse, ordonnance, epaisseur })) {
+    const regles = source.slice(0, source.lastIndexOf('</style>')).split('\n')
+      .filter(ligne => !/^\s*--[\w-]+\s*:/.test(ligne));   // les déclarations de jetons d'origine restent
+    for (const teinte of residus) {
+      assert.ok(!regles.some(ligne => ligne.toLowerCase().includes(teinte)), teinte + ' encore employée dans : ' + nom);
+    }
+  }
+  assert.match(theme, /--danger-ink:#a6322d; --danger-bg:#fbeeed; --danger-line:#d3a3a1;/);
+});
+
+test('épaisseur : la feuille imprimée garde la disposition d’origine', () => {
+  assert.match(epaisseur, /@media print \{\s*\.layout \{ grid-template-rows:auto 1fr; \}\s*\.layout > \.layout-col--form \{ grid-column:1;grid-row:1 \/ span 2; \}\s*\.layout > \.layout-col--results \{ grid-column:2;grid-row:1; \}\s*\.layout > \.layout-wide \{ grid-column:2;grid-row:2; \}/);
+});

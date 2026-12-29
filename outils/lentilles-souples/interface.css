@@ -232,7 +232,7 @@ button.action {
 }
 button.action:hover { background: var(--lentilles-accent-dark); }
 .btn-second {
-  min-height: 40px; padding: 8px 14px;
+  min-height: 44px; padding: 8px 14px;
   border: 1px solid var(--lentilles-field-border); border-radius: 4px;
   color: var(--lentilles-accent-dark); background: #fff; font-size: 12px; font-weight: 650;
 }
@@ -271,7 +271,7 @@ button.action:hover { background: var(--lentilles-accent-dark); }
 .catalogue-erreurs { margin-bottom: 18px; padding: 12px 14px; border-left: 3px solid var(--lentilles-error); background: var(--lentilles-error-surface); }
 .catalogue-erreurs .probleme-titre { color: var(--lentilles-error); font-weight: 650; }
 details.detail-calcul { margin-top: 12px; color: var(--lentilles-muted); font-size: 13px; }
-details.detail-calcul summary { cursor: pointer; color: var(--lentilles-accent-dark); font-weight: 650; }
+details.detail-calcul summary { cursor: pointer; color: var(--lentilles-accent-dark); font-weight: 650; min-height: 44px; padding: 12px 0; box-sizing: border-box; }
 details.detail-calcul dl { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 8px 14px; margin-top: 12px; }
 details.detail-calcul dt { font-weight: 650; }
 details.detail-calcul dd { margin: 0; color: var(--lentilles-text); }
