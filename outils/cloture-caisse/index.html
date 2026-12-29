@@ -718,7 +718,7 @@
       #pieces { grid-area:pieces; } #billets { grid-area:billets; } #paiements { grid-area:paiements; }
       #especes { grid-area:especes; } #ecart { grid-area:ecart; }
       /* Ni l'action d'effacement ni les lignes « Rétablir » ne font partie de la feuille. */
-      #btn-reset, #prefill-reste, .history-removed { display:none; }
+      #btn-reset, #prefill-reste, #jour-banner, .history-removed { display:none; }
     }
     @media print and (max-width:900px) {
       .cash-layout { grid-template-columns:1fr 1fr;grid-template-areas:"pieces billets" "paiements ." "especes ecart"; }
@@ -816,6 +816,7 @@
       #btn-reset:hover,#btn-reset:focus-visible{color:var(--danger-ink,#a6322d);background:var(--danger-bg,#fbeeed);text-decoration:none}
       main .cnt-table .qty-input.is-report{border-style:dashed;color:var(--grey);font-weight:500}
       #prefill-reste{font-weight:650}
+    #jour-banner[hidden]{display:none}
       .btn-reset{cursor:pointer;transition:color var(--dur-1,.12s) ease,background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease}
 
       /* Message de retour, avec une action de rattrapage éventuelle. */
@@ -894,6 +895,8 @@
 
     <!-- ── BANDEAU REPORT DE LA VEILLE ── -->
     <div class="prefill-banner" id="prefill-banner" role="status" aria-live="polite" style="display:none"></div>
+    <!-- Saisie commencée un autre jour : dit la date qui sera enregistrée. Affichage seul. -->
+    <div class="prefill-banner" id="jour-banner" role="status" aria-live="polite" hidden></div>
 
     <!-- ── SAISIE ET RÉSULTATS : trois colonnes. Les espèces se totalisent sous
          les billets, l'écart se lit sous les paiements. ── -->
@@ -1619,6 +1622,7 @@
 
       var data = loadHistory();
       var existsToday = data.some(function (e) { return e.date === dateStr; });
+      var jourChange = !!jourDeSaisie && jourDeSaisie !== dateStr;
       data.unshift(entry);
       data = capHistory(data);   // dédoublonne (garde le plus récent) + plafond 15 jours
       saveHistoryData(data);
@@ -1627,7 +1631,9 @@
       fixerReference();
       memoriserSaisie();
       marquerReportsVus();
-      showToast(existsToday ? 'Comptage du jour mis à jour' : 'Comptage enregistré ✔');
+      showToast(jourChange
+        ? (existsToday ? 'Comptage du ' + dateStr + ' mis à jour' : 'Comptage enregistré à la date du ' + dateStr)
+        : (existsToday ? 'Comptage du jour mis à jour' : 'Comptage enregistré ✔'));
     }
 
     /* ── REPORT DU COMPTAGE DE LA VEILLE ── */
@@ -1728,10 +1734,7 @@
     renderHistory();
     calculate();
 
-    var nowDate = new Date();
-    document.getElementById('js-date').textContent = nowDate.toLocaleDateString('fr-FR', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
+    afficherDate();
 
     document.getElementById('coins-tbody').addEventListener('input', calculate);
     document.getElementById('bills-tbody').addEventListener('input', calculate);
@@ -1796,30 +1799,61 @@
     function jourCourant() {
       return new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
     }
+    /* Jour où la saisie en cours a commencé. Une clôture est datée du moment où on
+       l'enregistre (règle inchangée) : si la date a changé entre-temps, on le dit
+       au lieu d'écarter la saisie ou de la dater sans prévenir. */
+    var jourDeSaisie = null;
     function memoriserSaisie() {
+      if (saisieModifiee()) {
+        if (!jourDeSaisie) { jourDeSaisie = jourCourant(); }
+      } else {
+        jourDeSaisie = null;
+      }
       try {
-        if (saisieModifiee()) {
+        if (jourDeSaisie) {
           sessionStorage.setItem(SS_SAISIE, JSON.stringify({
-            jour: jourCourant(),
+            jour: jourDeSaisie,
             valeurs: champsSaisie().map(function (champ) { return champ.value; })
           }));
         } else {
           sessionStorage.removeItem(SS_SAISIE);
         }
       } catch (e) { /* stockage de session indisponible : la confirmation de sortie reste active */ }
+      avertirJour();
     }
     function reprendreSaisie() {
       var brouillon = null;
       try { brouillon = JSON.parse(sessionStorage.getItem(SS_SAISIE) || 'null'); } catch (e) { brouillon = null; }
       var champs = champsSaisie();
-      if (!brouillon || brouillon.jour !== jourCourant() || !Array.isArray(brouillon.valeurs) ||
+      if (!brouillon || typeof brouillon.jour !== 'string' || !brouillon.jour || !Array.isArray(brouillon.valeurs) ||
           brouillon.valeurs.length !== champs.length) { return false; }
       champs.forEach(function (champ, i) {
         var valeur = typeof brouillon.valeurs[i] === 'string' ? brouillon.valeurs[i] : '';
         if (normaliserValeur(champ.value) !== normaliserValeur(valeur)) { champ.classList.remove('is-report'); }
         champ.value = valeur;
       });
+      jourDeSaisie = saisieModifiee() ? brouillon.jour : null;
       return true;
+    }
+    function afficherDate() {
+      var texte = new Date().toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      var cible = document.getElementById('js-date');
+      if (cible.textContent !== texte) { cible.textContent = texte; }
+    }
+    /* Tient l'en-tête à la date du jour et signale une saisie commencée un autre
+       jour. Affichage seul : ni la saisie ni l'historique ne sont modifiés. */
+    function avertirJour() {
+      afficherDate();
+      var note = document.getElementById('jour-banner');
+      var decale = !!jourDeSaisie && jourDeSaisie !== jourCourant() && saisieModifiee();
+      if (decale) {
+        var texte = 'Saisie commencée le ' + jourDeSaisie + ' et pas encore enregistrée. Enregistrée maintenant, elle sera datée du ' + jourCourant() + '.';
+        if (note.textContent !== texte) { note.textContent = texte; }
+      }
+      note.hidden = !decale;
+      return decale;
     }
 
     fixerReference();   // état de départ : vide, ou report de la dernière clôture
@@ -1829,6 +1863,17 @@
       bandeau.style.display = 'block';
       calculate();
     }
+    avertirJour();
+    /* La date peut changer pendant que l'onglet reste ouvert : au retour sur la
+       page, et à minuit si elle est au premier plan. */
+    document.addEventListener('visibilitychange', function() { if (!document.hidden) { avertirJour(); } });
+    window.addEventListener('focus', avertirJour);
+    window.addEventListener('pageshow', avertirJour);
+    (function armerMinuit() {
+      var maintenant = new Date();
+      var minuit = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1, 0, 0, 1);
+      setTimeout(function() { avertirJour(); armerMinuit(); }, minuit - maintenant);
+    })();
     ['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref', 'reserve-monnaie'].forEach(function(id) {
       document.getElementById(id).addEventListener('input', memoriserSaisie);
     });

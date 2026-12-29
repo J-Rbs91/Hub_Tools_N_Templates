@@ -127,17 +127,8 @@ test('caisse : la garde de sortie ignore une saisie revenue à son point de dép
 });
 
 test('caisse : la saisie reprise après rechargement comprend la réserve de monnaie', () => {
-  const debut = caisse.indexOf("    var SS_SAISIE = 'cloture-saisie-v1';");
-  const fin = caisse.indexOf('    fixerReference();   // état de départ');
-  assert.ok(debut !== -1 && fin > debut, 'bloc de reprise introuvable');
-  const champs = ['#coins-tbody input', '#bills-tbody input', '#elec-tbody input', '#ref', '#reserve-monnaie']
-    .map(cle => ({ cle, value: '', classList: { remove() {} } }));
   const stock = new Map();
-  const api = new Function('document', 'sessionStorage', caisse.slice(debut, fin) +
-    '\nreturn { fixerReference, saisieModifiee, memoriserSaisie, reprendreSaisie };')(
-    { querySelectorAll: selecteur => champs.filter(champ => selecteur.split(', ').includes(champ.cle)) },
-    { getItem: cle => (stock.has(cle) ? stock.get(cle) : null), setItem: (cle, valeur) => stock.set(cle, valeur), removeItem: cle => stock.delete(cle) },
-  );
+  const { api, champs } = atelierSaisie(stock, { maintenant: new Date(2026, 11, 29, 18, 30) });
   const reserve = champs[4];
   reserve.value = '53.80';              // report de la dernière clôture
   api.fixerReference();
@@ -153,6 +144,82 @@ test('caisse : la saisie reprise après rechargement comprend la réserve de mon
   assert.match(caisse, /\['coins-tbody', 'bills-tbody', 'elec-tbody', 'ref', 'reserve-monnaie'\]\.forEach\(function\(id\) \{\s*document\.getElementById\(id\)\.addEventListener\('input', memoriserSaisie\);/);
 });
 
+/* Changement de journée : le vrai bloc de saisie est exécuté avec une horloge
+   simulée (aucune horloge réelle n'est touchée). */
+function atelierSaisie(stock, horloge) {
+  const debut = caisse.indexOf("    var SS_SAISIE = 'cloture-saisie-v1';");
+  const fin = caisse.indexOf('    fixerReference();   // état de départ');
+  assert.ok(debut !== -1 && fin > debut, 'bloc de reprise introuvable');
+  const champs = ['#coins-tbody input', '#bills-tbody input', '#elec-tbody input', '#ref', '#reserve-monnaie']
+    .map(cle => ({ cle, value: '', classList: { remove() {} } }));
+  const elements = {};
+  class DateSimulee extends Date {
+    constructor(...args) { if (args.length) { super(...args); } else { super(horloge.maintenant.getTime()); } }
+  }
+  const api = new Function('document', 'sessionStorage', 'Date', caisse.slice(debut, fin) +
+    '\nreturn { fixerReference, saisieModifiee, memoriserSaisie, reprendreSaisie, avertirJour };')(
+    {
+      querySelectorAll: selecteur => champs.filter(champ => selecteur.split(', ').includes(champ.cle)),
+      getElementById: id => (elements[id] = elements[id] || { textContent: '', hidden: true }),
+    },
+    { getItem: cle => (stock.has(cle) ? stock.get(cle) : null), setItem: (cle, valeur) => stock.set(cle, valeur), removeItem: cle => stock.delete(cle) },
+    DateSimulee,
+  );
+  return { api, champs, elements };
+}
+
+test('caisse : une saisie de la veille est reprise après minuit, et son décalage de date est dit', () => {
+  const stock = new Map();
+  const horloge = { maintenant: new Date(2026, 11, 29, 23, 50) };
+  const soir = atelierSaisie(stock, horloge);
+  soir.champs[0].value = '3';           // report de la dernière clôture
+  soir.api.fixerReference();
+  soir.champs[0].value = '7';           // saisie à 23 h 50
+  soir.api.memoriserSaisie();
+  assert.equal(JSON.parse(stock.get('cloture-saisie-v1')).jour, '29/12/2026');
+  assert.equal(soir.elements['jour-banner'].hidden, true, 'aucun avertissement le jour même');
+
+  horloge.maintenant = new Date(2026, 11, 30, 0, 10);   // rechargement à 0 h 10
+  const matin = atelierSaisie(stock, horloge);
+  matin.champs[0].value = '3';          // le report revient au chargement
+  matin.api.fixerReference();
+  assert.equal(matin.api.reprendreSaisie(), true, 'la saisie de la veille ne doit pas être écartée sans rien dire');
+  assert.equal(matin.champs[0].value, '7');
+  assert.equal(matin.api.avertirJour(), true);
+  const note = matin.elements['jour-banner'];
+  assert.equal(note.hidden, false);
+  assert.match(note.textContent, /29\/12\/2026/, 'le jour de la saisie est nommé');
+  assert.match(note.textContent, /30\/12\/2026/, 'la date qui sera enregistrée est nommée');
+  assert.match(matin.elements['js-date'].textContent, /30 décembre 2026/);
+});
+
+test('caisse : onglet resté ouvert au changement de date, en-tête à jour et avertissement jusqu’à l’enregistrement', () => {
+  const stock = new Map();
+  const horloge = { maintenant: new Date(2026, 11, 29, 19, 0) };
+  const { api, champs, elements } = atelierSaisie(stock, horloge);
+  api.fixerReference();
+  champs[0].value = '7';
+  api.memoriserSaisie();
+  assert.match(elements['js-date'].textContent, /29 décembre 2026/);
+  horloge.maintenant = new Date(2026, 11, 30, 9, 0);    // le lendemain matin, sans rechargement
+  assert.equal(api.avertirJour(), true);
+  assert.match(elements['js-date'].textContent, /30 décembre 2026/, 'l’en-tête ne reste pas à la veille');
+  assert.equal(elements['jour-banner'].hidden, false);
+  champs[1].value = '4';                // une frappe de plus ne change pas le jour de la saisie
+  api.memoriserSaisie();
+  assert.equal(JSON.parse(stock.get('cloture-saisie-v1')).jour, '29/12/2026');
+  api.fixerReference();                 // enregistrement : la saisie devient l'état de référence
+  api.memoriserSaisie();
+  assert.equal(stock.has('cloture-saisie-v1'), false);
+  assert.equal(elements['jour-banner'].hidden, true, 'plus d’avertissement une fois enregistré');
+  // La date enregistrée reste celle du moment de l'enregistrement, et la notification la nomme.
+  assert.match(caisse, /var dateStr = now\.toLocaleDateString\('fr-FR', \{ day: '2-digit', month: '2-digit', year: 'numeric' \}\);/);
+  assert.match(caisse, /var jourChange = !!jourDeSaisie && jourDeSaisie !== dateStr;/);
+  assert.match(caisse, /'Comptage enregistré à la date du ' \+ dateStr/);
+  assert.match(caisse, /document\.addEventListener\('visibilitychange', function\(\) \{ if \(!document\.hidden\) \{ avertirJour\(\); \} \}\);/);
+  assert.match(caisse, /#btn-reset, #prefill-reste, #jour-banner, \.history-removed \{ display:none; \}/, 'l’avertissement ne s’imprime pas');
+});
+
 test('caisse : historique en fiches tant que le tableau ne tient pas dans la largeur', () => {
   assert.match(caisse, /@media screen and \(max-width:1099px\)\{\s*main \.history-table\{display:block;min-width:0\}/);
   assert.match(caisse, /@media screen and \(min-width:641px\) and \(max-width:1099px\)\{\s*main \.history-table tbody tr\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/);
@@ -161,7 +228,7 @@ test('caisse : historique en fiches tant que le tableau ne tient pas dans la lar
 test('caisse : impression conservée, ordre des sections inchangé', () => {
   assert.match(caisse, /@media print \{\s*\.cash-layout \{ display:grid;grid-template-columns:repeat\(6,1fr\)/);
   assert.match(caisse, /"pieces pieces billets billets paiements paiements" "especes especes especes ecart ecart ecart"/);
-  assert.match(caisse, /#btn-reset, #prefill-reste, \.history-removed \{ display:none; \}/);
+  assert.match(caisse, /#btn-reset, #prefill-reste, #jour-banner, \.history-removed \{ display:none; \}/);
   const ordre = ['id="pieces"', 'id="billets"', 'id="especes"', 'id="paiements"', 'id="ecart"', 'id="historique"'].map(id => caisse.indexOf(id));
   assert.ok(ordre.every((position, i) => position > 0 && (i === 0 || position > ordre[i - 1])), 'ordre des sections de caisse modifié');
 });
