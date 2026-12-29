@@ -379,7 +379,11 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   assert.match(bas, /\.layout-col--results > #view-3d:not\(\.is-echelle-11\) \{ display:grid;grid-template-columns:minmax\(0,1\.2fr\) minmax\(270px,1fr\);[^}]*top:78px; \}/);
   assert.match(bas, /min-height:clamp\(200px,calc\(100vh - 90px - var\(--panneau-reste,130px\)\),320px\); \}/);
   assert.match(bas, /#view-3d:not\(\.is-echelle-11\) > #viewport canvas \{ position:absolute;top:0;left:0; \}/);
-  assert.match(epingle, /#view-3d\.is-echelle-11 > #viewport \{ height:max\(300px,clamp\(120px,calc\(100vh - 90px - var\(--panneau-reste,424px\)\),460px\)\); \}/);
+  // Échelle 1:1 : la perspective est calée sur la hauteur de la vue ; elle garde les 420 px d'origine
+  // dans toutes les dispositions d'ordinateur, et n'est jamais soumise aux hauteurs variables.
+  assert.match(epingle, /#view-3d\.is-echelle-11 > #viewport \{ height:420px; \}/);
+  assert.match(bloc, /@media screen and \(min-width:1121px\) \{[^@]*?#view-3d\.is-echelle-11 > #viewport \{ height:420px; \}/);
+  assert.doesNotMatch(bloc, /is-echelle-11 > #viewport \{ height:(?!420px)/, 'la vue 1:1 ne prend aucune autre hauteur');
   assert.match(epingle, /\.layout-col--results > #view-3d\.is-echelle-11 \{ top:78px; \}/);
   assert.match(epaisseur, /panneau\.classList\.toggle\('is-echelle-11', caseEchelle\.checked\);/);
   assert.match(bas, /#view-3d:not\(\.is-echelle-11\) > \.thickness-summary \{ display:contents; \}/);
@@ -387,7 +391,7 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   assert.match(epaisseur, /var tableau = document\.querySelector\('#view-3d \.res-eyes'\);/);
   assert.doesNotMatch(bloc, /:has\(#btn-11/, 'l’état 1:1 passe par une classe, pas par :has()');
   // Téléphone en paysage : la vue 3D ne remplit pas l'écran, une bande de page reste libre pour défiler.
-  assert.match(bloc, /@media screen and \(max-width:1120px\) and \(max-height:520px\) and \(orientation:landscape\) \{[^@]*?#viewport \{ height:clamp\(180px,calc\(100vh - 170px\),430px\);min-height:0; \}/);
+  assert.match(bloc, /@media screen and \(max-width:1120px\) and \(max-height:520px\) and \(orientation:landscape\) \{[^@]*?#view-3d:not\(\.is-echelle-11\) > #viewport \{ height:clamp\(180px,calc\(100vh - 170px\),430px\);min-height:0; \}/);
   assert.doesNotMatch(bloc, /\.layout-col--results \{ position:sticky/);
   assert.match(bloc, /@media screen and \(prefers-reduced-motion:reduce\) \{[^}]*\.readout[^}]*transition:none;[^}]*\}\s*\.res-eyes td\.is-changed \{ animation:none; \}/);
   assert.match(epaisseur, /<a class="readout" id="readout" href="#view-3d" hidden>/);
@@ -514,5 +518,9 @@ test('système : les teintes de la couche verte ne reviennent pas dans les règl
 });
 
 test('épaisseur : la feuille imprimée garde la disposition d’origine', () => {
-  assert.match(epaisseur, /@media print \{\s*\.layout \{ grid-template-rows:auto 1fr; \}\s*\.layout > \.layout-col--form \{ grid-column:1;grid-row:1 \/ span 2; \}\s*\.layout > \.layout-col--results \{ grid-column:2;grid-row:1; \}\s*\.layout > \.layout-wide \{ grid-column:2;grid-row:2; \}/);
+  // Deux colonnes sur une feuille large seulement : en A4 portrait, une colonne comme à l'origine
+  // (deux colonnes forcées coupaient les dessins d'analyse à droite).
+  assert.doesNotMatch(epaisseur, /@media print \{\s*\.layout \{ grid-template-rows/, 'les deux colonnes ne sont pas forcées sur toute feuille');
+  assert.match(epaisseur, /@media \(max-width: 860px\) \{\s*\.layout \{ grid-template-columns: 1fr; \}/);
+  assert.match(epaisseur, /@media print and \(min-width:861px\) \{\s*\.layout \{ grid-template-rows:auto 1fr; \}\s*\.layout > \.layout-col--form \{ grid-column:1;grid-row:1 \/ span 2; \}\s*\.layout > \.layout-col--results \{ grid-column:2;grid-row:1; \}\s*\.layout > \.layout-wide \{ grid-column:2;grid-row:2; \}/);
 });

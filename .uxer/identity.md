@@ -62,9 +62,10 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 - Constats et preuves : `docs/audits/ux/excellence-ux-2026-12-29.md`.
 
 ## 9. Seconde passe 2026-12
-- Relation entre ce que l'on règle et ce que l'on obtient : le résultat métier reste à l'écran pendant la saisie (panneau épinglé sur ordinateur à partir de 1121 x 650, lecture en direct ailleurs). Une action qui dépend d'un choix se place après ce choix (objet du mail après la suite à donner).
+- Relation entre ce que l'on règle et ce que l'on obtient : le résultat métier reste à l'écran pendant la saisie (panneau épinglé sur ordinateur à partir de 1121 x 520, vue 3D et tableau côte à côte sous 760 px de haut, lecture en direct ailleurs). Une action qui dépend d'un choix se place après ce choix (objet du mail après la suite à donner).
 - Six niveaux d'expressivité : aucun Expo ; Primaire pour le résultat et une seule action dominante par outil ; Secondaire pour les sorties alternatives ; Tertiaire pour les options locales ; Quaternaire pour les utilitaires ; Minimal pour le rare et le destructif (texte discret, teinte d'alerte au survol).
 - Destruction : rattrapable sur place, par une ligne « supprimée » avec « Rétablir », jamais par une notification fugace.
 - Mouvement : rien ne boucle ; un seul repère de mise à jour, joué une fois sur ce qui vient de changer ; état pressé commun dans le thème.
-- Éléments fixes ou collants : la page leur réserve leur place au défilement, pour qu'un champ atteint au clavier ne soit jamais masqué.
-- Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md`.
+- Éléments fixes ou collants : la page leur réserve leur place au défilement, pour qu'un champ atteint au clavier ne soit jamais masqué. Les liens portés par le bandeau collant lui-même sont exemptés de cette réserve : y tabuler ne déplace pas la page.
+- Temps : une saisie en cours survit au rechargement et au changement de date ; l'écran dit quel jour elle a commencé et à quelle date elle sera enregistrée. Un message d'état disparaît dès qu'il n'est plus vrai.
+- Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` ; qualification finale : `docs/audits/ux/qualification-pr129-2026-12-29.md`.
