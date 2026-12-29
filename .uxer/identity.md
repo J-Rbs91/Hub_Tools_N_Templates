@@ -37,7 +37,7 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 |---|---|---|
 | Accueil | Rangées numérotées, texte court | Aucun détail expansible |
 | Navigation | Libellés explicites et états d'accès | Navigation propre à chaque outil |
-| Calculateur épaisseur | Six étapes : Forme, Cotes, Type de verre, Mesures, 3D, Vues | Contours OMA, moteur optique et rendu 3D inchangés |
+| Calculateur épaisseur | Saisies 01 à 05 (Forme, Cotes, Type de verre, Mesures, Montage) à gauche, résultat (vue 3D et épaisseurs) à droite, 06 Vues en pleine largeur | Contours OMA, moteur optique et rendu 3D inchangés |
 | Demande / Ordonnance | Saisie structurée, navigation de section, labels courts | Document A4, textes médicaux générés et exports conservés |
 | Comptage de caisse | Sections 01 à 06, tables sobres, champs lisibles | Écart positif/négatif et avertissements conservent leurs couleurs métier |
 | Lentilles souples | Neutralité et lisibilité | Garde et onglets fonctionnels inchangés |
@@ -60,3 +60,11 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 - Mouvement : jetons `--dur-1`, `--dur-2`, `--ease-out` ; transitions CSS déclenchées, interruptibles, neutralisées sous `prefers-reduced-motion`.
 - Les finitions d'écran des outils vivent dans des blocs « UXER 04 » limités à l'écran ; toute réorganisation du HTML d'un outil imprimable s'accompagne d'une règle d'impression et d'une comparaison avant/après.
 - Constats et preuves : `docs/audits/ux/excellence-ux-2026-12-29.md`.
+
+## 9. Seconde passe 2026-12
+- Relation entre ce que l'on règle et ce que l'on obtient : le résultat métier reste à l'écran pendant la saisie (panneau épinglé sur ordinateur à partir de 1121 x 650, lecture en direct ailleurs). Une action qui dépend d'un choix se place après ce choix (objet du mail après la suite à donner).
+- Six niveaux d'expressivité : aucun Expo ; Primaire pour le résultat et une seule action dominante par outil ; Secondaire pour les sorties alternatives ; Tertiaire pour les options locales ; Quaternaire pour les utilitaires ; Minimal pour le rare et le destructif (texte discret, teinte d'alerte au survol).
+- Destruction : rattrapable sur place, par une ligne « supprimée » avec « Rétablir », jamais par une notification fugace.
+- Mouvement : rien ne boucle ; un seul repère de mise à jour, joué une fois sur ce qui vient de changer ; état pressé commun dans le thème.
+- Éléments fixes ou collants : la page leur réserve leur place au défilement, pour qu'un champ atteint au clavier ne soit jamais masqué.
+- Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md`.
