@@ -91,6 +91,8 @@ jobs:
         run: node --test tests/oma-formes.test.mjs
       - name: Fidélité des huit OMA dans le calculateur OD / OG
         run: node --test tests/oma-calculateur-live.test.mjs
+      - name: Contrats de finition UXER et comportements des outils
+        run: node --test tests/finition-uxer.test.mjs
 
   navigation:
     name: Contrat de navigation arrière

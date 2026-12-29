@@ -3,6 +3,7 @@
 Date : 2026-12-29. Branche `uxer/excellence-ux-20261229`, PR #129, lots HF-138 à HF-145.
 Trois états comparés : `main` (8f39308), première passe (HF-130 à HF-137, 6ee7c76), seconde passe (tête de branche).
 La première passe est décrite dans `excellence-ux-2026-12-29.md` ; ce document ne la répète pas, il dit ce que la seconde a remis en cause, pourquoi, et avec quelles preuves.
+Suite : la qualification avant fusion (lots HF-147 à HF-150, deux relectures indépendantes, seuils revus) est dans `qualification-pr129-2026-12-29.md`.
 
 ## Méthode et limites des preuves
 
