@@ -610,6 +610,9 @@
       .eyes tbody td:last-child { max-width:none;grid-column:auto; }
       .btn-row { grid-template-columns:1fr; }
     }
+    @media screen and (max-width:1120px), screen and (max-height:519px) {
+      #view-3d:not(.is-echelle-11) > #viewport { min-height:0;height:clamp(120px,min(72vw,100dvh - 420px),430px); }
+    }
     @media screen and (prefers-reduced-motion:reduce) {
       .steps-nav a { transition:none; }
     }
@@ -769,11 +772,15 @@
       main .notes { font-size:13px;line-height:1.5; }
       #view-3d .thickness-summary:has(.merid-line), #view-3d .thickness-summary:has(.notes li) { padding-bottom:14px; }
 
-      /* Montage : la case, puis ses options en retrait. */
-      #form-mount > .check { margin:0; }
-      main #frame-options { border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;margin:2px 0 0 9px;padding:0 0 0 16px; }
-      #frame-options > .check { min-height:44px;align-items:center;padding:0; }
-      #frame-options .advanced-panel { margin:4px 0 0; }
+      /* Les réglages restent accolés à la scène, même quand le biseau est ouvert. */
+      #form-mount { grid-column:1 / -1;min-width:0;padding:6px 12px;border-bottom:1px solid var(--line);
+        display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;max-height:clamp(128px,min(100dvh - 300px,max(240px,32dvh)),310px);overflow:auto; }
+      #form-mount .card-heading { align-items:center;gap:8px;margin:0;padding:0;border:0; }
+      #form-mount .check { margin:0;padding:0;min-height:44px;align-items:center; }
+      main #frame-options { flex:1 0 100%;min-width:0;display:flex;flex-wrap:wrap;gap:0 18px;
+        border:0;border-radius:0;background:transparent;margin:0;padding:0; }
+      #frame-options .advanced-panel { flex:1 0 100%;min-width:0;margin:0; }
+      #frame-options summary { min-height:44px;padding-block:6px; }
       #frame-options .advanced-panel .advanced-inner { padding:14px 0 16px; }
       .profiles-slide h3 { font-size:14px; }
     }
@@ -822,7 +829,7 @@
          et le tableau ne tiennent pas ensemble sous le bandeau. Ils se placent côte à
          côte ; la barre d'outils puis les notes suivent sur toute la largeur. L'échelle
          1:1 a besoin de toute la largeur pour la paire de verres : elle garde l'empilement. */
-      .layout-col--results > #view-3d:not(.is-echelle-11) { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);grid-template-rows:auto auto auto auto auto;top:78px; }
+      .layout-col--results > #view-3d:not(.is-echelle-11) { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);grid-template-rows:repeat(6,auto);top:78px; }
       #view-3d:not(.is-echelle-11) > .viewer-head { grid-column:1 / -1; }
       /* Étirée sur sa rangée, la vue prend ce que la fenêtre laisse une fois le titre, la
          barre et les notes placés (--panneau-reste), sans descendre sous le tableau. */
@@ -835,10 +842,11 @@
       #view-3d:not(.is-echelle-11) .res-eyes thead th { width:38%; }
       #view-3d:not(.is-echelle-11) .res-eyes tbody th, #view-3d:not(.is-echelle-11) .res-eyes tbody td { padding-left:2px;padding-right:2px; }
       #view-3d:not(.is-echelle-11) .res-eyes tbody td.big { font-size:18px;white-space:nowrap; }
-      #view-3d:not(.is-echelle-11) > .viewer-bar { grid-column:1 / -1;grid-row:3;border-bottom:0;border-top:1px solid var(--line); }
-      #view-3d:not(.is-echelle-11) #merid { grid-column:1 / -1;grid-row:4;padding:0 18px; }
+      #view-3d:not(.is-echelle-11) > #form-mount { grid-row:3; }
+      #view-3d:not(.is-echelle-11) > .viewer-bar { grid-column:1 / -1;grid-row:4;border-bottom:0;border-top:1px solid var(--line); }
+      #view-3d:not(.is-echelle-11) #merid { grid-column:1 / -1;grid-row:5;padding:0 18px; }
       #view-3d:not(.is-echelle-11) #merid:not(:empty) { padding-bottom:12px; }
-      #view-3d:not(.is-echelle-11) .notes { grid-column:1 / -1;grid-row:5;margin-left:18px;margin-right:18px; }
+      #view-3d:not(.is-echelle-11) .notes { grid-column:1 / -1;grid-row:6;margin-left:18px;margin-right:18px; }
       #view-3d:not(.is-echelle-11) .notes:not(:empty) { margin-bottom:14px; }
     }
     @media screen and (max-width:680px) {
@@ -1050,10 +1058,23 @@
             <button class="btn" type="button" id="copy-od-og">Copier correction et mesures OD vers OG</button>
           </div>
         </section>
+      </div>
 
-        <!-- ── 05 : montage dans la monture, visible dans la vue 3D ── -->
-        <section class="card form-card" id="form-mount">
-          <div class="card-heading"><span class="step-index">05</span><div><h2>Montage dans la monture</h2></div></div>
+      <!-- ── COLONNE DROITE : résultats, 3D et profils ── -->
+      <div class="layout-col layout-col--results">
+
+
+      <section class="card viewer-card" id="view-3d" aria-labelledby="result-title">
+        <div class="viewer-head"><h2 id="result-title">Résultat</h2><span class="viewer-badge" id="vp-engine">…</span><button class="btn" type="button" id="compare-save">Enregistrer pour comparer (0/2)</button></div>
+        <div id="viewport">
+          <div class="vp-sides"><span>OD</span><span>OG</span></div>
+          <div class="vp-overlay" id="vp-overlay">Chargement de la 3D…</div>
+          <div class="ruler" id="ruler" hidden></div>
+          <div class="vp-hint"><span class="vp-hint__souris">Glisser : tourner · Molette : zoomer · Clic droit ou Maj+glisser : déplacer le centre de rotation</span><span class="vp-hint__tactile">Un doigt : tourner · Pincer : zoomer · Deux doigts : déplacer le centre de rotation</span></div>
+        </div>
+        <!-- ── 05 : montage, visible dans la vue 3D ── -->
+        <section id="form-mount" aria-labelledby="mount-title">
+          <div class="card-heading"><span class="step-index">05</span><div><h2 id="mount-title">Montage</h2></div></div>
           <label class="check"><input type="checkbox" id="show-frame" checked> Afficher la monture</label>
           <div class="frame-options" id="frame-options">
             <label class="check"><input type="checkbox" id="show-overhang"> Colorer les dépassements du verre</label>
@@ -1090,23 +1111,6 @@
             </details>
           </div>
         </section>
-
-
-
-      </div>
-
-      <!-- ── COLONNE DROITE : résultats, 3D et profils ── -->
-      <div class="layout-col layout-col--results">
-
-
-      <section class="card viewer-card" id="view-3d" aria-labelledby="result-title">
-        <div class="viewer-head"><h2 id="result-title">Résultat</h2><span class="viewer-badge" id="vp-engine">…</span><button class="btn" type="button" id="compare-save">Enregistrer pour comparer (0/2)</button></div>
-        <div id="viewport">
-          <div class="vp-sides"><span>OD</span><span>OG</span></div>
-          <div class="vp-overlay" id="vp-overlay">Chargement de la 3D…</div>
-          <div class="ruler" id="ruler" hidden></div>
-          <div class="vp-hint"><span class="vp-hint__souris">Glisser : tourner · Molette : zoomer · Clic droit ou Maj+glisser : déplacer le centre de rotation</span><span class="vp-hint__tactile">Un doigt : tourner · Pincer : zoomer · Deux doigts : déplacer le centre de rotation</span></div>
-        </div>
         <div class="viewer-bar">
           <button class="btn" type="button" id="btn-reset-vue">Recentrer la vue</button>
           <button class="btn" type="button" id="btn-coupe">Vue de profil</button>
@@ -4311,6 +4315,10 @@
           var target = document.getElementById(link.getAttribute('href').slice(1));
           if (!target) { return; }
           event.preventDefault();
+          if (target.id === 'form-mount' && vue3d) {
+            target.scrollTop = 0;
+            target = vue3d;
+          }
           target.scrollIntoView({
             block: 'start',
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
