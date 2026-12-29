@@ -706,7 +706,95 @@
       .thickness-summary .res-eyes { font-size:11px; }
       .profiles-card .profiles-head { margin-bottom:13px; }
     }
-</style>
+
+    /* UXER 04 : finition (2026-12). Écran uniquement, aucune règle de calcul,
+       de forme ni de rendu. Niveaux d'expressivité : les épaisseurs calculées
+       sont le résultat primaire ; la vue 3D et les profils l'illustrent ; les
+       repères OD / OG et les titres d'étape structurent ; libellés, aides et
+       réglages repliés restent tertiaires. Un seul bouton plein par zone. */
+    @media screen {
+      .steps-nav a { min-height:44px;padding:9px 12px;font-size:14px;font-weight:600; }
+      .steps-nav a span { font-size:12px; }
+      .card h2, .viewer-head h2, .profiles-head h2 { font-size:17px; }
+      .step-index { font-size:12px; }
+      .field > label, .eye-fields .field label, .check { font-size:14px;font-weight:550; }
+      .hint, .form-instruction, .slider-ends, .viewer-badge, .profiles-status { font-size:13px; }
+      input:not([type=checkbox]):not([type=range]):not([type=file]), select { min-height:44px;font-size:16px; }
+      .shape-btn span { font-size:13px; }
+      .btn, .btn-photo { min-height:44px;font-size:14px;transition:background-color var(--dur-1,.12s) ease,border-color var(--dur-1,.12s) ease; }
+      .btn-photo { margin-top:10px; }
+
+      /* OD / OG : un filet et un repère fort, plus de caisson teinté par œil. */
+      main .eye-parameters { border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0 0; }
+      main .eye-parameters legend { padding:0 12px 0 0;margin:0;font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--ink); }
+      main .eye-parameters legend span { font-size:13px;font-weight:500;letter-spacing:0; }
+      .eye-parameters-group { gap:6px;margin-bottom:6px; }
+
+      /* Réglages repliés : le signe et le libellé se lisent ensemble, à gauche. */
+      main .advanced-panel { border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent; }
+      main .advanced-panel + .advanced-panel { border-top:0; }
+      .advanced-panel summary { justify-content:flex-start;gap:10px;min-height:44px;padding:10px 0;font-size:14px;font-weight:600;color:var(--blue-d); }
+      .advanced-panel summary::before { width:14px;margin-right:0;text-align:center; }
+      .advanced-panel summary:hover { background:transparent;color:var(--ink); }
+      .advanced-inner, .cal { padding:14px 0 16px;border-top:0; }
+      .cal { font-size:13px; }
+
+      /* Barre de vue : deux cases et une action, à hauteur de ligne. */
+      main .viewer-head { background:transparent;border-bottom:1px solid var(--line); }
+      .vp-hint { font-size:12px; }
+      .viewer-primary { display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:6px; }
+      main .viewer-primary .check--primary { min-height:44px;border:0;background:transparent;padding:0;font-size:14px; }
+      .viewer-primary .btn--emphasis { order:3;margin-left:auto;min-height:44px;padding:9px 18px; }
+      main #frame-options { border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;margin:2px 0 14px 9px;padding:0 0 0 16px; }
+      #frame-options > .check { min-height:44px;align-items:center;padding:0; }
+      #frame-options .advanced-panel { margin:4px 0 0; }
+      #frame-options .advanced-panel .advanced-inner { padding:14px 0 16px; }
+      .vp-legend { font-size:13px; }
+
+      /* Résultats : chiffres alignés, en-têtes lisibles. */
+      .res-eyes thead th { font-size:12px; }
+      .res-eyes td, .res-eyes .big { font-variant-numeric:tabular-nums; }
+      .thickness-summary #merid { font-size:13px; }
+      main .notes { font-size:13px;line-height:1.5; }
+      .profiles-slide h3 { font-size:14px; }
+    }
+    @media screen and (max-width:680px) {
+      .steps-nav a { padding:9px 10px;font-size:13px; }
+      .frame-dimensions .field > label { font-size:13px; }
+      .eye-fields--rx { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+      .eye-fields--rx .field:last-child { grid-column:auto;max-width:none; }
+      .eye-fields input { padding-left:8px!important;padding-right:8px!important; }
+      .eye-fields .field { display:flex;flex-direction:column;justify-content:flex-end; }
+      .viewer-primary .btn--emphasis { order:-1;flex:1 1 100%;margin:0 0 4px; }
+      /* Les six colonnes tiennent dans l'écran : plus de défilement latéral
+         pour lire l'épaisseur au centre. */
+      .thickness-summary .res-eyes { display:block;overflow:visible;font-size:13px; }
+      .thickness-summary .res-eyes thead { display:none; }
+      .thickness-summary .res-eyes tbody { display:block; }
+      .thickness-summary .res-eyes tbody tr { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:12px 0;border-bottom:1px solid var(--line); }
+      .thickness-summary .res-eyes tbody th, .thickness-summary .res-eyes tbody td { display:block;padding:0;border:0;text-align:left;white-space:normal; }
+      .thickness-summary .res-eyes tbody th { font-size:17px;align-self:end; }
+      .thickness-summary .res-eyes tbody td::before { display:block;margin-bottom:2px;color:var(--grey);font-size:12px;font-weight:500; }
+      .thickness-summary .res-eyes tbody td:nth-child(2) { order:1; }
+      .thickness-summary .res-eyes tbody td:nth-child(6) { order:2; }
+      .thickness-summary .res-eyes tbody td:nth-child(3) { order:3; }
+      .thickness-summary .res-eyes tbody td:nth-child(4) { order:4; }
+      .thickness-summary .res-eyes tbody td:nth-child(5) { order:5; }
+      .thickness-summary .res-eyes tbody td:nth-child(2)::before { content:"Indice"; }
+      .thickness-summary .res-eyes tbody td:nth-child(3)::before { content:"Ép. maxi bord"; }
+      .thickness-summary .res-eyes tbody td:nth-child(4)::before { content:"Ép. mini bord"; }
+      .thickness-summary .res-eyes tbody td:nth-child(5)::before { content:"Ép. centre"; }
+      .thickness-summary .res-eyes tbody td:nth-child(6)::before { content:"Ø utile"; }
+      .res-eyes .big { font-size:17px; }
+      .vp-hint { font-size:11px; }
+    }
+    @media screen and (max-width:350px) {
+      .eye-fields--rx { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media screen and (prefers-reduced-motion:reduce) {
+      .btn, .btn-photo { transition:none; }
+    }
+  </style>
   <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
 </head>
 <body>
@@ -714,7 +802,7 @@
   <a class="ios-back" href="../../" aria-label="Retour à l'accueil">&#8592; Retour</a>
 
   <header class="site-header">
-    <a class="back-link" href="../../">&#8592; Retour</a>
+    <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
     <div class="header-copy">
       <h1 class="hdr-title">Épaisseur des verres</h1>
     </div>
