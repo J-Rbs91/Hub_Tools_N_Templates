@@ -15,41 +15,11 @@
 </head>
 <body>
 
-<script>
-  /* Avant le rendu : un poste deja deverrouille ne doit pas voir l'ecran de
-     code apparaitre une fraction de seconde. */
-  try {
-    if (localStorage.getItem('lentilles-acces-v1') === '1') {
-      document.documentElement.className += ' deverrouille';
-    }
-  } catch (e) { /* stockage indisponible : on reste verrouille */ }
-</script>
-
 <a class="ios-back" href="../../" aria-label="Retour &#224; l'accueil">&#8592; Retour</a>
 
 <div class="topbar">
   <a class="back-link" href="../../" aria-label="Retour au répertoire des outils">&#8592; Outils</a>
-  <button type="button" class="reverrouiller" id="reverrouiller">Verrouiller</button>
 </div>
-
-<section id="verrou">
-  <div class="verrou-carte">
-    <h1>Outil en cours de mise au point</h1>
-    <p>
-      Cet outil n'est pas encore ouvert au magasin. Saisissez le code d'accès pour
-      continuer, ou revenez à la liste des outils.
-    </p>
-    <form id="verrou-form" novalidate>
-      <label class="sr-only" for="verrou-code">Code d'accès</label>
-      <input type="password" id="verrou-code" class="verrou-champ" inputmode="numeric"
-             autocomplete="off" maxlength="12" placeholder="Code" aria-describedby="verrou-msg">
-      <button type="submit" class="verrou-valider">Ouvrir l'outil</button>
-    </form>
-    <p class="verrou-erreur" id="verrou-msg" role="status" aria-live="polite" hidden></p>
-  </div>
-</section>
-
-<div id="outil">
 
 <div class="sheet">
   <header>
@@ -338,82 +308,6 @@
 
 <p class="cgu-link"><a href="../../cgu/">CGU</a></p>
 
-</div><!-- #outil -->
-
-<script>
-/* Verrou d'acces a l'outil.
-   Ceci n'est pas une mesure de securite et ne pretend pas en etre une : le code
-   est ecrit en clair juste en dessous, dans une page que le navigateur livre
-   telle quelle. Quiconque ouvre la source le lit. C'est une commodite, le temps
-   que l'outil soit mis au point : elle evite qu'il soit employe par erreur en
-   magasin avant d'etre pret. Le jour ou l'outil s'ouvre au magasin, il suffit de
-   retirer ce bloc, l'ecran #verrou et l'enveloppe #outil. */
-(function () {
-  'use strict';
-
-  var CODE = '2406';
-  var CLE = 'lentilles-acces-v1';
-
-  var ecran = document.getElementById('verrou');
-  var form = document.getElementById('verrou-form');
-  var champ = document.getElementById('verrou-code');
-  var msg = document.getElementById('verrou-msg');
-  var bouton = document.getElementById('reverrouiller');
-  var racine = document.documentElement;
-
-  function memoriser(ouvert) {
-    try {
-      if (ouvert) { localStorage.setItem(CLE, '1'); } else { localStorage.removeItem(CLE); }
-    } catch (e) {
-      /* Navigation privee ou stockage refuse : le code sera redemande a chaque
-         visite. C'est genant, ce n'est pas cassé, et on ne le cache pas. */
-    }
-  }
-
-  function ouvrir() {
-    racine.className = racine.className.replace(/\s*\bdeverrouille\b/g, '') + ' deverrouille';
-    msg.hidden = true;
-    champ.value = '';
-  }
-
-  function fermer() {
-    racine.className = racine.className.replace(/\s*\bdeverrouille\b/g, '');
-    memoriser(false);
-    msg.hidden = true;
-    champ.value = '';
-    champ.focus();
-  }
-
-  form.addEventListener('submit', function (evenement) {
-    evenement.preventDefault();
-    if (champ.value.trim() === CODE) {
-      memoriser(true);
-      ouvrir();
-      return;
-    }
-    msg.textContent = 'Code incorrect.';
-    msg.hidden = false;
-    champ.value = '';
-    champ.focus();
-  });
-
-  champ.addEventListener('input', function () {
-    if (!msg.hidden) { msg.hidden = true; }
-  });
-
-  bouton.addEventListener('click', fermer);
-
-  /* Le script en tete de body a deja pose la classe si l'acces etait memorise.
-     Sinon on donne le focus au champ. */
-  if (!/\bdeverrouille\b/.test(racine.className)) {
-    champ.focus();
-  }
-
-  /* Le mainteneur garde une porte de sortie sans passer par l'interface :
-     localStorage.setItem('lentilles-acces-v1', '1') dans la console. */
-  void ecran;
-}());
-</script>
 
 <script src="noyau/prescription.js"></script>
 <script src="noyau/moteurs.js"></script>
