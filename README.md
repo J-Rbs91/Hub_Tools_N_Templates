@@ -80,7 +80,7 @@ tests/                     Contrôles de comportement et de navigation
 
 **Socle :** HTML, CSS et JavaScript, sans framework, compilation ni gestionnaire de dépendances pour exécuter le site. Le stockage local utilise `localStorage`, notamment la clé commune `profil-magasin-v1`. Les pages des outils conservent leur autonomie ; certains outils disposent désormais de feuilles de style dédiées.
 
-La direction artistique en vigueur est **neumorphique**, documentée dans [l'identité UXER](.uxer/identity.md) et [le design system](docs/uxer/design-system.md). Une seule matière claire, éclairée depuis le haut à gauche : ce qui est en relief s'actionne, ce qui est en creux se remplit ou se mesure, ce qui est plat se lit. La feuille commune est [neumorphisme.css](assets/css/neumorphisme.css), limitée à l'écran ; l'accueil ajoute [hub.css](assets/css/hub.css), et chaque outil garde sa propre disposition et sa feuille d'impression.
+La direction artistique en vigueur est un **neumorphisme minimal**, documenté dans [l'identité UXER](.uxer/identity.md) et [le design system](docs/uxer/design-system.md). Une seule matière claire, éclairée depuis le haut à gauche : ce qui est en relief s'actionne, ce qui est en creux se remplit ou se mesure, ce qui est plat se lit, et les modules ne sont séparés que par l'espace et une gravure. La feuille commune est [neumorphisme.css](assets/css/neumorphisme.css), limitée à l'écran ; l'accueil ajoute [hub.css](assets/css/hub.css), et chaque outil garde sa propre disposition et sa feuille d'impression.
 
 ## 05 / Développement et déploiement
 

@@ -58,24 +58,25 @@
     @media screen {
       body { font-size: 16px; }
       header { max-width: 1180px; margin: 0 auto; background: none; color: var(--ink); padding: 18px 16px 4px; }
-      header h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
-      header p { opacity: 1; color: var(--grey); font-size: 15px; }
-      .grid { gap: 26px; }
+      header h1 { font-size: clamp(26px,2.5vw,34px); font-weight: 600; letter-spacing: -.028em; line-height: 1.12; }
+      header p { opacity: 1; color: var(--grey); font-size: 14px; }
+      .grid { gap: 36px 56px; }
       .grid > *, .card, .field { min-width: 0; }
       .apercu { flex-wrap: wrap; }
       .apercu svg { max-width: 100%; }
       code { overflow-wrap: anywhere; }
-      .card { padding: 20px; }
-      .card + .card { margin-top: 26px; }
-      main .card h2 { font-size: 18px; margin-bottom: 14px; }
-      .field > label { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+      .card { padding: 0; }
+      .card + .card { margin-top: 30px; padding-top: 26px; box-shadow: var(--gravure-haut); }
+      main .card h2 { font-size: 17px; margin-bottom: 14px; }
+      .field > label { font-size: 14px; font-weight: 400; color: var(--grey); }
       .hint, .checks, .apercu p { font-size: 14px; }
       .checks li { border-color: var(--gravure); }
+      label.hint:has(> input[type="checkbox"]) { display: flex !important; align-items: center; gap: 10px; min-height: 44px; }
       .checks li.ko { color: var(--ambre); }
       .btn-row { gap: 12px; }
-      .drop { border: 0; border-radius: 20px; background: var(--fond-creux); box-shadow: var(--creux); color: var(--ink-2); }
-      canvas { border-radius: 16px; }
-      .apercu svg { border: 0; background: #f4f6f9; box-shadow: inset 0 0 0 1px var(--gravure); border-radius: 14px; }
+      .drop { border: 0; border-radius: var(--r-touche); background: var(--fond-creux); box-shadow: var(--creux); color: var(--ink-2); }
+      canvas { border-radius: var(--r-touche); }
+      .apercu svg { border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--gravure); border-radius: var(--r-touche); }
       textarea { font-size: 13px; }
       .lead { font-size: 16px; }
     }

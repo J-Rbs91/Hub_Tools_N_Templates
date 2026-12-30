@@ -266,78 +266,84 @@
   html{scroll-behavior:smooth;scroll-padding-bottom:112px}
   body{padding:0 20px 124px;isolation:auto;font-size:16px;line-height:1.5}
   .topbar,.workspace-intro,.help,.sheet{max-width:1240px;margin-left:auto;margin-right:auto}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0;padding:18px 0 0}
-  .workspace-intro{padding:8px 0 16px}
-  .workspace-intro>p:last-child{margin-top:5px;color:var(--grey);font-size:15px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0;padding:14px 0 0}
+  .workspace-intro{padding:6px 0 18px}
+  .workspace-intro>p:last-child{margin-top:4px;color:var(--grey);font-size:14px}
   .help{font-size:15px;color:var(--ink-2)}
-  main details.help,details.help{margin-bottom:20px}
-  .help summary{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;padding:0 18px;color:var(--ink);list-style:none}
+  html details.help{margin-bottom:20px;box-shadow:none}
+  /* Aide (L1) : un lien à plat, hors du chemin de la saisie. */
+  html details.help>summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:0;color:var(--ink-2);font-weight:600;list-style:none}
+  html details.help>summary:hover{color:var(--mire)}
   .help summary::-webkit-details-marker{display:none}
-  .help summary::before{content:"?";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fond-creux);box-shadow:var(--creux);color:var(--mire);font-size:14px;font-weight:700}
+  .help summary::before{content:"?";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;font-size:13px;font-weight:600}
   .help ol{margin:0 0 0 38px;padding:0 20px 16px 0;line-height:1.55}
   .help li{margin-bottom:5px}
 
   #sheet{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;padding:0}
-  .sheet>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding:0 4px 14px;background:transparent;color:var(--ink)}
-  .sheet>header h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .sheet>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding:0 0 22px;background:transparent;color:var(--ink)}
+  .sheet>header h1{font-size:15px;font-weight:600;letter-spacing:-.005em}
   .sheet>header .meta{margin:0;color:var(--grey);font-size:14px;opacity:1}
   .body{padding:0}
 
-  .body>table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;width:100%}
-  .body>table>tbody{display:block;min-width:0;padding:18px 24px 20px;border-radius:var(--r-plateau);background:var(--matiere);box-shadow:var(--relief-2)}
+  /* Modules (L0) : à plat. Une gravure au-dessus, de l'espace autour. */
+  .body>table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;width:100%}
+  .body>table>tbody{display:block;min-width:0;padding:22px 0 34px;box-shadow:var(--gravure-haut)}
   .body>table>tbody.m-patient{grid-column:1 / -1}
   .body>table tr{display:block}
   .body>table tr>td{display:block;min-width:0;padding:6px 0;border:0;background:transparent;color:var(--ink);font-size:16px}
   .body>table tr>td.obj{width:auto;padding:8px 0 0;background:transparent;color:var(--grey);font-size:14px;font-weight:500}
-  .body>table tr.sect td{padding:0 0 10px;color:var(--ink);font-size:19px;font-weight:600;letter-spacing:-.015em;text-transform:none}
+  .body>table tr.sect td{padding:0 0 10px;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.012em;text-transform:none}
   .body>table tr.sect-act td{padding:14px 0 4px}
-  .sect-act .lbl{color:var(--grey);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+  .sect-act .lbl{color:var(--grey);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
   .body>table tr#introRow>td{padding:4px 0 0!important}
-  .body>table tr#destinataire td.obj{padding:0 0 8px;color:var(--ink);font-size:19px;font-weight:600;letter-spacing:-.015em}
+  .body>table tr#destinataire td.obj{padding:0 0 10px;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.012em}
   .body>table tr#objet + tr td.obj,.body>table tr.row-solo>td.obj{display:none}
 
   input[type=text]{width:100%}
-  textarea{width:100%;line-height:1.5;padding:12px 14px}
+  textarea{width:100%;line-height:1.5;padding:10px 12px}
   textarea[data-k="intro"]{min-height:158px;max-height:320px}
   textarea[data-k="commentaire"]{min-height:132px!important;max-height:320px}
-  input[type=text].warn-step{color:var(--danger-ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--danger-ink),inset 4px 4px 8px var(--ombre-fine)}
+  input[type=text].warn-step{color:var(--danger-ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--danger-ink)}
   input[type=text].inp-sm,input[type=text].inp-xs,input[type=text].inp-md{width:100%}
 
-  /* Choix unique : bille dans un creux, la ligne retenue s'enfonce. */
-  .opt{display:flex;align-items:center;gap:13px;min-height:46px;margin:0 -10px;padding:7px 10px;border-radius:14px;cursor:pointer;transition:background-color var(--dur-1,.12s) ease}
+  /* Choix unique (L2) : une bille dans son creux ; la ligne retenue passe en gras. */
+  .opt{display:flex;align-items:center;gap:12px;min-height:44px;margin:0 -10px;padding:6px 10px;border-radius:var(--r-touche);cursor:pointer;transition:background-color var(--dur-1,.12s) ease}
   .opt .txt{font-size:16px;line-height:1.35}
   .opt .sub{margin-top:2px;color:var(--grey);font-size:14px;font-style:normal;line-height:1.4}
-  .opt input[type]{width:26px;height:26px;margin:0}
+  .opt input[type]{width:24px;height:24px;margin:0}
   .opt:hover{background:var(--matiere-haute)}
-  .opt:has(input:checked){background:var(--fond-creux);box-shadow:var(--creux-doux)}
   .opt:has(input:checked) .txt{font-weight:600}
   .opt:has(input:checked) .txt .sub{font-weight:400}
 
-  /* Choix multiples : des touches qui restent enfoncées, voyant allumé. */
-  .pick{position:relative;gap:8px;min-height:44px;margin:4px 7px 4px 0;padding:0 12px 0 11px;border-radius:var(--r-touche);background:var(--matiere-haute);box-shadow:var(--relief-1);font-size:15px;font-weight:500;cursor:pointer;transition:box-shadow var(--dur-2,.18s) var(--ease-out,ease-out)}
+  /* Choix multiples (L2) : à fleur, la paire de traits sans ombre ; le choix retenu passe en creux. */
+  .pick{position:relative;gap:8px;min-height:44px;margin:4px 8px 4px 0;padding:0 13px 0 11px;border-radius:var(--r-touche);background:var(--matiere-haute);box-shadow:var(--relief-0);font-size:15px;font-weight:500;cursor:pointer;transition:background-color var(--dur-1,.12s),color var(--dur-1,.12s)}
   .pick::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--arete)}
   .pick input[type]{position:absolute;inset:0;width:100%;height:100%;opacity:0}
   .pick:hover{color:var(--mire)}
   .pick:has(input:checked){background:var(--fond-creux);box-shadow:var(--creux);color:var(--mire);font-weight:600}
-  .pick:has(input:checked)::before{background:var(--voyant);box-shadow:0 0 0 1px var(--mire),0 0 7px var(--voyant)}
+  .pick:has(input:checked)::before{background:var(--mire);box-shadow:none}
   .pick:has(input:focus-visible){outline:3px solid var(--mire);outline-offset:3px}
 
   .pgrid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 32px}
   .pf{gap:12px;padding:0;border:0!important}
-  .plab{color:var(--grey);font-size:15px;font-weight:500}
-  .pf select.p-civ,.pf select.p-civ:focus{flex:none;width:96px;min-height:48px;padding:8px 30px 8px 14px;border:0;border-radius:var(--r-touche);background:linear-gradient(45deg,transparent 50%,var(--mire) 50%) calc(100% - 20px) 52%/6px 6px no-repeat,linear-gradient(135deg,var(--mire) 50%,transparent 50%) calc(100% - 14px) 52%/6px 6px no-repeat,var(--matiere-haute);font-size:16px}
+  .plab{color:var(--grey);font-size:14px;font-weight:400}
+  .pf select.p-civ,.pf select.p-civ:focus{flex:none;width:92px;min-height:44px;padding:8px 30px 8px 12px;border:0;border-radius:var(--r-touche);background:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%) calc(100% - 19px) 52%/5px 5px no-repeat,linear-gradient(135deg,var(--ink-2) 50%,transparent 50%) calc(100% - 14px) 52%/5px 5px no-repeat,var(--matiere-haute);font-size:16px}
   .pf select.p-civ:focus-visible{outline:3px solid var(--mire);outline-offset:3px}
   .pf input[type=text].inp-md{max-width:180px}
 
   /* Prescriptions : même grille pour l'initiale et la modification, œil par œil. */
   .m-rx tr:not(.sect){display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center}
   .m-rx tr>td.obj{padding:0 12px 0 0}
-  .m-rx tr>td.obj.sub{align-self:end;padding-bottom:15px;color:var(--ink);font-size:21px;font-weight:600;letter-spacing:0}
+  .m-rx tr>td.obj.sub{align-self:end;padding-bottom:16px;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:0}
   .m-init{position:relative}
   .eye{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .eye .grp{gap:6px;min-width:0}
   .eye .grp[data-field],.eye .grp[data-acuity]{position:relative;padding-top:24px}
-  .eye .grp[data-field]::before,.eye .grp[data-acuity]::before{position:absolute;top:0;left:2px;color:var(--grey);font-size:14px;font-weight:500;line-height:1.4}
+  .eye .grp[data-field]::before,.eye .grp[data-acuity]::before{position:absolute;top:0;left:1px;color:var(--grey);font-size:14px;font-weight:400;line-height:1.4}
+  /* L'œil gauche se lit sous l'œil droit, mêmes colonnes : les en-têtes ne se répètent pas. */
+  .m-rx tr:has(td.obj.sub) + tr:has(td.obj.sub) .grp[data-field]{padding-top:0}
+  .m-rx tr:has(td.obj.sub) + tr:has(td.obj.sub) .grp[data-field]::before{display:none}
+  .m-rx tr:has(td.obj.sub) + tr:has(td.obj.sub)>td.obj.sub{align-self:center;padding-bottom:0}
   .eye .grp[data-field]::before{content:attr(data-field)}
   .eye .grp[data-acuity]::before{content:attr(data-acuity);white-space:nowrap}
   .eye .grp[data-field] input{padding-left:8px;padding-right:8px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
@@ -352,25 +358,29 @@
   .eye .grp[data-acuity="Vision de près"] input{width:92px}
 
   .mail-subject-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  #mail-subject-row{margin-top:14px;padding-top:12px;border-top:1px solid var(--gravure);box-shadow:inset 0 1px 0 var(--lumiere)}
-  #mail-subject{flex:1 1 200px;overflow-wrap:anywhere;font-size:17px;font-weight:600;line-height:1.4;user-select:text}
+  #mail-subject-row{margin-top:16px;padding-top:14px;box-shadow:var(--gravure-haut)}
+  #mail-subject{flex:1 1 200px;overflow-wrap:anywhere;font-size:16px;font-weight:600;line-height:1.4;user-select:text}
   #suite-placeholder{color:var(--grey);font-size:16px}
   #mail-subject-note{margin:6px 0 0;color:var(--ambre);font-size:15px;font-weight:600}
-  #copy-subject:disabled{background:var(--matiere);box-shadow:inset 0 0 0 1px var(--gravure);color:var(--grey);cursor:not-allowed}
+  #copy-subject:disabled{background:transparent;box-shadow:inset 0 0 0 1px var(--gravure);color:var(--grey);cursor:not-allowed}
   /* Copié : le bouton garde son allure de bouton, il reste utilisable. */
   #copy-subject.is-done{color:var(--blue-d);background:var(--fond-creux)}
   #copy-subject.is-done::before{content:"✓ ";font-weight:700}
   .regen{min-height:44px;padding:8px 14px;font-size:14px}
+  /* Action d'appoint (L2) : touche à fleur, sans ombre portée. */
+  html .regen,html .regen:hover{box-shadow:var(--relief-0)}
+  html .regen:hover{background:#f6f7f9;color:var(--mire)}
+  html .regen:active{background:var(--fond-creux);box-shadow:var(--creux)}
 
-  .closing,.sign{padding:0 4px;color:var(--grey);font-size:15px}
-  .closing{margin:26px 0 0;max-width:80ch}
+  .closing,.sign{padding:0;color:var(--grey);font-size:15px}
+  .closing{margin:0;padding-top:22px;max-width:none;box-shadow:var(--gravure-haut)}
   .sign{margin-top:6px;color:var(--ink);font-weight:600}
   #print-suite{white-space:pre-line}
   #print-suite:not([hidden]) + .closing{margin-top:12px}
 
-  /* Pupitre d'actions : la seule pièce qui flotte au-dessus du plateau. */
-  .bar{left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);flex-wrap:nowrap;width:max-content;max-width:calc(100% - 24px);gap:12px;padding:12px;border:0;border-radius:24px;background:var(--matiere);box-shadow:var(--flottant)}
-  button.action{border:0;min-height:48px;padding:10px 22px;font-size:16px;white-space:nowrap}
+  /* Pupitre d'actions : la seule pièce qui flotte au-dessus de la matière. */
+  .bar{left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);flex-wrap:nowrap;width:max-content;max-width:calc(100% - 24px);gap:10px;padding:10px;border:0;border-radius:var(--r-plateau);background:var(--matiere);box-shadow:var(--flottant)}
+  button.action{border:0;min-height:46px;padding:10px 20px;font-size:15px;white-space:nowrap}
   .bar .btn-quiet{background:transparent;box-shadow:none;color:var(--grey);font-weight:500;text-decoration:underline;text-underline-offset:4px}
   .bar .btn-quiet:hover,.bar .btn-quiet:focus-visible{color:var(--danger-ink);background:var(--danger-bg);box-shadow:none;text-decoration:none}
 
@@ -379,7 +389,7 @@
   .toast.show{transform:translateY(0)}
 
   /* Fenêtre « champs vides » : même ouverture que les modales du hub. */
-  .ov{background:rgba(52,66,84,.5);transition:opacity var(--dur-2,.18s) ease-out,display var(--dur-2,.18s) allow-discrete}
+  .ov{background:rgba(52,64,80,.42);transition:opacity var(--dur-2,.18s) ease-out,display var(--dur-2,.18s) allow-discrete}
   .ov .ov-box{max-width:480px;padding:28px;border-radius:var(--r-plateau);background:var(--matiere);box-shadow:var(--flottant);transition:transform var(--dur-2,.18s) var(--ease-out,ease-out)}
   .ov[hidden]{opacity:0;pointer-events:none;transition-duration:var(--dur-1,.12s)}
   .ov[hidden] .ov-box{transform:translateY(8px) scale(.985);transition-duration:var(--dur-1,.12s)}
@@ -398,7 +408,7 @@
 @media screen and (min-width:1000px){
   /* La date de prescription se range dans l'en-tête du module : les deux prescriptions
      gardent les mêmes lignes à la même hauteur. */
-  .m-init tr.sect + tr{position:absolute;top:10px;right:24px;grid-template-columns:auto 150px}
+  .m-init tr.sect + tr{position:absolute;top:14px;right:0;grid-template-columns:auto 150px}
   .m-init tr.sect + tr td{padding:0}
   .m-init tr.sect + tr td.obj{padding-right:12px}
   .m-rx tr.sect td{min-height:46px}
@@ -406,11 +416,11 @@
   /* Ouvert, l'intitulé reste sous le pointeur ; les étapes se déplient dessous. */
   main .help[open],.help[open]{position:relative;margin-top:-66px;background:none;box-shadow:none;pointer-events:none}
   .help[open]>*{pointer-events:auto}
-  .help[open]>summary{margin-left:auto;border-radius:18px;background:var(--fond-creux);box-shadow:var(--creux)}
-  .help[open]>ol{margin:14px 0 0;padding:18px 24px 14px 44px;border-radius:18px;background:var(--matiere-haute);box-shadow:inset 0 0 0 1px var(--gravure)}
+  html details.help[open]>summary{margin-left:auto;color:var(--mire)}
+  .help[open]>ol{margin:14px 0 6px;padding:2px 0 2px 40px;box-shadow:inset 3px 0 0 var(--gravure)}
 }
 @media screen and (max-width:999px){
-  .body>table{grid-template-columns:minmax(0,1fr);gap:22px}
+  .body>table{grid-template-columns:minmax(0,1fr);gap:0}
   .m-rx tr:not(.sect){grid-template-columns:110px minmax(0,1fr)}
 }
 @media screen and (max-width:700px){
@@ -419,8 +429,7 @@
   .topbar{padding-top:10px}
   .workspace-intro{padding:4px 2px 14px}
   .workspace-intro>p:last-child{margin-top:2px;font-size:14px}
-  .body>table{gap:18px}
-  .body>table>tbody{padding:16px 16px 18px}
+  .body>table>tbody{padding:20px 0 26px}
   .m-rx tr:not(.sect){display:block;padding-top:4px}
   .m-rx tr>td.obj{padding:6px 0 0}
   .m-rx tr>td.obj.sub{padding:10px 0 0;font-size:18px}
@@ -432,7 +441,7 @@
   .pf{flex-wrap:wrap;gap:6px 10px}
   .pf .plab{flex:0 0 100%;font-size:14px}
   .pf input[type=text]:not(.inp-md){flex:1 1 120px;min-width:0}
-  .bar{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:none;width:auto;max-width:none;gap:8px;padding:8px;border-radius:22px}
+  .bar{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:none;width:auto;max-width:none;gap:8px;padding:8px}
   button.action{flex:1 1 auto;padding:8px 10px;font-size:14px;line-height:1.2}
   .bar button.action{white-space:normal}
   .bar .btn-quiet{flex:0 0 auto}
@@ -453,7 +462,7 @@
   .toast,.toast.show{transform:none;transition:none}
 }
 @media screen and (forced-colors:active){
-  .pick,.bar,.body>table>tbody{border:1px solid CanvasText}
+  .pick,.bar{border:1px solid CanvasText}
   .pick:has(input:checked),.opt:has(input:checked){outline:3px solid Highlight}
 }
 </style>

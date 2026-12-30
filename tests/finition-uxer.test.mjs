@@ -42,7 +42,11 @@ test('jetons de mouvement partagés et repli sans animation', () => {
   assert.match(feuilleAccueil, /@starting-style/);
   // Repli commun : toute transition s'annule d'un coup, modales de l'accueil comprises.
   assert.match(theme, /@media \(prefers-reduced-motion:reduce\) \{[\s\S]*?\*, \*::before, \*::after \{ transition-duration:0s !important; \}/);
-  assert.match(feuilleAccueil, /prefers-reduced-motion:reduce\) \{[^@]*animation:none/);
+  // L'accueil n'anime plus rien (le reflet du verre est retiré) : il n'a donc plus d'animation à
+  // annuler. Le contrat se durcit : aucune animation n'y est déclarée, seules des transitions,
+  // que le repli commun ci-dessus annule, et un déplacement au survol annulé ici.
+  assert.doesNotMatch(feuilleAccueil, /@keyframes|animation\s*:/, "l'accueil ne déclare aucune animation");
+  assert.match(feuilleAccueil, /prefers-reduced-motion:reduce\) \{[^@]*\.tool-card:hover \.verre \{ transform:none; \}/);
   assert.match(ordonnance, /prefers-reduced-motion:reduce\)\{\s*\.ov \.ov-box/);
 });
 
