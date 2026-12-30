@@ -44,16 +44,17 @@ allow-listed in `.gitleaks.toml`. The e-mail field becomes the `Reply-To` of the
 Disclosure lives in `cgu/index.html` (section 04). No tool page sends anything to EmailJS;
 never extend this exception to patient or tool data.
 
-## Direction visuelle UXER en vigueur (2026-12-30) : neumorphisme
+## Direction visuelle UXER en vigueur (2026-12-30) : neumorphisme minimal
 
 - Référence : `.uxer/identity.md` ; valeurs et composants : `docs/uxer/design-system.md`. Remplace « Répertoire professionnel ».
-- Grammaire : **relief avec arête = s'actionne ; creux = se remplit, se mesure ou est engagé ; plat = se lit**. Lumière en haut à gauche. Tout contrôle porte l'arête `--arete` (3:1) : l'ombre seule ne suffit jamais. Un état engagé ajoute une forme (creux, coche, voyant) à la couleur.
+- Grammaire : **relief = s'actionne ; creux = se remplit, se mesure ou est engagé ; plat = se lit**. Lumière en haut à gauche. Une seule figure dessine les volumes, la **paire de traits** : un trait d'ombre `--arete` (3:1) et un trait de lumière. Tout contrôle de saisie ou d'action la porte : l'ombre floue seule ne suffit jamais. La navigation (retour, râtelier, ancres, aide) reste à plat et se signale par l'encre : `--ink-2` en graisse 600 avec une flèche, une icône, un signe ou un soulignement ; le gris en graisse 400 est réservé à ce qui ne s'actionne pas. Un état engagé ajoute une forme (creux, coche, bille) à la couleur.
+- **Minimalisme (seconde passe de direction artistique, 2026-12-30)** : la profondeur se dépense par rang, de L0 à L5 (tableau dans `.uxer/identity.md`). Un module n'est pas une carte : ni fond, ni rayon, ni ombre, seulement un titre, de l'espace et une gravure (`--gravure-haut`). Champs, choix, onglets et actions d'appoint portent la paire sans ombre portée ; une seule touche colorée et un seul creux profond (`--creux-profond`, la fenêtre de lecture) par écran ou par module, et le résultat métier y est la plus grande valeur. Pas de voyant lumineux, pas de dégradé d'objet, pas d'avis en aplat de couleur (liseré de 3 px, coloré seulement pour un avertissement ou un blocage). Un intertitre n'est jamais plus grand que le titre de son module. Avant d'ajouter un volume, nommer son rang ; constats dans `docs/audits/ux/minimalisme-2026-12-30.md`.
 - `assets/css/neumorphisme.css` est la feuille commune : jetons et composants, **entièrement dans `@media screen`**, chargée **après** le CSS inline de chaque page. À spécificité égale elle gagne : dans un outil, préfixer par `main` ou un identifiant pour s'en écarter. Un outil n'écrit que sa disposition, dans un bloc « Neumorphisme » limité à l'écran.
 - L'accueil charge ensuite `assets/css/hub.css`. Les outils n'importent pas cette feuille.
 - Le CSS d'origine de chaque outil pilote l'impression et ne se supprime pas ; les restes d'anciennes palettes y servent la feuille imprimée.
 - Râtelier (`<nav class="rack">`) : passage direct entre les quatre outils ouverts, à tenir identique dans chacun, `aria-current="page"` sur le sien, masqué à l'impression. Campagne e-mail n'y figure pas.
 - Préserver les couleurs des états métier, les scripts, les champs, les neuf formes et leur orientation OD/OG, le moteur de calcul et les sorties Gmail et A4.
-- Titre et fonction courte par outil, pas de détails expansibles ni d'animation décorative sur l'accueil ; aucun texte de confidentialité dans les cartes.
+- Titre et fonction courte par outil, pas de détails expansibles ni d'animation sur l'accueil (`hub.css` n'en déclare aucune, gardé par test) ; aucun texte de confidentialité dans les cartes.
 - Un `display` posé sur un élément que le script masque par `hidden` doit s'accompagner de sa règle `[hidden]` : `#frame-options` l'a rappelé.
 - 14 px minimum pour lire, 16 px dans les champs, cibles de 44 px, jetons `--dur-1/--dur-2/--ease-out`. Contrats gardés par `tests/neumorphisme.test.mjs` et `tests/finition-uxer.test.mjs`.
 - **Seconde passe et qualification 2026-12 :** le résultat métier reste à l'écran pendant la saisie (épaisseur : panneau épinglé à partir de 1121 x 520, vue 3D et tableau côte à côte sous 760 px de haut, lecture en direct ailleurs ; `--panneau-h`, `--panneau-reste` et `--derniere-h` sont mesurées par script, affichage seul). En échelle 1:1 la vue garde 420 px de haut : la perspective de ce mode est calée sur cette hauteur. Les deux colonnes imprimées de l'épaisseur ne valent que pour une feuille large (`@media print and (min-width:861px)`) ; toute règle d'impression se compare à `main`, pas à la branche. Une suppression se rattrape sur place (ligne supprimée et « Rétablir »). La saisie de caisse en cours vit dans `sessionStorage` (`cloture-saisie-v1`) et survit au changement de date, qui est annoncé. Tout élément fixe ou collant réserve sa place par `scroll-padding` ; les liens du bandeau collant en sont exemptés par `scroll-margin`. Constats et limites : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` et `docs/audits/ux/qualification-pr129-2026-12-29.md`.
@@ -65,8 +66,8 @@ never extend this exception to patient or tool data.
   title and one-line pitch. The whole card is a single stretched link
   (`.tool-card__link::after { inset: 0 }`), no JS click relay.
 - `assets/css/neumorphisme.css` — shared design tokens and components for every page (see above).
-- `assets/css/hub.css` — layout of the hub page **only**, on top of the shared tokens. **No looping
-  animation**: motion is triggered (hover/focus) and bounded to one iteration under a second.
+- `assets/css/hub.css` — layout of the hub page **only**, on top of the shared tokens. **No animation at
+  all** (transitions only: the lens lifts 2 px on hover/focus).
 - `outils/<tool-name>/index.html` — each tool is a **self-contained file**: inline
   `<style>` and inline `<script>`, no shared JS, no third-party libraries. The only shared import is
   `neumorphisme.css` (`lentilles-souples` adds its own `interface.css`).

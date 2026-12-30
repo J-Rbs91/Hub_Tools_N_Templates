@@ -116,3 +116,34 @@ les captures ont été regardées.
 - Contrastes mesurés sur les pixels ou les couleurs calculées, cibles tactiles, zoom et 320 px,
   mouvement réduit, contraste renforcé, couleurs forcées.
 - Absent par nature : essai sur un iPhone ou un Android réel, et test avec des opticiens.
+
+## Avenant du 2026-12-30 : seconde passe, minimalisme
+
+Retour du propriétaire après la première livraison (fusionnée, `bb82f26`) : la direction neumorphique
+est validée, mais le minimalisme était une attente fondamentale non dite. Attendu : un neumorphisme
+minimaliste, mature et subtil, sans impression de surdesign, de template ou de démonstration technique ;
+les six rangs d'expression mobilisés ; des surfaces laissées neutres ; une identité neumorphique qui
+reste reconnaissable ; les acquis fonctionnels et ergonomiques préservés.
+
+Critique de la première passe, écran par écran : le relief y était un décor de page autant qu'une
+consigne d'usage. Plateaux autour de chaque module, rails creux sous les navigations, voyants à lueur,
+logement gradué et reflet animé des verres d'accueil, pièces et billets en volume, avis en aplat de
+couleur : aucun ne portait d'information que le texte, l'espace ou un trait ne portaient déjà.
+
+Trois territoires, tous neumorphiques et tous minimalistes, comparés par description sur l'accueil, la
+caisse et l'ordonnance :
+
+| Territoire | Force | Raison du choix |
+|---|---|---|
+| **Façade d'instrument** : une plaque plane, des organes en relief, des fenêtres en creux, tout dessiné par une paire de traits | Chaque volume a une fonction ; l'identité tient à la figure, pas à la quantité d'ombre | Retenu |
+| Relief adouci : la première passe, ombres réduites de moitié | Continuité | Écarté : même encombrement, moins lisible ; il atténue le surdesign sans le retirer |
+| Aplat à contours : plus aucune ombre, des filets | Très sobre | Écarté : ce n'est plus du neumorphisme, les contrôles deviennent ceux d'un formulaire quelconque |
+
+Meilleure objection au choix : sans plateaux, les modules risquent de se confondre. Réponse : colonnes
+séparées par 56 px, gravure entre modules empilés, titres de module de 17 px en graisse 600, libellés en
+gris ; vérifié sur captures aux largeurs de l'inventaire.
+
+Contrat fonctionnel : inchangé. L'inventaire de la première passe est rejoué entre `main` et la branche ;
+les feuilles imprimées se comparent à `main`. Aucune fonction ajoutée ni retirée.
+
+Preuves de cette passe : `docs/audits/ux/minimalisme-2026-12-30.md` et `docs/audits/ux/captures-2026-12-30-minimal/`.

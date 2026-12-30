@@ -180,3 +180,81 @@ details.detail-calcul dd { margin: 0; color: var(--lentilles-text); font-size: 1
   button.action { border: 1px solid #475569; border-radius: 4px; background: #475569; color: #fff; font-weight: 650; }
   .btn-second { min-height: 44px; padding: 8px 14px; border: 1px solid #c8d1dc; border-radius: 4px; background: #fff; color: #3d4a5b; }
 }
+
+/* Écran : direction neumorphique minimale (seconde passe du 2026-12-30).
+   Les règles ci-dessus restent la base commune à l'écran et à la feuille imprimée ; ce bloc,
+   limité à l'écran, les ramène à plat. Une colonne par œil sans plateau, des onglets posés sur
+   une gravure, et un seul creux profond : la fenêtre du résultat. */
+@media screen {
+  .topbar { padding-top: 14px; }
+  .sheet > header { padding: 6px 0 4px; }
+  .sheet > header h1 { font-size: clamp(26px, 2.5vw, 34px); letter-spacing: -.028em; line-height: 1.12; }
+  .sheet > header .meta { font-size: 14px; }
+  .role-note { margin-bottom: 22px; font-size: 14px; }
+
+  /* Modules (L2) : des touches à fleur sur une gravure ; le module ouvert est en creux,
+     un module fermé est à plat, sans trait, en gris. */
+  .onglets {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 1px 1px 12px; border-radius: 0;
+    background: transparent; box-shadow: inset 0 -1px 0 var(--lumiere), inset 0 -2px 0 var(--lentilles-filet);
+  }
+  .onglets button {
+    min-height: 44px; padding: 8px 16px; border-radius: var(--r-touche); background: var(--matiere-haute); box-shadow: var(--relief-0);
+    color: var(--ink-2); font-size: 15px; font-weight: 600; transition: background-color .12s, color .12s;
+  }
+  .onglets button:hover { background: #f6f7f9; color: var(--lentilles-accent); }
+  .onglets button[aria-selected="true"] { background: var(--fond-creux); box-shadow: var(--creux); color: var(--lentilles-accent); font-weight: 600; }
+  .onglets button[aria-selected="true"]::after { content: none; }
+  .onglets button:disabled, .onglets button:disabled:hover { background: transparent; box-shadow: none; color: var(--lentilles-muted); font-weight: 400; }
+
+  .bloc:focus-visible { border-radius: 10px; }
+  .aide-saisie { margin-bottom: 22px; font-size: 14px; }
+
+  /* Une colonne par œil (L0), à plat : la saisie, puis le résultat qu'elle produit dessous. */
+  .oeils { gap: 30px 56px; margin-bottom: 28px; }
+  .oeil-groupe { padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .oeil-groupe h3 { font-size: 17px; letter-spacing: -.012em; }
+  .champ label { color: var(--lentilles-muted); font-size: 14px; font-weight: 400; }
+  .champ.est-invalide label { color: var(--lentilles-error); font-weight: 600; }
+  .champ-case label { color: var(--lentilles-text); }
+  .champ-case input { flex-basis: 24px; width: 24px; }
+  button.action { min-height: 50px; padding: 12px 26px; font-size: 16px; }
+
+  /* Résultat (L4) : la fenêtre de lecture, seul creux profond de l'écran. Chaque calcul
+     recrée la valeur, qui s'éclaire une fois : le repère de mise à jour commun. */
+  .sortie { border-radius: var(--r-touche); box-shadow: var(--creux-profond); }
+  /* Sans valeur à lire (saisie à corriger), pas de fenêtre : le message reste à plat. */
+  .sortie:not(:has(.val-tier)) { padding: 0; background: transparent; box-shadow: none; }
+  .val-tier-lab { font-weight: 400; }
+  .val-tier-3, .val-tier-4 { letter-spacing: -.03em; }
+  .val-tier-3 .val-tier-lab, .val-tier-4 .val-tier-lab { font-size: 14px; font-weight: 400; }
+  .suite, .provenance { margin: 26px 0 0; padding: 18px 0 0; border-radius: 0; background: transparent; box-shadow: var(--gravure-haut); }
+  .provenance { margin: 0 0 18px; padding: 0 0 18px; box-shadow: inset 0 -1px 0 var(--lentilles-filet); }
+
+  /* Avis et erreurs (L0) : à plat, un liseré de la couleur de l'état et son intitulé. */
+  .bandeau-demo, .probleme, .catalogue-erreurs { padding: 2px 0 2px 14px; border-radius: 0; background: transparent; }
+  .bandeau-demo, .probleme-avert { box-shadow: inset 3px 0 0 var(--lentilles-warning); }
+  .probleme-erreur, .catalogue-erreurs { box-shadow: inset 3px 0 0 var(--lentilles-error); }
+  .probleme-label { font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+  details.detail-calcul summary { padding: 10px 0; color: var(--ink-2); font-size: 15px; font-weight: 500; }
+  details.detail-calcul summary:hover, details.detail-calcul[open] summary { color: var(--lentilles-accent); }
+  .detail-calcul-yeux { gap: 26px 56px; padding: 6px 0; }
+  details.detail-calcul dd { font-size: 16px; }
+  .resultat-c { margin: 0; padding: 12px 0; border-radius: 0; background: transparent; box-shadow: inset 0 1px 0 var(--lentilles-filet); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sortie > .val-tier-3, .sortie > .val-tier-4 { border-radius: 4px; animation: repere-maj .7s var(--ease-out, ease-out) 1; }
+}
+@media screen and (max-width: 900px) {
+  .oeils { gap: 0; }
+  .oeil-groupe + .oeil-groupe { margin-top: 26px; padding-top: 22px; box-shadow: var(--gravure-haut); }
+  .detail-calcul-yeux { gap: 16px; }
+}
+@media screen and (max-width: 600px) {
+  .onglets { margin-bottom: 22px; }
+  .onglets button { min-height: 44px; padding: 6px 12px; font-size: 15px; }
+  .onglets button:nth-child(3) { padding-left: 2px; font-size: 14px; }
+  .oeil-groupe { padding: 0; }
+  .oeil-groupe + .oeil-groupe { padding-top: 22px; }
+}
