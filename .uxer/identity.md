@@ -1,71 +1,61 @@
-# Identité UXER : Répertoire professionnel
-Mise à jour : 2026-10-29 · Palette « Bleu gris atténué » validée par le demandeur ; recette visuelle sur les pages réelles requise
+# Identité UXER : neumorphisme, la boîte d'essai
+Mise à jour : 2026-12-30 · Remplace entièrement « Répertoire professionnel » (2026-10-29). Direction neumorphique demandée par le propriétaire, conception déléguée. Contrat : `docs/uxer/refonte-contract.md` ; valeurs et composants : `docs/uxer/design-system.md`.
 
 ## 1. Essence
-Idée centrale : répertoire de travail quotidien pour les équipes de magasins d'optique.
-Personnalité : précis, discret, stable, éditorial.
-Ressenti recherché : retrouver un outil immédiatement, sans parcourir de discours.
-À éviter : page marketing, tableau de bord surchargé, animations décoratives.
+Idée centrale : une boîte d'essai et un instrument de mesure, en une seule matière claire.
+Personnalité : précis, lumineux, tactile, calme.
+Ressenti recherché : un instrument professionnel que l'on prend en main sans réfléchir.
+À éviter : gadget en relief, pastel illisible, tableau de bord surchargé.
 
-## 2. Matière retenue
-- Outils récurrents du magasin : accès direct et navigation courte.
-- Documents, chiffres et paramètres : titrage exact, descriptions limitées aux fonctions.
-- Usage sur poste et mobile : alignements robustes, cibles tactiles suffisantes.
-- États d'accès différents : disponibles, accès par code, ouverture différée.
+## 2. Grammaire
+| Volume | Sens | Construction |
+|---|---|---|
+| Relief avec arête | On appuie | `--relief-1`, arête `--arete` à 3:1 |
+| Creux avec arête | On écrit, on mesure, ou c'est engagé | `--creux` |
+| Plat | On lit | Texte, tableaux, encadrés à liseré |
+| Plateau sans arête | Support d'un module, ne s'actionne pas | `--relief-2` |
 
-## 3. Territoire
-Retenu : Répertoire professionnel. Fond très clair neutre, écriture sombre, lignes séparatrices, numérotation. Accent bleu gris atténué (au lieu du vert grisé initial).
-Écartés : Blanc clinique, plus conventionnel ; Console graphite, contraste et densité inadaptés à certains usages de magasin.
-Le choix a été validé par le demandeur après comparaison des trois pistes.
+Un relief n'en contient pas un autre de même niveau. La lumière vient toujours du haut à gauche.
 
-## 4. Principes
-1. La typographie hiérarchise, les séparateurs structurent. Coût accepté : interface moins illustrée.
-2. Un outil = un intitulé et une fonction très courte sur l'accueil. Coût : détails dans les pages internes.
-3. Une seule couleur d'accent bleu gris atténué pour les actions et le focus. Les couleurs de statut métier (succès, erreur, avertissement) restent distinctes.
-4. Pas d'animation décorative persistante. Coût : moins de mouvement.
-5. Les informations relatives à la mesure de fréquentation figurent dans les CGU, accessibles depuis le hub et les outils. Aucun avis de suivi n'est affiché dans les écrans métier.
+## 3. Principes
+1. L'ombre donne la matière, l'arête et le texte donnent le sens. Coût : des bords plus nets que le neumorphisme d'origine.
+2. Le résultat métier est la plus grande valeur de l'écran et reste visible pendant la saisie.
+3. Un seul accent, le vert de mire : action principale, liens, élément engagé. Les couleurs de succès, d'erreur et d'avertissement restent distinctes.
+4. Un état n'est jamais porté par la seule couleur : creux, coche ou voyant l'accompagnent.
+5. Un outil s'annonce par un nom et une fonction courte. Pas de texte d'explication qui répète un libellé, pas d'avis de suivi dans les écrans métier.
 
-## 5. Signatures
-| Signature | Nature | Surfaces | Absente si |
-|---|---|---|---|
-| Répertoire numéroté | Composition | Accueil | Outils en grandes tuiles colorées |
-| Titrage condensé | Rythme | Accueil, en-têtes | Slogans et paragraphes d'accueil |
-| Fond papier et lignes | Surfaces | Hub, outils autorisés, docs | Dégradés de décoration et ombres nombreuses |
+## 4. Signatures
+| Signature | Surfaces | Absente si |
+|---|---|---|
+| Verre d'essai dans son logement gradué | Accueil seulement | Décor sans fonction |
+| Râtelier : passage direct entre outils, l'outil ouvert reste enfoncé | En-tête des quatre outils | Campagne e-mail, documents, impression |
+| Voyant de mire | Choix engagés | Élément inerte |
+| Reflet antireflet, une fois au survol ou au focus | Accueil | Mouvement réduit |
 
-## 6. Application par surface
+## 5. Application par surface
 | Surface | Porte l'identité | Ajustement admis |
 |---|---|---|
-| Accueil | Rangées numérotées, texte court | Aucun détail expansible |
-| Navigation | Libellés explicites et états d'accès | Navigation propre à chaque outil |
-| Calculateur épaisseur | Saisies 01 à 05 (Forme, Cotes, Type de verre, Mesures, Montage) à gauche, résultat (vue 3D et épaisseurs) à droite, 06 Vues en pleine largeur | Contours OMA, moteur optique et rendu 3D inchangés |
-| Demande / Ordonnance | Saisie structurée, navigation de section, labels courts | Document A4, textes médicaux générés et exports conservés |
-| Comptage de caisse | Sections 01 à 06, tables sobres, champs lisibles | Écart positif/négatif et avertissements conservent leurs couleurs métier |
-| Lentilles souples | Neutralité et lisibilité | Garde et onglets fonctionnels inchangés |
-| Campagne e-mail | Habillage sobre | Garde réglementaire et statut fermé préservés |
-| Documentation | Corps lisible, titres sobres | Contenu légal, technique et procédure conservés |
-| Formulaire et modale | Coins modestes, contraste du focus | Labels et règles de validation inchangés |
-| Mobile | Rangées tactiles lisibles | Empilements propres aux outils |
+| Accueil | Quatre verres en ligne, deux par deux, puis en rangées | Aucun détail expansible |
+| Caisse | Pièces rondes et billets reconnaissables, total et écart en direct dans le bandeau | Écart positif ou négatif : couleurs métier |
+| Demande / Ordonnance | Prescription initiale et modification côte à côte ; choix en touches | Document A4, textes générés et exports conservés |
+| Épaisseur des verres | Scène 3D claire en creux, mesures dans une fenêtre de lecture, interrupteurs | Contours OMA, moteur optique, panneau épinglé et vue 1:1 de 420 px inchangés |
+| Lentilles souples | Un plateau par œil : saisie, puis résultat | Onglets et catalogue fermé inchangés |
+| Campagne e-mail | Étapes en plateaux | Garde réglementaire et statut fermé préservés |
+| Documents, CGU | Texte à fleur, repères en verre | Contenu inchangé |
+
+## 6. Règles tenues
+- Lecture : 14 px au minimum à l'écran sauf graduations de dessin et mentions courtes (13 px, légendes de dessin 12 px), 16 px dans les champs, cibles de 44 px.
+- Mouvement : jetons `--dur-1`, `--dur-2`, `--ease-out`. Appui immédiat, relâchement bref, rien ne boucle. Un seul repère de mise à jour, joué une fois sur ce qui vient de changer.
+- Destruction rattrapable sur place, avec « Rétablir », jamais par une notification fugace.
+- Éléments fixes ou collants : place réservée au défilement ; les liens du bandeau collant en sont exemptés.
+- Une saisie en cours survit au rechargement et au changement de date, et l'écran le dit.
+- Contraste renforcé et couleurs forcées : de vrais contours remplacent les ombres.
 
 ## 7. Interdits
-- Aucun changement fonctionnel, aucune dépendance externe ni police distante dans cette phase.
-- Les styles de saisie ne doivent pas modifier la mise en page A4, ni les scripts de génération PDF et Gmail.
-- Le calculateur d'épaisseur peut réorganiser la saisie sans changer les identifiants métier, les algorithmes et les contours OD/OG.
-- Aucun lien actif ajouté pour Campagne e-mail.
-- Éviter les catalogues de composants ou animations génériques sans rôle métier.
+- Aucune ressource distante : la police est servie par le site (`assets/fonts/`).
+- Aucune règle neumorphique hors de `@media screen` : la feuille A4 et l'export Gmail ne changent pas.
+- Aucun lien actif vers Campagne e-mail.
+- Aucun changement des algorithmes, identifiants métier ou contours OD/OG pour une raison visuelle.
 
-## 8. Finition 2026-12
-- En-tête d'outil commun : lien « ← Outils » en haut à gauche, titre sans sur-titre ; règle partagée dans `assets/css/theme-bleu-gris.css`.
-- Niveaux d'expressivité : aucun niveau Expo. Primaire pour le titre de page et le résultat métier ; un seul bouton plein par zone ; aides, unités et numéros restent en retrait.
-- Lecture : 12 px au minimum, 16 px dans les champs de saisie, cibles de 44 px.
-- Mouvement : jetons `--dur-1`, `--dur-2`, `--ease-out` ; transitions CSS déclenchées, interruptibles, neutralisées sous `prefers-reduced-motion`.
-- Les finitions d'écran des outils vivent dans des blocs « UXER 04 » limités à l'écran ; toute réorganisation du HTML d'un outil imprimable s'accompagne d'une règle d'impression et d'une comparaison avant/après.
-- Constats et preuves : `docs/audits/ux/excellence-ux-2026-12-29.md`.
-
-## 9. Seconde passe 2026-12
-- Relation entre ce que l'on règle et ce que l'on obtient : le résultat métier reste à l'écran pendant la saisie (panneau épinglé sur ordinateur à partir de 1121 x 520, vue 3D et tableau côte à côte sous 760 px de haut, lecture en direct ailleurs). Une action qui dépend d'un choix se place après ce choix (objet du mail après la suite à donner).
-- Six niveaux d'expressivité : aucun Expo ; Primaire pour le résultat et une seule action dominante par outil ; Secondaire pour les sorties alternatives ; Tertiaire pour les options locales ; Quaternaire pour les utilitaires ; Minimal pour le rare et le destructif (texte discret, teinte d'alerte au survol).
-- Destruction : rattrapable sur place, par une ligne « supprimée » avec « Rétablir », jamais par une notification fugace.
-- Mouvement : rien ne boucle ; un seul repère de mise à jour, joué une fois sur ce qui vient de changer ; état pressé commun dans le thème.
-- Éléments fixes ou collants : la page leur réserve leur place au défilement, pour qu'un champ atteint au clavier ne soit jamais masqué. Les liens portés par le bandeau collant lui-même sont exemptés de cette réserve : y tabuler ne déplace pas la page.
-- Temps : une saisie en cours survit au rechargement et au changement de date ; l'écran dit quel jour elle a commencé et à quelle date elle sera enregistrée. Un message d'état disparaît dès qu'il n'est plus vrai.
-- Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` ; qualification finale : `docs/audits/ux/qualification-pr129-2026-12-29.md`.
+## 8. Historique
+Constats antérieurs toujours valables : `docs/audits/ux/excellence-ux-2026-12-29.md`, `docs/audits/ux/seconde-passe-ux-2026-12-29.md`, `docs/audits/ux/qualification-pr129-2026-12-29.md`.

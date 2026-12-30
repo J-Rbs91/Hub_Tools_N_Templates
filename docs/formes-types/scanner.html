@@ -55,8 +55,32 @@
     .lead b { color: var(--blue-d); }
     a { color: var(--blue-d); }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media screen {
+      body { font-size: 16px; }
+      header { max-width: 1180px; margin: 0 auto; background: none; color: var(--ink); padding: 18px 16px 4px; }
+      header h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+      header p { opacity: 1; color: var(--grey); font-size: 15px; }
+      .grid { gap: 26px; }
+      .grid > *, .card, .field { min-width: 0; }
+      .apercu { flex-wrap: wrap; }
+      .apercu svg { max-width: 100%; }
+      code { overflow-wrap: anywhere; }
+      .card { padding: 20px; }
+      .card + .card { margin-top: 26px; }
+      main .card h2 { font-size: 18px; margin-bottom: 14px; }
+      .field > label { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+      .hint, .checks, .apercu p { font-size: 14px; }
+      .checks li { border-color: var(--gravure); }
+      .checks li.ko { color: var(--ambre); }
+      .btn-row { gap: 12px; }
+      .drop { border: 0; border-radius: 20px; background: var(--fond-creux); box-shadow: var(--creux); color: var(--ink-2); }
+      canvas { border-radius: 16px; }
+      .apercu svg { border: 0; background: #f4f6f9; box-shadow: inset 0 0 0 1px var(--gravure); border-radius: 14px; }
+      textarea { font-size: 13px; }
+      .lead { font-size: 16px; }
+    }
   </style>
-  <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
+  <link rel="stylesheet" href="../../assets/css/neumorphisme.css">
 </head>
 <body>
   <header>

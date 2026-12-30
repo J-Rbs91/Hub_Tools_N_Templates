@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAFBFC">
+  <meta name="theme-color" content="#e7ebf0">
   <title>Laboratoire de formes OMA | Épaisseur des verres</title>
   <style>
     :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#213042;background:#f3f6f9}
@@ -35,8 +35,27 @@
     .ranking button{font-size:13px;line-height:1.4}.status{font-size:13px;color:#37536b;margin-top:11px;min-height:20px}
     a{color:#1c6399}footer{margin-top:28px;font-size:12px;color:#536579}
     @media(max-width:730px){.controls{grid-template-columns:1fr}.views{grid-template-columns:1fr}.ranking{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media screen{
+      body{font-size:16px}
+      header{background:none;color:var(--ink);padding:18px max(16px,calc((100vw - 1108px)/2)) 0}
+      ::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:10px;background:var(--matiere-haute);box-shadow:0 0 0 1px var(--arete);color:var(--ink);font:inherit;font-weight:600}header a{color:var(--mire)}h1{font-weight:600;letter-spacing:-.03em}
+      .lede{color:var(--ink-2)}.card{padding:22px;margin:26px 0}main .card h2{font-size:19px}
+      label{font-size:15px;font-weight:500;color:var(--ink-2)}
+      input[type="file"]{border:0;border-radius:14px;background:var(--fond-creux);box-shadow:var(--creux);color:var(--ink)}
+      button{min-height:48px;border:0;border-radius:14px;background:var(--matiere-haute);box-shadow:var(--relief-1);color:var(--ink);font-weight:600}
+      button:hover{background:var(--matiere-haute);box-shadow:var(--relief-survol);color:var(--mire)}
+      button:focus-visible{background:var(--matiere-haute)}
+      button:active{background:var(--fond-creux);box-shadow:var(--creux)}
+      button:disabled{opacity:1;color:var(--grey);box-shadow:inset 0 0 0 1px var(--gravure)}
+      .actions label{min-height:44px}
+      .view,.over{border:0;border-radius:18px;background:#f4f6f9;box-shadow:inset 0 0 0 1px var(--gravure);padding:14px}
+      .view h3{font-size:16px;font-weight:600}.view small,.legend,.status{font-size:14px;color:var(--ink-2)}
+      .metric{border-radius:16px;background:var(--fond-creux);box-shadow:var(--creux);padding:13px 16px}
+      .metric strong{font-size:22px;font-weight:600}.metric span,.notice,footer{font-size:14px;color:var(--grey)}
+      .notice{padding:12px 16px}.ranking,.views,.results,.controls{gap:18px}.ranking button{font-size:15px}
+    }
   </style>
-  <link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">
+  <link rel="stylesheet" href="../../assets/css/neumorphisme.css">
 </head>
 <body>
 <header><a href="../../outils/epaisseur-verres/" id="back">← Retour au calculateur</a><h1>Laboratoire des formes OMA</h1><p>Comparer les gabarits du hub à des relevés numériques réels, sans les remplacer automatiquement.</p></header>

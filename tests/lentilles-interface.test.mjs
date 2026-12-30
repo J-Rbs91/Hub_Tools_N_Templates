@@ -11,7 +11,7 @@ function ids() {
 
 test('une identité dédiée remplace les styles historiques en cascade', () => {
   assert.match(html, /<style>\/\* Styles métier dédiés dans interface\.css\. \*\/<\/style>/);
-  const theme = html.indexOf('href="../../assets/css/theme-bleu-gris.css"');
+  const theme = html.indexOf('href="../../assets/css/neumorphisme.css"');
   const interfaceStyle = html.indexOf('href="./interface.css"');
   assert.ok(theme > -1 && interfaceStyle > theme);
   assert.doesNotMatch(html, /--blue:#1F6FB2|--blue:#425d4f/);

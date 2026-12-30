@@ -1,1347 +1,236 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   HUB — feuille de style de la page d'accueil uniquement.
-
-   Direction visuelle (refonte HF-020) : sobre, dense, bleu dominant.
-   Trois règles qui expliquent tous les choix ci-dessous :
-
-   1. Une seule couleur d'accent (--blue), dépensée sur l'action et le focus.
-      Aucun dégradé sur les surfaces, aucune couleur décorative.
-   2. Délimitation par l'espacement d'abord, la bordure ensuite ; l'élévation
-      est réservée à ce qui flotte réellement (barre collante, modale).
-   3. Le mouvement explique un changement d'état ou n'existe pas. Rien ne
-      s'anime en boucle : la page est ouverte plusieurs fois par jour.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-:root {
-  /* ─ Bleu : une seule teinte, déclinée par contraste ─ */
-  --blue-900: #0F3E63;
-  --blue-800: #14527F;
-  --blue-d:   #1A5C95;   /* survol de l'action principale */
-  --blue:     #1F6FB2;   /* accent unique */
-  --blue-300: #8FBEE2;
-  --blue-100: #DCEAF6;
-  --blue-50:  #EEF5FB;
-  --sky:      #36B3F0;   /* accent secondaire, iconographie */
-
-  /* ─ Neutres : quatre niveaux exploitables entre le fond et le texte ─ */
-  --ink:        #14202B;   /* titres */
-  --ink-2:      #33465A;   /* corps */
-  --text-muted: #5A7080;   /* secondaire */
-  --muted-2:    #7D919F;   /* tertiaire, gros texte uniquement */
-  --border:     #D8E5F0;   /* bordure d'élément manipulable */
-  --line:       #E9EFF5;   /* séparateur */
-  --bg:         #F4F7FA;
-  --card-bg:    #FFFFFF;
-
-  /* ─ Statuts ─ */
-  --green:   #2E8B57;
-  --green-d: #246B44;
-  --amber:   #9A5B00;
-  --amber-bg: #FFF4E2;
-  --red:     #B23A2E;
-  --red-bg:  #FDECEC;
-
-  /* ─ Rayons : trois valeurs, une par niveau ─ */
-  --r-sm:   8px;
-  --r-md:   12px;
-  --r-lg:   18px;
-  --r-pill: 999px;
-  --radius: var(--r-sm);   /* alias conservé pour les règles héritées */
-
-  /* ─ Élévation : deux niveaux, chacun pour un empilement réel ─ */
-  --e-1: 0 1px 2px rgba(20,32,43,.06), 0 6px 18px rgba(20,32,43,.07);
-  --e-2: 0 18px 48px rgba(20,32,43,.22);
-  --shadow: var(--e-1);    /* alias conservé */
-
-  /* ─ Espacements : six valeurs, appliquées strictement ─ */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 40px;
-
-  /* ─ Échelle typographique unifiée — pile système, aucune police distante ─
-     Mêmes variables et mêmes valeurs (px) répliquées dans chaque outil pour une
-     cohérence de la police et des tailles d'un bout à l'autre du hub. Le hub
-     n'en emploie que cinq : display, xl, lg, base, sm (plus label/hint pour les
-     libellés courts). Les autres restent définies pour les outils. */
-  --font: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fs-display: 24px;
-  --fs-hero:    22px;
-  --fs-2xl:     20px;
-  --fs-xl:      18px;
-  --fs-lg:      16px;
-  --fs-h3:      14px;
-  --fs-base:    14px;
-  --fs-sm:      13px;
-  --fs-label:   12px;
-  --fs-hint:    11px;
-  --fs-micro:   10px;
-  --fs-nano:     9px;
-  --fw-medium:    500;
-  --fw-semibold:  600;
-  --fw-bold:      700;
-  --fw-black:     800;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* l'attribut hidden doit l'emporter sur les display:flex ci-dessous */
-[hidden] { display: none !important; }
-
-/* Transition d'écran native (cross-document) entre le hub et les outils.
-   Amélioration progressive : ignorée par les navigateurs qui ne la gèrent pas,
-   neutralisée plus bas si l'utilisateur préfère réduire le mouvement. */
-@view-transition { navigation: auto; }
-
-html { scroll-behavior: smooth; }
-
+/* Accueil : la boîte d'essai. Chargée après neumorphisme.css, dont elle prend tous les jetons. */
+*, *::before, *::after { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body, h1, h2, h3, p, ul { margin:0; }
+ul { padding:0; list-style:none; }
+button { font:inherit; }
 body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--ink-2);
-  min-height: 100vh;
-  position: relative;
-  isolation: isolate;
-  -webkit-text-size-adjust: 100%;
+  min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
+  font-size:16px; line-height:1.5;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-
-/* ── FILIGRANE OPTIQUE ──
-   L'identité du métier reste posée derrière la page, mais immobile : ni
-   parallaxe au pointeur, ni respiration en boucle. Un motif statique ne coûte
-   rien à afficher, ne consomme pas de batterie et ne bouge pas derrière un
-   texte qu'on est en train de lire. */
-.optic {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 620px;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Voile bleu très léger en haut de page : donne de la profondeur sous la barre
-   sans dégradé sur les surfaces d'action. Statique. */
-.optic::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--blue-50) 0%, rgba(244,247,250,0) 100%);
-}
-
-.optic .m {
-  position: absolute;
-  width: var(--w, 180px);
-  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
-  opacity: .38;
-}
-
-/* Le motif est tracé dans la grille 24 des icônes : l'épaisseur est donc
-   exprimée dans cette grille, et remise à l'échelle du filigrane (≈ 2,5 px
-   rendus à 190 px de large). */
-.optic .m svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  fill: none;
-  stroke: var(--blue-300);
-  stroke-width: .3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* ── LIEN D'ÉVITEMENT ──
-   Première cible au clavier : saute la barre pour atteindre les outils. */
 .skip-link {
-  position: absolute;
-  left: var(--s-3);
-  top: -100px;
-  z-index: 200;
-  background: var(--card-bg);
-  color: var(--blue-800);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-bold);
-  padding: 10px 16px;
-  border-radius: var(--r-sm);
-  box-shadow: var(--e-2);
-  transition: top .12s ease;
+  position:absolute; left:16px; top:-80px; z-index:20; padding:12px 18px; border-radius:14px; background:var(--mire); color:#fff; font-weight:600;
 }
+.skip-link:focus { top:12px; }
 
-.skip-link:focus { top: var(--s-3); }
-
-/* ═══ BARRE SUPÉRIEURE ═══
-   Quatre destinations seulement : une barre horizontale suffit, une colonne
-   latérale coûterait de la largeur pour rien. Collante parce qu'elle porte
-   l'accès à « Mon magasin », utile depuis n'importe quel point de la page. */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--blue);
-  color: #fff;
-  border-bottom: 1px solid var(--blue-800);
-}
-
-.topbar__inner {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: var(--s-3) var(--s-5);
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-}
-
-/* Marque : la pastille est le seul élément décoratif conservé de l'ancienne
-   version — c'est le détail récurrent qui porte l'identité. */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  flex: 1;
-  min-width: 0;
-}
-
-.brand__mark {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255,255,255,.16);
-  border: 1px solid rgba(255,255,255,.28);
-}
-
-.brand__mark svg {
-  width: 22px;
-  height: 22px;
-  display: block;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* ── MARQUE ANIMÉE : « la mise au point » ──
-   Les branches, puis les verres, puis le pont : la paire se dessine en 0,8 s.
-   Jouée une fois par session au chargement (classe posée par le JS), rejouée
-   au survol de la marque sur un appareil qui a un pointeur.
-
-   Règle tenue ici : l'état AU REPOS est le tracé complet (dashoffset 0).
-   L'animation part de 100 et revient à 0 ; si elle ne se joue jamais — mouvement
-   réduit, JS coupé, session déjà vue — la marque reste entière. Une animation
-   d'apparition dont l'état final dépend du déclenchement finit par masquer
-   l'élément qu'elle était censée révéler. */
-.brand__mark svg circle,
-.brand__mark svg path { stroke-dasharray: 100; stroke-dashoffset: 0; }
-
-.brand__mark.mark-play .bm-temple,
-.brand:hover .bm-temple { animation: mark-draw .34s ease-out both; }
-
-.brand__mark.mark-play .bm-temple--r,
-.brand:hover .bm-temple--r { animation-delay: .06s; }
-
-.brand__mark.mark-play .bm-lens,
-.brand:hover .bm-lens { animation: mark-draw .42s .16s cubic-bezier(.4,0,.2,1) both; }
-
-.brand__mark.mark-play .bm-lens--r,
-.brand:hover .bm-lens--r { animation-delay: .27s; }
-
-.brand__mark.mark-play .bm-bridge,
-.brand:hover .bm-bridge { animation: mark-draw .22s .5s ease-out both; }
-
-@keyframes mark-draw {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
-}
-
-.brand__txt { min-width: 0; }
-
-.brand__name {
-  display: block;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-black);
-  letter-spacing: .01em;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.brand__meta {
-  display: block;
-  font-size: var(--fs-hint);
-  font-weight: var(--fw-medium);
-  color: rgba(255,255,255,.82);
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  flex-shrink: 0;
-}
-
-.topbar__link {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: rgba(255,255,255,.9);
-  text-decoration: none;
-  padding: 8px 10px;
-  border-radius: var(--r-sm);
-  white-space: nowrap;
-  transition: background .12s ease, color .12s ease;
-}
-
-.topbar__link:hover { background: rgba(255,255,255,.14); color: #fff; }
-
+/* ── Magasin ── */
+.topbar__inner, .main, .site-footer { width:100%; max-width:1280px; margin:0 auto; padding-left:32px; padding-right:32px; }
+.topbar__inner { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:26px; padding-bottom:10px; }
+.brand { display:flex; align-items:center; gap:16px; min-width:0; }
+.brand__mark { flex:none; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:var(--fond-creux); box-shadow:var(--creux-doux); }
+.brand__mark svg { width:30px; height:30px; fill:none; stroke:var(--mire); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.brand__txt { min-width:0; display:flex; flex-direction:column; }
+.brand__name { font-size:19px; font-weight:600; letter-spacing:-.015em; line-height:1.25; }
+.brand__meta { color:var(--grey); font-size:14px; }
 .store-settings-btn {
-  flex-shrink: 0;
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: #fff;
-  background: rgba(255,255,255,.16);
-  border: 1px solid rgba(255,255,255,.42);
-  border-radius: var(--r-sm);
-  padding: 8px 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .12s ease;
+  flex:none; white-space:nowrap; display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 20px 0 16px; border:0; border-radius:var(--r-touche);
+  background:var(--matiere-haute); color:var(--ink); box-shadow:var(--relief-1); font-size:15px; font-weight:600; cursor:pointer;
+  transition:box-shadow var(--dur-2) var(--ease-out), color var(--dur-1);
 }
+.store-settings-btn svg { width:22px; height:22px; fill:none; stroke:var(--mire); stroke-width:1.8; stroke-linecap:round; }
+.store-settings-btn:hover { color:var(--mire); box-shadow:var(--relief-survol); }
+.store-settings-btn:active { background:var(--fond-creux); box-shadow:var(--creux); transition-duration:0s; }
 
-.store-settings-btn:hover { background: rgba(255,255,255,.28); }
-
-/* Focus sur fond bleu : un halo blanc reste perceptible là où le bleu ne l'est
-   plus. Le contour est doublé d'un liseré sombre pour tenir sur toute surface. */
-.topbar a:focus-visible,
-.topbar button:focus-visible,
-.skip-link:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-
-/* ═══ CONTENU ═══ */
-.main {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: var(--s-6) var(--s-5) 56px;
-}
-
-/* ── ACCUEIL ──
-   Bandeau volontairement court : sur un portable de 13 pouces, la première
-   carte d'outil doit être visible sans défiler. */
-.hero {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  margin-bottom: var(--s-5);
-}
-
-.hero__txt { min-width: 0; }
-
-.hero__greet {
-  font-size: var(--fs-display);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  line-height: 1.2;
-  letter-spacing: -.01em;
-}
-
-.hero__sub {
-  font-size: var(--fs-base);
-  color: var(--text-muted);
-  margin-top: var(--s-1);
-  line-height: 1.5;
-}
-
-/* Éphéméride : bloc calendrier du jour. Il porte une information réelle (la
-   date), et son retournement ne se joue qu'au premier chargement d'une
-   nouvelle journée — c'est-à-dire quand la page a effectivement tourné.
-   Ouvrir le hub dix fois dans l'après-midi ne le rejoue pas. */
-.today {
-  flex-shrink: 0;
-  width: 62px;
-  height: 66px;
-  position: relative;
-  perspective: 340px;
-}
-
-.today__base,
-.today__prev {
-  position: absolute;
-  inset: 9px 0 0;
-  border-radius: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* La reliure en tête du bloc. */
-.today::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10px;
-  right: 10px;
-  height: 12px;
-  border-radius: 6px;
-  background: var(--blue-800);
-  z-index: 3;
-}
-
-.today__wd {
-  font-size: var(--fs-nano);
-  font-weight: var(--fw-black);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--blue);
-  margin-top: 5px;
-}
-
-.today__day {
-  font-size: var(--fs-display);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.today__mo {
-  font-size: var(--fs-nano);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--text-muted);
-}
-
-/* La page de la veille reste escamotée par défaut ; le JS ne pose
-   « .today--turn » que le premier jour où la date change. */
-.today__prev {
-  transform-origin: top center;
-  backface-visibility: hidden;
-  z-index: 2;
-  opacity: 0;
-  transform: rotateX(-92deg);
-}
-
-.today--turn .today__prev { animation: page-turn .6s cubic-bezier(.5,.05,.3,1) both; }
-
-@keyframes page-turn {
-  0%   { transform: rotateX(0deg);   opacity: 1; }
-  70%  { transform: rotateX(-92deg); opacity: 1; }
-  71%  { opacity: 0; }
-  100% { transform: rotateX(-92deg); opacity: 0; }
-}
-
-/* ── AVIS ──
-   Deux natures distinctes, deux traitements. L'avis « à faire » n'apparaît que
-   quand il y a réellement quelque chose à faire : jamais de bloc vide. */
-.notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3) var(--s-4);
-  border-radius: var(--r-md);
-  font-size: var(--fs-base);
-  line-height: 1.5;
-  margin-bottom: var(--s-4);
-}
-
-.notice__txt { flex: 1; min-width: 220px; }
-
-.notice__ico {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  display: block;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Paramétrage manquant : blocage doux, l'utilisateur peut quand même travailler. */
-.notice--setup {
-  background: var(--amber-bg);
-  border: 1px solid #F0D4A6;
-  color: #7A5500;
-}
-
-.notice--setup .notice__ico { stroke: var(--amber); }
-.notice--setup .btn { margin-left: auto; }
-
-/* ── TITRE DE SECTION ──
-   Le regroupement est nommé plutôt qu'encadré : pas de carte autour d'une
-   section, pas de bordure qui double un espacement déjà suffisant. */
-.sec {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-3);
-  margin: var(--s-6) 0 var(--s-4);
-}
-
-.sec:first-of-type { margin-top: 0; }
-
-.sec__title {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  letter-spacing: -.01em;
-  /* Cible d'ancre : le titre ne doit pas atterrir sous la barre collante. */
-  scroll-margin-top: 76px;
-}
-
-.sec__hint {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-/* ═══ OUTILS ═══
-   Chaque outil est un élément indépendant de même niveau : la carte est ici
-   justifiée. Toute la carte est un lien — un seul lien, portant le nom de la
-   destination — au lieu d'un bouton « Accéder à l'outil » répété à l'identique
-   sur trois cibles différentes. */
-/* Deux colonnes au plus : à trois, les intitulés se coupent en deux lignes et
-   la quatrième carte reste seule sur sa rangée. Quatre outils tiennent en 2×2. */
+/* ── Plateau ── */
+.main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:26px; padding-top:18px; padding-bottom:30px; }
+.hero__headline { font-size:clamp(32px,3.6vw,48px); font-weight:600; letter-spacing:-.03em; line-height:1.05; }
 #tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: var(--s-4);
-  list-style: none;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:14px;
+  border-radius:40px; background:var(--matiere); box-shadow:var(--relief-2);
 }
-
 .tool-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "icon head  go"
-    "icon pitch go"
-    "more more  more";
-  grid-template-rows: auto auto 1fr;
-  align-items: start;
-  column-gap: var(--s-4);
-  row-gap: var(--s-1);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: var(--s-4) var(--s-4) var(--s-3);
-  transition: border-color .15s ease, box-shadow .15s ease;
+  --d:min(208px,17vw);
+  position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:34px 18px 32px; border-radius:28px;
 }
-
-/* Survol / focus : changement de bordure et élévation d'un cran. Pas de
-   déplacement — la carte est cliquée en série, un mouvement de 6 px répété
-   plusieurs fois par jour ne rend aucun changement d'état compréhensible. */
-.tool-card:hover,
-.tool-card:focus-within {
-  border-color: var(--blue-300);
-  box-shadow: var(--e-1);
+/* Gravure entre deux logements : un trait d'ombre, un trait de lumière. */
+.tool-card + .tool-card::before {
+  content:""; position:absolute; left:-1px; top:36px; bottom:36px; width:2px;
+  background:linear-gradient(90deg,var(--gravure) 50%,var(--lumiere) 50%);
 }
-
-.tool-card__title { grid-area: head; }
-
-.tool-card__link {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -.01em;
-}
-
-/* Zone cliquable étendue à toute la carte, sans relais JS : le lien reste un
-   lien (clic droit, ouverture dans un onglet, tabulation, lecteur d'écran). */
-.tool-card__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: 1;
-}
-
-/* Le contour de focus est posé sur la zone étendue : il encadre donc toute la
-   carte, et seulement quand c'est bien le lien qui a le focus — pas quand
-   l'utilisateur tabule jusqu'au dépliant « Ce que fait l'outil ». */
-.tool-card__link:focus-visible { outline: none; }
-
-.tool-card__link:focus-visible::after {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.tool-card__pitch {
-  grid-area: pitch;
-  font-size: var(--fs-base);
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* Outil pas encore ouvert au magasin : la carte reste en place et lisible,
-   elle annonce simplement qu'un code est demandé à l'arrivée. C'est une
-   commodité de mise au point, pas une mesure de sécurité. */
-.tool-card__badge {
-  display: inline-block;
-  margin-left: var(--s-2);
-  vertical-align: middle;
-  font-size: var(--fs-hint);
-  font-weight: var(--fw-bold);
-  letter-spacing: .02em;
-  color: var(--blue-800);
-  background: var(--blue-50);
-  border: 1px solid var(--blue-100);
-  border-radius: var(--r-pill);
-  padding: 2px 9px;
-  white-space: nowrap;
-}
-
-.tool-card__note {
-  display: block;
-  margin-top: var(--s-1);
-  font-style: normal;
-  font-size: var(--fs-label);
-  color: var(--muted-2);
-}
-
-/* Chevron de destination : signale la nature « navigation » de la carte. */
-.tool-card__go {
-  grid-area: go;
-  align-self: center;
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  display: block;
-  fill: none;
-  stroke: var(--blue-300);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke .15s ease, transform .15s ease;
-}
-
-.tool-card:hover .tool-card__go { stroke: var(--blue); transform: translateX(3px); }
-
-/* Détail replié : l'information longue n'est pas supprimée, elle est rangée.
-   Au-dessus de la zone cliquable (z-index) pour rester manipulable. */
-.tool-card__more {
-  grid-area: more;
-  align-self: end;      /* aligne le dépliant en bas, d'une carte à l'autre */
-  position: relative;
-  z-index: 2;
-  margin-top: var(--s-3);
-  border-top: 1px solid var(--line);
-  padding-top: var(--s-2);
-}
-
-.tool-card__more summary {
-  display: inline-flex;
-  align-items: flex-start;   /* le chevron reste calé sur la 1re ligne si le libellé passe à deux */
-  gap: 6px;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--blue);
-  cursor: pointer;
-  list-style: none;
-  padding: 2px 0;
-  border-radius: 4px;
-}
-
-.tool-card__more summary::-webkit-details-marker { display: none; }
-
-.tool-card__more summary::before {
-  content: "";
-  flex: 0 0 auto;
-  margin-top: 6px;
-  width: 0;
-  height: 0;
-  border-left: 5px solid currentColor;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  transition: transform .15s ease;
-}
-
-.tool-card__more[open] summary::before { transform: rotate(90deg); }
-
-.tool-card__more summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
-.tool-card__more p {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: 1.6;
-  padding: var(--s-2) 0 var(--s-1);
-}
-
-.tool-card__more a {
-  color: var(--blue);
-  font-weight: var(--fw-bold);
-  text-underline-offset: 2px;
-}
-
-/* ── PASTILLE D'ICÔNE ──
-   Fond bleu clair au repos, bleu plein au survol : le changement de surface
-   double le signal « cette carte est actionnable » sans déplacer quoi que ce
-   soit. Les couleurs de trait passent par des variables pour que le SVG suive. */
 .tool-card__icon {
-  grid-area: icon;
-  --ic-line: var(--blue);
-  --ic-acc: var(--sky);
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-md);
-  background: var(--blue-100);
-  transition: background .18s ease;
+  position:relative; display:grid; place-items:center; width:var(--d); height:var(--d); margin-bottom:26px; border-radius:50%;
+  background:var(--fond-creux); box-shadow:inset 1px 1px 0 var(--arete), inset 9px 9px 18px var(--ombre), inset -9px -9px 18px var(--lumiere);
+}
+/* Graduation du logement, comme le cercle des axes d'une lunette d'essai. */
+.tool-card__icon::before {
+  content:""; position:absolute; inset:5.5%; border-radius:50%; opacity:.75;
+  background:repeating-conic-gradient(from -0.6deg,var(--arete) 0 1.2deg,transparent 1.2deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 92%,#000 92.6%); mask:radial-gradient(closest-side,transparent 92%,#000 92.6%);
+}
+.verre {
+  position:relative; overflow:hidden; display:grid; place-items:center; width:76%; height:76%; border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#fff 0,#f3f6f9 26%,#e3e8ee 62%,#d3dae3 100%);
+  box-shadow:-3px -3px 8px var(--lumiere), 1px 1px 0 var(--arete), 8px 10px 18px rgba(100,118,142,.62), inset -3px -4px 8px rgba(120,138,162,.28), inset 2px 2px 3px #fff;
+  transition:box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+.verre svg {
+  position:relative; width:44%; height:44%; fill:none; stroke:var(--ink-2); stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(1px 1px 0 #fff); transition:stroke var(--dur-1);
+}
+.verre .acc { stroke:var(--mire); }
+.verre .glass { fill:#cfe5e0; stroke:var(--mire); }
+/* Reflet antireflet : traverse le verre une fois, à l'entrée du pointeur ou du focus. */
+.verre::after {
+  content:""; position:absolute; inset:-30%; opacity:0; transform:translate(-55%,-55%);
+  background:linear-gradient(135deg,transparent 36%,rgba(60,190,150,.4) 45%,rgba(255,255,255,.75) 50%,rgba(140,110,215,.36) 55%,transparent 64%);
+}
+@keyframes reflet { 0% { opacity:0; transform:translate(-55%,-55%); } 25% { opacity:1; } 75% { opacity:1; } 100% { opacity:0; transform:translate(55%,55%); } }
+.tool-card__title { font-size:21px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+.tool-card__link { color:var(--ink); text-decoration:none; }
+.tool-card__link::after { content:""; position:absolute; inset:0; border-radius:28px; }
+.tool-card__link:focus-visible { outline:0; }
+.tool-card__link:focus-visible::after { outline:3px solid var(--mire); outline-offset:-4px; }
+.tool-card__pitch { margin-top:7px; color:var(--grey); font-size:15px; }
+.tool-card__badge {
+  display:block; width:max-content; margin:10px auto 0; padding:4px 11px; border-radius:9px; background:var(--ambre-bg); color:var(--ambre);
+  box-shadow:inset 0 0 0 1px var(--ambre-line); font-size:13px; font-weight:600; letter-spacing:0; line-height:1.35;
+}
+.tool-card:has(.tool-card__badge) .tool-card__title { display:contents; }
+.tool-card:has(.tool-card__badge) .tool-card__link { font-size:21px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+.tool-card:has(.tool-card__badge) .tool-card__badge { order:3; }
+.tool-card__go { display:none; }
+.tool-card:hover .tool-card__link { color:var(--mire); }
+.tool-card:hover .verre { transform:translate(-1px,-2px); }
+@media (hover:hover) { .tool-card:hover .verre::after { animation:reflet .7s var(--ease-out) 1; } }
+.tool-card:has(:focus-visible) .verre::after { animation:reflet .7s var(--ease-out) 1; }
+.tool-card:active .verre {
+  transform:scale(.965); transition-duration:0s;
+  box-shadow:-1px -1px 3px var(--lumiere), 1px 1px 0 var(--arete), 2px 2px 5px rgba(100,118,142,.6), inset 3px 4px 9px rgba(110,128,152,.4);
 }
 
-.tool-card:hover .tool-card__icon,
-.tool-card:focus-within .tool-card__icon {
-  --ic-line: #fff;
-  --ic-acc: #A9DDFF;
-  background: var(--blue);
-}
-
-/* Grille 24, trait 1,9, extrémités et jonctions rondes : les quatre icônes
-   viennent du même système et se lisent comme un jeu, pas comme quatre dessins.
-   Rendu à 28 px, le trait tombe à ≈ 2,2 px — la graisse de l'ensemble. */
-.tool-card__icon svg {
-  width: 28px;
-  height: 28px;
-  display: block;
-  overflow: visible;
-  fill: none;
-  stroke: var(--ic-line);
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke .18s ease;
-}
-
-.tool-card__icon svg .fill { fill: var(--ic-line); stroke: none; transition: fill .18s ease; }
-.tool-card__icon svg .acc  { stroke: var(--ic-acc); transition: stroke .18s ease; }
-.tool-card__icon svg .accf { fill: var(--ic-acc); stroke: none; transition: fill .18s ease; }
-
-/* Aplat de matière — employé pour la coupe du verre. Le filet est de la même
-   couleur que le remplissage : il n'ajoute aucun contour visible, il ne fait
-   qu'arrondir les angles vifs du bord, que « fill » seul laisserait coupants
-   au milieu d'un jeu d'icônes à jonctions rondes. */
-.tool-card__icon svg .glass {
-  fill: var(--ic-line);
-  stroke: var(--ic-line);
-  stroke-width: .9;
-  stroke-linejoin: round;
-  transition: fill .18s ease, stroke .18s ease;
-}
-
-/* ── ANIMATIONS D'ICÔNE ──
-   Une par outil, déclenchée (survol, focus, ou une lecture unique à
-   l'ouverture posée par le JS via « .icon-play »), bornée à une itération de
-   moins d'une seconde. Aucune boucle infinie : ce qui tourne en permanence
-   derrière un texte est une taxe, pas une animation.
-
-   Chaque animation joue le geste de l'outil, pas son objet :
-   · Ordonnance      → le courrier s'écrit, la plume passe : il part signé.
-   · Clôture         → le montant se pose, la coche se trace : caisse validée.
-   · Épaisseur       → la coupe passe de palet concave à verre convexe.
-   · Campagne e-mail → la pile se forme, l'enveloppe se ferme : l'envoi part.
-
-   Règle commune, valable pour les cinq animations du site : l'état au repos
-   est l'icône complète. Les tracés animés partent de « pas encore tracé » et
-   reviennent à zéro ; jamais l'inverse. Une icône dont le trait final dépend
-   d'un survol disparaît au doigt, où il n'y a pas de survol. */
-.ti-w, .ti-ok, .ti-flap { stroke-dasharray: 100; stroke-dashoffset: 0; }
-
-@keyframes ic-draw {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
-}
-
-/* 1 — Ordonnance : les deux lignes du courrier s'écrivent, la plume suit. */
-.tool-card:hover .ti-w,
-.tool-card:focus-within .ti-w,
-.tool-card.icon-play .ti-w { animation: ic-draw .3s ease-out both; }
-
-.tool-card:hover .ti-w--2,
-.tool-card:focus-within .ti-w--2,
-.tool-card.icon-play .ti-w--2 { animation-delay: .14s; }
-
-.tool-card:hover .ti-nib,
-.tool-card:focus-within .ti-nib,
-.tool-card.icon-play .ti-nib { animation: nib-pass .5s .22s cubic-bezier(.4,0,.2,1) both; }
-
-@keyframes nib-pass {
-  from { transform: translate(-2.6px, 2.2px); opacity: 0; }
-  60%  { opacity: 1; }
-  to   { transform: none; opacity: 1; }
-}
-
-/* 2 — Clôture de caisse : le montant se pose, puis la coche valide le compte. */
-.tool-card:hover .ti-amount,
-.tool-card:focus-within .ti-amount,
-.tool-card.icon-play .ti-amount { animation: amount-in .3s cubic-bezier(.22,.61,.36,1) both; }
-
-@keyframes amount-in {
-  from { transform: scale(.55); opacity: 0; }
-  to   { transform: none; opacity: 1; }
-}
-
-.ti-amount { transform-box: fill-box; transform-origin: 50% 50%; }
-
-.tool-card:hover .ti-ok,
-.tool-card:focus-within .ti-ok,
-.tool-card.icon-play .ti-ok { animation: ic-draw .34s .24s ease-out both; }
-
-/* 3 — Épaisseur : la coupe du verre passe de concave à convexe et revient.
-   Seule animation du site qui ne vit pas ici : un morphage de tracé se fait en
-   SVG (<animate>), déclenché par le JS. Voir le commentaire de la carte dans
-   index.html. Rien à neutraliser sous mouvement réduit — le déclencheur est
-   déjà conditionné à la préférence. */
-
-/* 4 — Campagne e-mail : la pile de destinataires se forme, l'enveloppe se ferme. */
-.tool-card:hover .ti-stack,
-.tool-card:focus-within .ti-stack,
-.tool-card.icon-play .ti-stack { animation: stack-in .38s cubic-bezier(.22,.61,.36,1) both; }
-
-@keyframes stack-in {
-  from { transform: translate(2px, -2px); opacity: 0; }
-  to   { transform: none; opacity: 1; }
-}
-
-.tool-card:hover .ti-flap,
-.tool-card:focus-within .ti-flap,
-.tool-card.icon-play .ti-flap { animation: ic-draw .36s .2s ease-out both; }
-
-/* ── OUTIL ANNONCÉ, PAS ENCORE OUVERT ──
-   La carte annonce ce qui vient sans y donner accès : aucun lien, donc aucune
-   cible clavier. L'atténuation reste au-dessus du seuil de contraste. */
-.tool-card--soon { background: transparent; border-style: dashed; }
-.tool-card--soon:hover { border-color: var(--border); box-shadow: none; }
-.tool-card--soon .tool-card__title { color: var(--ink-2); }
-
-.tool-card--soon .tool-card__icon {
-  --ic-line: var(--muted-2);
-  --ic-acc: var(--muted-2);
-  background: var(--line);
-}
-
-.badge {
-  display: inline-block;
-  font-size: var(--fs-hint);
-  font-weight: var(--fw-black);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  padding: 3px 9px;
-  border-radius: var(--r-pill);
-  white-space: nowrap;
-  vertical-align: 2px;
-  margin-left: var(--s-2);
-  background: var(--amber-bg);
-  color: var(--amber);
-}
-
-/* ═══ BOUTONS ═══
-   Deux variantes seulement : principale et discrète. */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 18px;
-  border-radius: var(--r-sm);
-  font-family: inherit;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-bold);
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background .12s ease, border-color .12s ease, color .12s ease;
-}
-
-.btn:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
-}
-
-.btn--primary {
-  background: var(--blue);
-  color: #fff;
-}
-
-.btn--primary:hover { background: var(--blue-d); }
-
-.btn--ghost {
-  background: transparent;
-  color: var(--ink-2);
-  border-color: var(--border);
-}
-
-.btn--ghost:hover { background: var(--bg); border-color: var(--blue-300); }
-
-/* ═══ AIDE & DOCUMENTS ═══
-   Les trois notices n'étaient atteignables que depuis le pied de page ou
-   l'intérieur de la modale « Mon magasin ». Elles ont désormais un chemin
-   visible depuis l'accueil. */
-.docs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--s-3);
-  list-style: none;
-}
-
-.doc {
-  display: block;
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--card-bg);
-  text-decoration: none;
-  transition: border-color .15s ease;
-}
-
-.doc:hover { border-color: var(--blue-300); }
-
-.doc:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-
-/* Le titre porte son icône : même grille et même graisse que les cartes
-   d'outils, en plus petit. Alignée sur la première ligne, pas centrée sur un
-   titre qui peut passer sur deux lignes. */
-.doc__name {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-2);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-bold);
-  color: var(--blue-800);
-}
-
-.doc__ico {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  display: block;
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.doc__desc {
-  display: block;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin-top: 2px;
-}
-
-/* ═══ MODALE ═══ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(20,32,43,.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--s-4);
-  z-index: 100;
-}
-
-.modal {
-  background: var(--card-bg);
-  border-radius: var(--r-lg);
-  box-shadow: var(--e-2);
-  width: 100%;
-  max-width: 460px;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  padding: var(--s-5) var(--s-5) var(--s-4);
-}
-
-.modal__title {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  letter-spacing: -.01em;
-}
-
-.modal__hint {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: 1.55;
-  margin: var(--s-2) 0 var(--s-4);
-}
-
-.field { display: block; position: relative; margin-bottom: var(--s-3); }
-
-.field__lbl {
-  display: block;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--ink);
-  margin-bottom: 5px;
-  transition: color .15s ease;
-}
-
-.field__req,
-.field__opt {
-  font-size: var(--fs-hint);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  padding: 1px 7px;
-  border-radius: var(--r-pill);
-  margin-left: 4px;
-}
-
-.field__req { background: var(--red-bg); color: var(--red); }
-.field__opt { background: #EEF2F7; color: var(--text-muted); }
-
-.field input,
-.field textarea {
-  width: 100%;
-  font-family: inherit;
-  font-size: var(--fs-lg);
-  color: var(--ink);
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 9px 11px;
-  background: #fff;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-
-.field textarea {
-  resize: vertical;
-  min-height: 104px;
-  line-height: 1.5;
-}
-
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(31,111,178,.18);
-}
-
-.field:focus-within .field__lbl { color: var(--blue); }
-
-/* ── MODALE CONTACT ──
-   Choix visibles d'un coup d'œil (pastilles) plutôt qu'un menu replié : on voit
-   ce qu'on peut indiquer sans rien ouvrir. La vraie case reste présente,
-   invisible mais focalisable, pour le clavier et les lecteurs d'écran ; le clic
-   passe par le libellé. */
-.c-set {
-  border: 0;
-  margin: 0 0 var(--s-3);
-  padding: 0;
-  min-width: 0;
-}
-
-.c-set > legend { padding: 0; }
-
-.c-opt {
-  font-weight: var(--fw-medium);
-  color: var(--text-muted);
-}
-
-.c-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.c-chip {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.c-chip input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.c-chip span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-sm);
-  background: #fff;
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
-  color: var(--ink-2);
-  transition: background .12s ease, border-color .12s ease, color .12s ease;
-}
-
-.c-chip:hover span { border-color: var(--blue-300); }
-
-.c-chip input:checked + span {
-  background: var(--blue-50);
-  border-color: var(--blue);
-  color: var(--blue-900);
-}
-
-.c-chip input:checked + span::before {
-  content: "\2713";
-  margin-right: 6px;
-  font-weight: var(--fw-black);
-}
-
-.c-chip input:focus-visible + span {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
-.c-error {
-  display: none;
-  margin: 0 0 var(--s-2);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--red);
-}
-
-.c-error.is-shown { display: block; }
-
-.c-step .modal__title:focus { outline: none; }
-
-.c-fail {
-  margin-top: var(--s-2);
-  padding: var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--bg);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  line-height: 1.55;
-}
-
-.c-fail p { margin-bottom: var(--s-2); }
-
-.c-btn { padding: 7px 14px; font-size: var(--fs-sm); }
-
-.c-dest {
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-.c-copied {
-  margin-left: var(--s-2);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--green-d);
-}
-
-/* ── SECTION SYNCHRO ── */
-.sync-section {
-  margin-top: var(--s-4);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line);
-}
-
-.sync-title {
-  font-size: var(--fs-base);
-  font-weight: var(--fw-black);
-  color: var(--ink);
-  margin-bottom: var(--s-1);
-}
-
-.sync-desc {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: 1.55;
-  margin-bottom: var(--s-3);
-}
-
-.sync-desc a { color: var(--blue); font-weight: var(--fw-bold); }
-
-.sync-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.sync-status {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--text-muted);
-}
-
-.sync-status.ok  { color: var(--green-d); }
-.sync-status.err { color: var(--red); }
-
-.modal__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: var(--s-4);
-}
-
-/* ═══ PIED DE PAGE ═══ */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: var(--s-5);
-  text-align: center;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-.site-footer p + p { margin-top: 2px; }
-
-/* Mention de transparence sur la mesure de fréquentation : présente, lisible,
-   mais en retrait des deux lignes utiles du pied de page. */
-.site-footer .site-footer__fine {
-  margin-top: var(--s-2);
-  max-width: 52ch;
-  margin-left: auto;
-  margin-right: auto;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
+/* ── Magasin à configurer ── */
+.notice--setup { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:14px 16px 14px 20px; }
+.notice__ico { flex:none; width:24px; height:24px; fill:none; stroke:var(--ambre); stroke-width:2; stroke-linecap:round; }
+.notice__txt { flex:1; min-width:200px; font-weight:600; }
+
+.site-footer { padding-top:4px; padding-bottom:20px; text-align:center; color:var(--grey); font-size:15px; }
 .footer-link {
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--blue);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color .12s ease;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border:0; background:none; cursor:pointer; font-size:15px; text-decoration:none;
 }
+.footer-link:hover { text-decoration:underline; }
 
-.footer-link:hover { color: var(--blue-d); }
-
-.footer-link:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* ── Modales ── */
+.modal-overlay {
+  position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px; overflow-y:auto; overscroll-behavior:contain;
+  opacity:1; transition:opacity var(--dur-2) var(--ease-out);
 }
+.modal {
+  --modal-pad:30px;
+  width:100%; max-width:600px; max-height:calc(100dvh - 40px); overflow-y:auto; padding:var(--modal-pad) var(--modal-pad) 0;
+  transition:transform var(--dur-2) var(--ease-out);
+}
+@starting-style {
+  .modal-overlay:not([hidden]) { opacity:0; }
+  .modal-overlay:not([hidden]) .modal { transform:translateY(8px) scale(.985); }
+}
+.modal__title { font-size:27px; font-weight:600; letter-spacing:-.03em; line-height:1.15; }
+.modal__title:focus { outline:0; }
+.modal__hint { margin:6px 0 20px; color:var(--grey); font-size:15px; }
+.modal__actions {
+  position:sticky; bottom:0; z-index:2; display:flex; justify-content:flex-end; gap:14px;
+  margin:22px calc(-1 * var(--modal-pad)) 0; padding:16px var(--modal-pad) 18px;
+  background:var(--matiere); border-top:1px solid var(--gravure); box-shadow:inset 0 1px 0 var(--lumiere);
+}
+.settings-group-heading { margin:0 0 14px; font-size:17px; font-weight:600; letter-spacing:-.01em; }
+.settings-group-heading--divider { margin:28px 0 2px; padding-top:22px; border-top:1px solid var(--gravure); box-shadow:inset 0 1px 0 var(--lumiere); }
+.settings-group-desc, .sync-desc { color:var(--grey); font-size:14px; }
+.field { display:block; margin-bottom:16px; }
+.field__lbl { display:flex; align-items:baseline; gap:8px; margin-bottom:7px; color:var(--ink-2); font-size:15px; font-weight:600; }
+.field__req, .field__opt, .c-opt { color:var(--grey); font-size:13px; font-weight:500; }
+.field__req { color:var(--danger-ink); }
+.field input, .field textarea { display:block; width:100%; }
+.field textarea { min-height:120px; resize:vertical; line-height:1.5; }
+.field__msg { display:none; margin-top:7px; color:var(--grey); font-size:14px; line-height:1.4; }
+.field__msg.is-shown { display:block; }
+.sync-section { margin-top:18px; }
+.sync-title { font-size:15px; font-weight:600; }
+.sync-desc { margin-bottom:12px; }
+.sync-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.sync-status { display:block; margin-top:8px; color:var(--grey); font-size:14px; font-weight:600; }
+.sync-status:empty { display:none; }
+.sync-status.ok { color:var(--succes); }
+.sync-status.err { color:var(--danger-ink); }
 
-/* ═══ RESPONSIVE ═══
-   Sous 720 px la structure change au lieu de rétrécir : la barre garde le nom
-   et l'accès magasin (les liens secondaires descendent en pied de page), la
-   grille passe en colonne unique, et le bloc d'accueil se compacte pour que la
-   première carte reste atteignable sans défiler longuement. */
-@media (max-width: 720px) {
-  /* Le filigrane est calé en unités de fenêtre : sur un écran étroit, les
-     motifs se retrouvent entre les cartes au lieu de rester en fond. On garde
-     le voile bleu, on retire les motifs. */
-  .optic .m { display: none; }
+/* Choix en touches : restent enfoncées, voyant allumé. */
+.c-set { min-width:0; margin:0 0 18px; padding:0; border:0; }
+.c-set > legend { padding:0; }
+.c-chips { display:flex; flex-wrap:wrap; gap:12px; }
+.c-chip { position:relative; }
+.c-chip input { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.c-chip span {
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 15px; border-radius:var(--r-touche);
+  background:var(--matiere-haute); box-shadow:var(--relief-1); font-size:15px; font-weight:500; transition:box-shadow var(--dur-2) var(--ease-out);
+}
+.c-chip span::before { content:""; width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1px var(--arete); }
+.c-chip:hover span { color:var(--mire); }
+.c-chip input:checked + span { background:var(--fond-creux); box-shadow:var(--creux); color:var(--mire); font-weight:600; }
+.c-chip input:checked + span::before { background:var(--voyant); box-shadow:0 0 0 1px var(--mire), 0 0 7px var(--voyant); }
+.c-chip input:focus-visible + span { outline:3px solid var(--mire); outline-offset:3px; }
+.c-error { display:none; padding:12px 16px; border-radius:var(--r-creux); background:var(--danger-bg); color:var(--danger-ink); font-size:15px; font-weight:600; }
+.c-error.is-shown { display:block; }
+.field + .c-error { margin:-6px 0 16px; }
+/* La barre d'actions est collante : ce qu'on amène à l'écran s'arrête au-dessus d'elle. */
+.c-error, .c-fail { scroll-margin-bottom:104px; }
+.modal input, .modal textarea, .modal a { scroll-margin-bottom:96px; }
+.c-fail { margin-top:14px; padding:16px; border-radius:18px; background:var(--matiere-haute); box-shadow:inset 0 0 0 1px var(--gravure); }
+.c-fail p { margin-bottom:12px; }
+.c-dest { overflow-wrap:anywhere; }
+.c-copied { margin-left:10px; color:var(--succes); font-size:14px; font-weight:600; }
 
-  .sec__title { scroll-margin-top: 60px; }
-
-  .topbar__inner { padding: 10px var(--s-4); gap: var(--s-2); }
-  .topbar__link { display: none; }
-  .brand__meta { display: none; }
-  .brand__name { font-size: var(--fs-base); }
-
-  .main { padding: var(--s-5) var(--s-4) var(--s-6); }
-
-  .hero { gap: var(--s-3); }
-  .hero__greet { font-size: var(--fs-2xl); }
-  .today { width: 54px; height: 58px; }
-  .today__day { font-size: var(--fs-2xl); }
-
-  #tools-grid { grid-template-columns: 1fr; }
-
+@media (max-width:900px) {
+  .topbar__inner, .main, .site-footer { padding-left:20px; padding-right:20px; }
+  .main { justify-content:flex-start; gap:20px; }
+  #tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:32px; }
+  .tool-card { --d:min(190px,34vw); padding:26px 14px; }
+  .tool-card:nth-child(3)::before { display:none; }
+  .tool-card:nth-child(n+3)::after {
+    content:""; position:absolute; top:-1px; left:28px; right:28px; height:2px; background:linear-gradient(var(--gravure) 50%,var(--lumiere) 50%);
+  }
+}
+/* Téléphone : les verres se rangent en colonne, la main tombe sur la rangée entière. */
+@media (max-width:560px) {
+  .topbar__inner, .main, .site-footer { padding-left:16px; padding-right:16px; }
+  .topbar__inner { gap:12px; padding-top:16px; }
+  .brand { gap:11px; }
+  .brand__mark { width:44px; height:44px; }
+  .brand__mark svg { width:25px; height:25px; }
+  .brand__name { font-size:16px; }
+  .brand__meta { font-size:13px; }
+  .store-settings-btn { padding:0 14px; font-size:14px; }
+  .store-settings-btn svg { display:none; }
+  #tools-grid { grid-template-columns:minmax(0,1fr); padding:6px; border-radius:28px; }
   .tool-card {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "icon head"
-      "icon pitch"
-      "more more";
+    --d:92px;
+    display:grid; grid-template-columns:var(--d) minmax(0,1fr); grid-template-rows:1fr auto auto 1fr; column-gap:16px; justify-items:start; align-items:center;
+    padding:15px 14px; text-align:left;
   }
-
-  .tool-card__go { display: none; }
-  .tool-card__icon { width: 46px; height: 46px; }
-  .tool-card__icon svg { width: 24px; height: 24px; }
-
-  .notice--setup .btn { margin-left: 0; }
-
-  .modal { padding: var(--s-4); }
+  .tool-card__icon { grid-row:1 / -1; margin:0; box-shadow:inset 1px 1px 0 var(--arete), inset 5px 5px 10px var(--ombre), inset -5px -5px 10px var(--lumiere); }
+  .tool-card__icon::before { inset:3.5%; background:repeating-conic-gradient(from -1deg,var(--arete) 0 2deg,transparent 2deg 30deg); -webkit-mask:radial-gradient(closest-side,transparent 91%,#000 92%); mask:radial-gradient(closest-side,transparent 91%,#000 92%); }
+  .tool-card__title, .tool-card__pitch, .tool-card__link { grid-column:2; }
+  .tool-card__title { grid-row:2; font-size:18px; }
+  .tool-card__pitch { grid-row:3; margin-top:3px; font-size:14px; }
+  .tool-card:has(.tool-card__badge) { grid-template-rows:0 auto auto auto; }
+  .tool-card:has(.tool-card__badge) .tool-card__link { grid-row:2; font-size:18px; }
+  .tool-card:has(.tool-card__badge) .tool-card__badge { grid-column:2; grid-row:4; align-self:start; margin:7px 0 0; }
+  .tool-card + .tool-card::before { display:block; left:124px; right:14px; top:-1px; bottom:auto; width:auto; height:2px; background:linear-gradient(var(--gravure) 50%,var(--lumiere) 50%); }
+  .tool-card:nth-child(n+3)::after { display:none; }
+  .modal-overlay { padding:0; place-items:end stretch; }
+  .modal { --modal-pad:18px; max-width:none; max-height:94dvh; border-radius:26px 26px 0 0; }
+  .modal__actions { padding-bottom:calc(14px + env(safe-area-inset-bottom)); }
+  .modal__actions .btn { flex:1; }
+  .sync-actions .btn { width:100%; }
 }
-
-/* ═══ MOUVEMENT RÉDUIT ═══
-   Repli, pas suppression : chaque animation a un état final explicite, pour
-   qu'aucun élément ne reste invisible ou mal placé. */
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-
-  html { scroll-behavior: auto; }
-
-  .today--turn .today__prev { animation: none; opacity: 0; }
-
-  /* Les tracés animés sont déjà complets au repos : les neutraliser suffit,
-     rien ne reste masqué ni décalé. */
-  .ti-w,
-  .ti-ok,
-  .ti-flap { stroke-dashoffset: 0; }
-
-  .brand__mark .bm-temple,
-  .brand__mark .bm-lens,
-  .brand__mark .bm-bridge,
-  .brand__mark.mark-play .bm-temple,
-  .brand__mark.mark-play .bm-lens,
-  .brand__mark.mark-play .bm-bridge,
-  .brand:hover .bm-temple,
-  .brand:hover .bm-lens,
-  .brand:hover .bm-bridge,
-  .tool-card:hover .ti-w,
-  .tool-card:focus-within .ti-w,
-  .tool-card.icon-play .ti-w,
-  .tool-card:hover .ti-nib,
-  .tool-card:focus-within .ti-nib,
-  .tool-card.icon-play .ti-nib,
-  .tool-card:hover .ti-amount,
-  .tool-card:focus-within .ti-amount,
-  .tool-card.icon-play .ti-amount,
-  .tool-card:hover .ti-ok,
-  .tool-card:focus-within .ti-ok,
-  .tool-card.icon-play .ti-ok,
-  .tool-card:hover .ti-stack,
-  .tool-card:focus-within .ti-stack,
-  .tool-card.icon-play .ti-stack,
-  .tool-card:hover .ti-flap,
-  .tool-card:focus-within .ti-flap,
-  .tool-card.icon-play .ti-flap {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    stroke-dashoffset: 0;
-  }
-
-  .tool-card:hover .tool-card__go { transform: none; }
-
-  .tool-card,
-  .tool-card__icon,
-  .tool-card__go,
-  .btn,
-  .doc,
-  .field input,
-  .field textarea { transition: none; }
+@media (max-width:360px) { .store-settings-btn svg { display:none; } .tool-card { --d:78px; column-gap:12px; } .tool-card + .tool-card::before { left:104px; } }
+@media (min-width:901px) and (max-height:700px) {
+  .main { gap:14px; padding-top:4px; padding-bottom:10px; }
+  .tool-card { --d:min(150px,14vw); padding:20px 14px; }
+  .tool-card__icon { margin-bottom:16px; }
 }
+@media (prefers-reduced-motion:reduce) {
+  .modal-overlay .modal, .modal-overlay[hidden] .modal { transform:none; transition:none; }
+  .tool-card .verre::after { animation:none !important; }
+  .tool-card:hover .verre { transform:none; }
+}
+@media (forced-colors:active) { .verre, .tool-card__icon, #tools-grid, .c-chip span { border:1px solid CanvasText; } .c-chip input:checked + span { border:3px solid Highlight; } }
+@media print { .topbar, .site-footer { display:none; } }
