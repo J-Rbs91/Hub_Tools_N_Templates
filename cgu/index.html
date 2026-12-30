@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAFBFC">
+  <meta name="theme-color" content="#e7ebf0">
   <meta name="description" content="Conditions générales d'utilisation et informations relatives aux données du hub d'outils métier.">
   <title>CGU et confidentialité · Hub Outils Internes</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <style>
     :root {
-      --bg:#f5f3ed; --ink:#252a27; --sub:#59685e;
-      --accent:#425d4f; --line:#d7dbd3; --paper:#fffefa;
+      --bg:#fff; --ink:#1d2935; --sub:#526070;
+      --accent:#0a6557; --line:#c3cbd6;
       font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
       color-scheme:light;
     }
@@ -37,8 +37,26 @@
     .foot__analytics{display:block;margin-top:4px}
     @media(max-width:540px){main{padding:34px 18px 60px}.top__inner{padding:16px 18px}section{grid-template-columns:24px minmax(0,1fr);gap:10px}}
     @media print{body{background:#fff}main{padding:10mm 0}.top,.foot{display:none}section{break-inside:avoid}}
+    /* Neumorphisme : page de lecture, texte à fleur. */
+    @media screen{
+      body{font-size:17px;line-height:1.65;background:var(--matiere)}
+      .top{border:0}
+      .top__inner{max-width:820px}
+      .brand,.eyebrow{font-size:15px;font-weight:500;letter-spacing:0;color:var(--grey)}
+      .back{min-height:48px;padding:0 18px;border-radius:14px;background:var(--matiere-haute);box-shadow:var(--relief-1);font-size:15px;font-weight:600;text-decoration:none}
+      .back:hover{box-shadow:var(--relief-survol)}
+      .back:active{background:var(--fond-creux);box-shadow:var(--creux)}
+      main{max-width:820px;padding-top:26px}
+      h1{font-weight:600}
+      .lead{font-size:18px;color:var(--ink-2)}
+      section{grid-template-columns:40px minmax(0,1fr);gap:18px;border:0;padding:16px 0}
+      .number{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px var(--gravure);font-size:15px;font-weight:600;color:var(--ink-2)}
+      h2{font-size:21px;font-weight:600;padding-top:6px;line-height:1.3}
+      .foot{border:0;font-size:15px}
+    }
+    @media screen and (max-width:540px){section{grid-template-columns:minmax(0,1fr);gap:8px}}
   </style>
-  <link rel="stylesheet" href="../assets/css/theme-bleu-gris.css">
+  <link rel="stylesheet" href="../assets/css/neumorphisme.css">
 </head>
 <body>
   <header class="top">

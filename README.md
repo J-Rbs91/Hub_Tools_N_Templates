@@ -1,5 +1,5 @@
 <div align="center">
-  <img src=".github/readme-hero.svg" alt="Répertoire professionnel. Vos outils. Optique et activité magasin." width="1000">
+  <img src=".github/readme-hero.svg" alt="Outils internes : demande et ordonnance, clôture de caisse, épaisseur des verres, lentilles souples." width="1000">
 </div>
 
 <p align="center">
@@ -65,6 +65,7 @@ Pour le détail des traitements et les règles applicables : **[CGU et confident
 ```text
 index.html                 Accueil et configuration du magasin
 assets/css/                Styles et identité visuelle commune
+assets/fonts/              Police embarquée et sa licence
 outils/                    Outils métier
   demande-ordonnance/
   cloture-caisse/
@@ -79,7 +80,7 @@ tests/                     Contrôles de comportement et de navigation
 
 **Socle :** HTML, CSS et JavaScript, sans framework, compilation ni gestionnaire de dépendances pour exécuter le site. Le stockage local utilise `localStorage`, notamment la clé commune `profil-magasin-v1`. Les pages des outils conservent leur autonomie ; certains outils disposent désormais de feuilles de style dédiées.
 
-La direction artistique en vigueur est **Répertoire professionnel**, documentée dans [l'identité UXER](.uxer/identity.md). Le rendu repose sur le fond `#FAFBFC`, l'encre `#283444`, l'accent bleu-gris `#405E70`, une hiérarchie typographique nette et des séparateurs fins. Les feuilles de style effectives du hub sont [hub.css](assets/css/hub.css), [repertoire.css](assets/css/repertoire.css), puis [theme-bleu-gris.css](assets/css/theme-bleu-gris.css).
+La direction artistique en vigueur est **neumorphique**, documentée dans [l'identité UXER](.uxer/identity.md) et [le design system](docs/uxer/design-system.md). Une seule matière claire, éclairée depuis le haut à gauche : ce qui est en relief s'actionne, ce qui est en creux se remplit ou se mesure, ce qui est plat se lit. La feuille commune est [neumorphisme.css](assets/css/neumorphisme.css), limitée à l'écran ; l'accueil ajoute [hub.css](assets/css/hub.css), et chaque outil garde sa propre disposition et sa feuille d'impression.
 
 ## 05 / Développement et déploiement
 

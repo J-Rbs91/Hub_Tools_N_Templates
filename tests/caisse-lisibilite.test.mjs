@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const html = readFileSync(join(process.cwd(), 'outils/cloture-caisse/index.html'), 'utf8');
-const start = html.indexOf('/* UXER 03 : répertoire professionnel, outils caisse. */');
+const start = html.indexOf('/* Neumorphisme : disposition de la caisse.');
 const end = html.indexOf('@media screen and (max-width:1120px)', start);
 assert.ok(start !== -1 && end > start, 'Feuille de style écran introuvable');
 const screen = html.slice(start, end);
@@ -23,7 +23,7 @@ test('champs, navigation et actions suffisamment grands', () => {
   assert.match(screen, /\.qty-input,\.amt-input,\.fond-input,\.ref-input\{\s*min-height:48px/);
   assert.match(screen, /\.cash-nav a\{[^}]*min-height:48px/);
   assert.match(screen, /\.btn-reset\{[^}]*min-height:48px/);
-  assert.match(screen, /\.btn-del\{min-height:44px/);
+  assert.match(screen, /main \.btn-del,main \.btn-undo\{min-height:44px/);
   assert.match(screen, /\.qty-input\{width:82px\}/);
   assert.match(html, /@media screen and \(max-width:640px\)/);
   assert.match(html, /\.ecart-field label\{flex:1 1 100%\}/);
@@ -41,6 +41,12 @@ test('tableaux lisibles au clavier et contenus dans leurs panneaux', () => {
   assert.match(screen, /\.history-body\{overflow-x:auto;contain:paint\}/);
 });
 
+test('montants jamais coupés : les tableaux se règlent sur leur place', () => {
+  assert.match(screen, /\.count-table-scroll\{[^}]*container-type:inline-size/);
+  assert.doesNotMatch(screen, /\.cnt-table\{[^}]*min-width/, 'une largeur minimale recoupe la colonne Total');
+  assert.match(screen, /\.er-val\{[^}]*white-space:nowrap/);
+});
+
 test('six sections et identifiants utilisés par le calcul conservés', () => {
   for (const id of ['pieces', 'billets', 'paiements', 'especes', 'ecart', 'historique']) {
     assert.equal((html.match(new RegExp('href="#' + id + '"', 'g')) || []).length, 1);
@@ -56,5 +62,5 @@ test('six sections et identifiants utilisés par le calcul conservés', () => {
   for (const key of ['cloture-caisse-v1', 'cloture-fond-v1', 'cloture-fond-cible-v1']) {
     assert.ok(html.includes(key), 'Stockage modifié : ' + key);
   }
-  assert.ok(html.includes('<link rel="stylesheet" href="../../assets/css/theme-bleu-gris.css">'));
+  assert.ok(html.includes('<link rel="stylesheet" href="../../assets/css/neumorphisme.css">'));
 });
