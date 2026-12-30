@@ -159,22 +159,22 @@ body {
 }
 
 .brand__mark {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 }
 
-/* La marque est un verre concave vu en coupe. Deux tons seulement à cette
-   taille : l'encre du corps (.mq-e) et une bande par creux (.mq-b). Elle est
-   fixe : ni tracé animé, ni survol. */
+/* La marque est la mire d'un frontofocomètre vue dans l'oculaire : un disque
+   sombre (.mq-o) et une couronne de traits clairs, tous parallèles (.mq-t).
+   Elle est fixe : ni tracé animé, ni survol. */
 .brand__mark svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.brand__mark .mq-e { fill: var(--blue-900); }
-.brand__mark .mq-b { fill: var(--sky); }
+.brand__mark .mq-o { fill: var(--blue-900); }
+.brand__mark .mq-t { fill: none; stroke: var(--blue-100); stroke-width: 7.5; stroke-linecap: round; }
 
 .brand__txt { min-width: 0; }
 

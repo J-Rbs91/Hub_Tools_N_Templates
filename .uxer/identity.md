@@ -71,48 +71,50 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 - Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` ; qualification finale : `docs/audits/ux/qualification-pr129-2026-12-29.md`.
 
 ## 10. Marque 2026-12-30
-Décision du demandeur : abandonner la paire de lunettes et le monogramme HUB, repartir d'une feuille blanche, viser une marque qui tienne à plat comme en relief (direction neumorphique annoncée).
+Décision du demandeur : abandonner la paire de lunettes et le monogramme HUB, repartir d'une feuille blanche, viser une marque qui tienne à plat comme en relief (direction neumorphique annoncée). Une première marque, le verre concave en coupe (commit HF-151), a été remplacée le même jour sur indication du demandeur : il a désigné la mire du frontofocomètre manuel, ses degrés et sa déformation par un verre torique.
 
-**Idée.** Un verre concave vu en coupe : un carré mordu en haut et en bas par deux arcs. Chaque creux porte des verres convexes de puissance croissante, en bandes de plus en plus claires. Lecture seconde : la lettre H. Concave et convexe sont à la fois le vocabulaire du métier et celui du relief, ce qui permet à la même forme d'exister à l'encre et en volume.
+**Idée.** Ce que montre l'oculaire d'un frontofocomètre manuel quand on y pose un verre torique fort : sur le disque sombre du champ, gradué en degrés, la couronne de points ne se met plus au point en points. Chaque point s'étire en un trait, tous les traits sont parallèles, la couronne s'ovalise, et le fil qu'on aligne sur eux donne l'axe. La marque fige cet instant, axe à 30 degrés.
 
-**Matière.** La coupe du verre est ce que montre le calculateur d'épaisseur ; l'échelle de bandes reprend la gradation des puissances et des indices. Rien n'est emprunté à un pictogramme de secteur.
+**Matière.** Le geste est celui de l'atelier : mesurer un verre. Les trois éléments nommés par le demandeur sont dans le dessin : la mire (couronne), les degrés (graduation du rapporteur, sens TABO), la déformation (points devenus traits, couronne ovalisée). Reconstitution de principe, pas la copie d'un appareil : le nombre de points et la gravure du réticule varient selon les marques.
 
-**Pistes écartées, sur spécimens rendus de 16 à 160 px.**
+**Pistes écartées, sur spécimens rendus de 16 à 190 px.**
 | Piste | Motif de rejet |
 |---|---|
-| Anneau de Landolt | Lu comme un C ou un bouton de veille ; symbole normalisé, donc sans auteur |
-| Mire de frontofocomètre (couronne de points étirés) | Texture sans silhouette, illisible à 16 px |
-| Cadran de Parent en tons | Lu comme un soleil levant ou un indicateur de chargement |
-| Verre double foyer | Lu comme un visage souriant |
-| Coupe exacte, arcs d'un bord à l'autre | Juste, mais lue comme un sablier ; le H disparaît |
+| Couronne de traits seule, sans disque | Juste, mais sans silhouette : un cercle pointillé à 16 px |
+| Du point au trait (allongement progressif autour de la couronne) | Lu comme un indicateur de chargement |
+| Graduation seule autour de la couronne, sans disque | Fragile, illisible sous 40 px |
+| Verre concave en coupe (HF-151) | Tenait à 16 px, mais lu d'abord comme un H ; moins propre au métier que la mire |
+| Anneau de Landolt, cadran de Parent, verre double foyer | Lus comme un C, un soleil levant, un visage souriant |
 
-**Meilleure objection au choix retenu.** « Un H dans un carré » peut sembler banal et son origine optique demande une explication. Réponse : les creux sont des arcs de verre et non des encoches droites, les bandes n'existent dans aucun H typographique, et la forme garde une silhouette pleine là où les autres pistes se défont.
+**Meilleure objection au choix retenu.** Un disque gradué peut évoquer un cadran de montre, et des traits en rond un indicateur de chargement. Réponse : les traits sont parallèles entre eux et non rayonnants, la couronne est ovale, le fil d'axe est oblique ; aucun de ces trois traits n'appartient à un cadran ni à un indicateur. Sous 64 px la graduation disparaît : c'est le disque plein qui porte alors la silhouette.
 
 **Trois dessins. Le petit se conçoit, il ne se déduit pas par réduction.**
-| Dessin | Taille | Construction | Où |
+| Dessin | Taille | Construction (boîte de 100) | Où |
 |---|---|---|---|
-| Grand | 64 px et plus | Boîte de 100, angles 7, jambages 15, flèche 30, trois bandes par creux | `assets/logo.svg`, icône d'application |
-| Moyen | 24 à 63 px | Même contour, une bande par creux | Barre du hub (tracé en ligne dans `index.html`), bannière du README |
-| Petit | moins de 24 px | Grille de 16, jambages 3, creux en demi-cercle de rayon 5, plein | `assets/favicon.svg`, `assets/favicon.ico` |
+| Grand | 64 px et plus | Disque ; graduation tous les 10 degrés, trait long tous les 30 ; fil d'axe ; douze traits de 17 sur 5,5 | `assets/logo.svg`, icône d'application |
+| Moyen | 24 à 63 px | Disque ; dix traits de 18 sur 7,5 ; ni graduation ni fil | Barre du hub (tracé en ligne dans `index.html`), bannière du README |
+| Petit | moins de 24 px | Grille de 16 ; disque ; six traits | `assets/favicon.svg`, `assets/favicon.ico` |
+
+Dans les trois, les traits suivent l'axe à 30 degrés et la couronne est écrasée à 0,8 perpendiculairement à cet axe.
 
 **Fichiers.**
 | Fichier | Rôle |
 |---|---|
 | `assets/logo.svg` | Référence en couleur, dessin grand, fond transparent |
-| `assets/favicon.svg` | Onglet ; l'encre suit le thème du navigateur |
-| `assets/favicon.ico` | Repli 16, 32 et 48 px, ton moyen lisible sur clair et sombre |
+| `assets/favicon.svg` | Onglet ; disque et traits échangent leurs tons sur thème sombre |
+| `assets/favicon.ico` | Repli 16, 32 et 48 px, disque en ton moyen, lisible sur clair et sombre |
 | `assets/apple-touch-icon.png` | Écran d'accueil, 180 px, opaque, version en relief |
 | `assets/app-icon.svg` | Source de l'icône d'application ; n'est référencée par aucune page |
 
-Chaque page porte les trois liens (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) ; `tests/identite-marque.test.mjs` le garde. Les deux fichiers matriciels sont rendus depuis les SVG avec Chromium, sans outil ajouté au dépôt : les régénérer si un SVG change.
+Chaque page porte les trois liens (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) ; `tests/identite-marque.test.mjs` le garde, ainsi que le nombre de traits de chaque dessin et leur parallélisme. Les deux fichiers matriciels sont rendus depuis les SVG avec Chromium, sans outil ajouté au dépôt : les régénérer si un SVG change.
 
-**Couleurs de la marque.** Corps `#213c49` ; bandes, du corps vers l'ouverture, `#405e70`, `#7499a6`, `#b9d0d9`. Sur fond sombre : corps `#dcebf0`, bandes dans l'ordre inverse. Repli et Safari : `#6b8f9d`. Ce sont les tons de la marque, pris dans la palette ; ils ne suivent pas un changement de jeton d'interface. Contrastes mesurés : corps sur papier 11,2:1, sur surface en relief 9,6:1, encre claire sur onglet sombre 13,2:1, ton de repli 3,5:1 sur blanc et 4,6:1 sur sombre.
+**Couleurs de la marque.** Disque `#213c49`, traits `#dcebf0`, graduation et fil `#7499a6`. La marque porte son propre fond : elle se pose telle quelle sur clair comme sur sombre, où la couronne reste lumineuse comme dans l'oculaire. Onglet sur thème sombre : disque `#dcebf0`, traits `#213c49`. Repli et Safari : disque `#6b8f9d`, traits blancs. Ce sont les tons de la marque, pris dans la palette ; ils ne suivent pas un changement de jeton d'interface. Le vert de l'éclairage des appareils n'est pas repris : l'interface n'a qu'une couleur d'accent. Contrastes mesurés : traits sur disque 9,5:1 ; disque sur papier 11,2:1 ; disque sur surface en relief 9,6:1 ; graduation sur disque 3,8:1.
 
 **En relief.** Deux écritures, selon la taille.
-- Encre posée dans un creux : une cuvette ronde creusée dans la surface (le verre vu de face) reçoit la marque à l'encre. C'est l'icône d'application, et la forme à employer sous 64 px, parce que le contraste y reste celui de l'encre.
-- Relief pur : le corps prend la couleur de la surface et sort par ses deux ombres, seules les bandes restent teintées. Réservé aux grandes tailles (96 px et plus) et à un rôle décoratif : le corps n'y atteint pas 3:1.
+- L'oculaire en creux : une cuvette creusée dans la surface reçoit le disque sombre, lui-même en creux, avec sa couronne claire. C'est l'icône d'application, et la forme à employer partout où la marque doit rester lisible, parce que le contraste y reste celui du dessin à plat.
+- Relief pur : sans disque, les traits prennent la couleur de la surface et sortent par leurs deux ombres, au fond d'une cuvette. Réservé aux grandes tailles (96 px et plus) et à un rôle décoratif : les traits n'y atteignent pas 3:1.
 La lumière vient d'en haut à gauche, comme pour le reste d'une surface en relief. Le relief ne remplace jamais le dessin petit.
 
-**Interdits.** Aucune animation, aucun contour, aucun cercle autour de la marque à plat. Pas de bande sous 24 px. Pas de rotation, d'étirement ni de recoloration hors des tons ci-dessus. Aucun retour d'une paire de lunettes, dans la marque comme en filigrane. Zone de protection : un jambage (15 % du côté) libre autour de la marque.
+**Interdits.** Aucune animation. Aucun chiffre dans la graduation. Pas de graduation ni de fil sous 64 px. Pas de rotation de la marque : l'axe reste à 30 degrés. Ni étirement, ni recoloration hors des tons ci-dessus. Aucun retour d'une paire de lunettes, dans la marque comme en filigrane. Zone de protection : 15 % du diamètre, libre autour du disque.
 
-**Limites.** Rendus vérifiés dans Chromium, de 16 à 512 px. Non vérifiés : l'onglet sous Safari, l'écran d'accueil d'un iPhone et d'un téléphone Android réels. Aucune recherche d'antériorité de marque n'a été faite. La direction neumorphique n'était pas dans le dépôt au moment de ce travail : la version en relief est éprouvée sur l'icône d'application et sur spécimen, pas dans les écrans.
+**Limites.** Rendus vérifiés dans Chromium, de 16 à 512 px. Non vérifiés : l'onglet sous Safari, l'écran d'accueil d'un iPhone et d'un téléphone Android réels. La reconstitution de l'oculaire s'appuie sur le principe optique et sur des descriptions écrites de la mire à points, pas sur l'observation d'un appareil. Aucune recherche d'antériorité de marque n'a été faite. La direction neumorphique n'était pas dans le dépôt au moment de ce travail : la version en relief est éprouvée sur l'icône d'application et sur spécimen, pas dans les écrans.

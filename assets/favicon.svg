@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <!-- Marque, dessin « petit » : calé sur une grille de 16, jambages de 3, creux en demi-cercle de rayon 5, sans bande.
-       L'encre suit le thème du navigateur ; Safari, qui ne le suit pas dans une icône d'onglet, reçoit le ton moyen de favicon.ico. -->
-  <style>.e{fill:#213c49}@media (prefers-color-scheme:dark){.e{fill:#dcebf0}}@supports (font:-apple-system-body){.e{fill:#6b8f9d!important}}</style>
-  <path class="e" d="M1 0H3A5 5 0 0 0 13 0H15Q16 0 16 1V15Q16 16 15 16H13A5 5 0 0 0 3 16H1Q0 16 0 15V1Q0 0 1 0Z"/>
+  <!-- Marque, dessin « petit » : le disque de l'oculaire et six traits parallèles, sur une grille de 16.
+       Disque et traits s'échangent leurs tons sur thème sombre ; Safari, qui ne suit pas le thème dans une
+       icône d'onglet, reçoit le ton moyen de favicon.ico. -->
+  <style>.o{fill:#213c49}.t{stroke:#dcebf0}@media (prefers-color-scheme:dark){.o{fill:#dcebf0}.t{stroke:#213c49}}@supports (font:-apple-system-body){.o{fill:#6b8f9d!important}.t{stroke:#fff!important}}</style>
+  <circle class="o" cx="8" cy="8" r="8"/>
+  <path class="t" fill="none" stroke-width="1.76" stroke-linecap="round" d="M11.42 9.08L12.81 8.28M8.09 12.12L9.48 11.32M3.98 11.44L5.36 10.64M3.19 7.72L4.58 6.92M6.52 4.68L7.91 3.88M10.64 5.36L12.02 4.56"/>
 </svg>
