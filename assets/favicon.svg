@@ -1,21 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 208 1154 738" preserveAspectRatio="none" role="img" aria-labelledby="title desc">
-  <title id="title">HUB</title>
-  <desc id="desc">Monogramme HUB néo-brutaliste bleu-gris sur fond transparent.</desc>
-  <!-- Géométrie fidèle à la version validée. Cadrage carré sans marge verticale, pour occuper presque 16 × 16 px. -->
-  <g transform="translate(-50 -15)" fill="#405e70">
-    <!-- H : masse orthogonale et traverse compacte. -->
-    <path d="M51 324 H179 V537 H282 V324 H396 V873 H282 V655 H179 V873 H51 Z"/>
-    <!-- U : contreforme transparente taillée dans le bloc central. -->
-    <path fill-rule="evenodd" d="M409 229 H812 V955 H409 Z
-      M474 322 H569 V707
-      C569 734 589 749 614 749
-      C639 749 657 734 657 707
-      V322 H752 V719
-      C752 806 690 874 611 874
-      C530 874 474 809 474 719 Z"/>
-    <!-- B : deux ouvertures carrées et encoche extérieure angulaire. -->
-    <path fill-rule="evenodd" d="M827 324 H1203 V531 L1142 594 L1203 654 V873 H827 Z
-      M957 430 H1065 V537 H957 Z
-      M957 656 H1065 V770 H957 Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Marque, dessin « petit » : calé sur une grille de 16, jambages de 3, creux en demi-cercle de rayon 5, sans bande.
+       L'encre suit le thème du navigateur ; Safari, qui ne le suit pas dans une icône d'onglet, reçoit le ton moyen de favicon.ico. -->
+  <style>.e{fill:#213c49}@media (prefers-color-scheme:dark){.e{fill:#dcebf0}}@supports (font:-apple-system-body){.e{fill:#6b8f9d!important}}</style>
+  <path class="e" d="M1 0H3A5 5 0 0 0 13 0H15Q16 0 16 1V15Q16 16 15 16H13A5 5 0 0 0 3 16H1Q0 16 0 15V1Q0 0 1 0Z"/>
 </svg>

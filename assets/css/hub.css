@@ -107,50 +107,6 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* ── FILIGRANE OPTIQUE ──
-   L'identité du métier reste posée derrière la page, mais immobile : ni
-   parallaxe au pointeur, ni respiration en boucle. Un motif statique ne coûte
-   rien à afficher, ne consomme pas de batterie et ne bouge pas derrière un
-   texte qu'on est en train de lire. */
-.optic {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 620px;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Voile bleu très léger en haut de page : donne de la profondeur sous la barre
-   sans dégradé sur les surfaces d'action. Statique. */
-.optic::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--blue-50) 0%, rgba(244,247,250,0) 100%);
-}
-
-.optic .m {
-  position: absolute;
-  width: var(--w, 180px);
-  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
-  opacity: .38;
-}
-
-/* Le motif est tracé dans la grille 24 des icônes : l'épaisseur est donc
-   exprimée dans cette grille, et remise à l'échelle du filigrane (≈ 2,5 px
-   rendus à 190 px de large). */
-.optic .m svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  fill: none;
-  stroke: var(--blue-300);
-  stroke-width: .3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* ── LIEN D'ÉVITEMENT ──
    Première cible au clavier : saute la barre pour atteindre les outils. */
 .skip-link {
@@ -192,8 +148,8 @@ body {
   gap: var(--s-4);
 }
 
-/* Marque : la pastille est le seul élément décoratif conservé de l'ancienne
-   version — c'est le détail récurrent qui porte l'identité. */
+/* Marque : seul élément graphique de la barre, c'est le détail récurrent qui
+   porte l'identité. */
 .brand {
   display: flex;
   align-items: center;
@@ -203,59 +159,22 @@ body {
 }
 
 .brand__mark {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255,255,255,.16);
-  border: 1px solid rgba(255,255,255,.28);
 }
 
+/* La marque est un verre concave vu en coupe. Deux tons seulement à cette
+   taille : l'encre du corps (.mq-e) et une bande par creux (.mq-b). Elle est
+   fixe : ni tracé animé, ni survol. */
 .brand__mark svg {
-  width: 22px;
-  height: 22px;
+  width: 100%;
+  height: 100%;
   display: block;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-/* ── MARQUE ANIMÉE : « la mise au point » ──
-   Les branches, puis les verres, puis le pont : la paire se dessine en 0,8 s.
-   Jouée une fois par session au chargement (classe posée par le JS), rejouée
-   au survol de la marque sur un appareil qui a un pointeur.
-
-   Règle tenue ici : l'état AU REPOS est le tracé complet (dashoffset 0).
-   L'animation part de 100 et revient à 0 ; si elle ne se joue jamais — mouvement
-   réduit, JS coupé, session déjà vue — la marque reste entière. Une animation
-   d'apparition dont l'état final dépend du déclenchement finit par masquer
-   l'élément qu'elle était censée révéler. */
-.brand__mark svg circle,
-.brand__mark svg path { stroke-dasharray: 100; stroke-dashoffset: 0; }
-
-.brand__mark.mark-play .bm-temple,
-.brand:hover .bm-temple { animation: mark-draw .34s ease-out both; }
-
-.brand__mark.mark-play .bm-temple--r,
-.brand:hover .bm-temple--r { animation-delay: .06s; }
-
-.brand__mark.mark-play .bm-lens,
-.brand:hover .bm-lens { animation: mark-draw .42s .16s cubic-bezier(.4,0,.2,1) both; }
-
-.brand__mark.mark-play .bm-lens--r,
-.brand:hover .bm-lens--r { animation-delay: .27s; }
-
-.brand__mark.mark-play .bm-bridge,
-.brand:hover .bm-bridge { animation: mark-draw .22s .5s ease-out both; }
-
-@keyframes mark-draw {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
-}
+.brand__mark .mq-e { fill: var(--blue-900); }
+.brand__mark .mq-b { fill: var(--sky); }
 
 .brand__txt { min-width: 0; }
 
@@ -1248,11 +1167,6 @@ body {
    grille passe en colonne unique, et le bloc d'accueil se compacte pour que la
    première carte reste atteignable sans défiler longuement. */
 @media (max-width: 720px) {
-  /* Le filigrane est calé en unités de fenêtre : sur un écran étroit, les
-     motifs se retrouvent entre les cartes au lieu de rester en fond. On garde
-     le voile bleu, on retire les motifs. */
-  .optic .m { display: none; }
-
   .sec__title { scroll-margin-top: 60px; }
 
   .topbar__inner { padding: 10px var(--s-4); gap: var(--s-2); }
@@ -1302,15 +1216,6 @@ body {
   .ti-ok,
   .ti-flap { stroke-dashoffset: 0; }
 
-  .brand__mark .bm-temple,
-  .brand__mark .bm-lens,
-  .brand__mark .bm-bridge,
-  .brand__mark.mark-play .bm-temple,
-  .brand__mark.mark-play .bm-lens,
-  .brand__mark.mark-play .bm-bridge,
-  .brand:hover .bm-temple,
-  .brand:hover .bm-lens,
-  .brand:hover .bm-bridge,
   .tool-card:hover .ti-w,
   .tool-card:focus-within .ti-w,
   .tool-card.icon-play .ti-w,

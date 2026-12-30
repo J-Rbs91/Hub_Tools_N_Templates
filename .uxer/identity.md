@@ -69,3 +69,50 @@ Le choix a été validé par le demandeur après comparaison des trois pistes.
 - Éléments fixes ou collants : la page leur réserve leur place au défilement, pour qu'un champ atteint au clavier ne soit jamais masqué. Les liens portés par le bandeau collant lui-même sont exemptés de cette réserve : y tabuler ne déplace pas la page.
 - Temps : une saisie en cours survit au rechargement et au changement de date ; l'écran dit quel jour elle a commencé et à quelle date elle sera enregistrée. Un message d'état disparaît dès qu'il n'est plus vrai.
 - Constats, mesures et contre-audit : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` ; qualification finale : `docs/audits/ux/qualification-pr129-2026-12-29.md`.
+
+## 10. Marque 2026-12-30
+Décision du demandeur : abandonner la paire de lunettes et le monogramme HUB, repartir d'une feuille blanche, viser une marque qui tienne à plat comme en relief (direction neumorphique annoncée).
+
+**Idée.** Un verre concave vu en coupe : un carré mordu en haut et en bas par deux arcs. Chaque creux porte des verres convexes de puissance croissante, en bandes de plus en plus claires. Lecture seconde : la lettre H. Concave et convexe sont à la fois le vocabulaire du métier et celui du relief, ce qui permet à la même forme d'exister à l'encre et en volume.
+
+**Matière.** La coupe du verre est ce que montre le calculateur d'épaisseur ; l'échelle de bandes reprend la gradation des puissances et des indices. Rien n'est emprunté à un pictogramme de secteur.
+
+**Pistes écartées, sur spécimens rendus de 16 à 160 px.**
+| Piste | Motif de rejet |
+|---|---|
+| Anneau de Landolt | Lu comme un C ou un bouton de veille ; symbole normalisé, donc sans auteur |
+| Mire de frontofocomètre (couronne de points étirés) | Texture sans silhouette, illisible à 16 px |
+| Cadran de Parent en tons | Lu comme un soleil levant ou un indicateur de chargement |
+| Verre double foyer | Lu comme un visage souriant |
+| Coupe exacte, arcs d'un bord à l'autre | Juste, mais lue comme un sablier ; le H disparaît |
+
+**Meilleure objection au choix retenu.** « Un H dans un carré » peut sembler banal et son origine optique demande une explication. Réponse : les creux sont des arcs de verre et non des encoches droites, les bandes n'existent dans aucun H typographique, et la forme garde une silhouette pleine là où les autres pistes se défont.
+
+**Trois dessins. Le petit se conçoit, il ne se déduit pas par réduction.**
+| Dessin | Taille | Construction | Où |
+|---|---|---|---|
+| Grand | 64 px et plus | Boîte de 100, angles 7, jambages 15, flèche 30, trois bandes par creux | `assets/logo.svg`, icône d'application |
+| Moyen | 24 à 63 px | Même contour, une bande par creux | Barre du hub (tracé en ligne dans `index.html`), bannière du README |
+| Petit | moins de 24 px | Grille de 16, jambages 3, creux en demi-cercle de rayon 5, plein | `assets/favicon.svg`, `assets/favicon.ico` |
+
+**Fichiers.**
+| Fichier | Rôle |
+|---|---|
+| `assets/logo.svg` | Référence en couleur, dessin grand, fond transparent |
+| `assets/favicon.svg` | Onglet ; l'encre suit le thème du navigateur |
+| `assets/favicon.ico` | Repli 16, 32 et 48 px, ton moyen lisible sur clair et sombre |
+| `assets/apple-touch-icon.png` | Écran d'accueil, 180 px, opaque, version en relief |
+| `assets/app-icon.svg` | Source de l'icône d'application ; n'est référencée par aucune page |
+
+Chaque page porte les trois liens (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) ; `tests/identite-marque.test.mjs` le garde. Les deux fichiers matriciels sont rendus depuis les SVG avec Chromium, sans outil ajouté au dépôt : les régénérer si un SVG change.
+
+**Couleurs de la marque.** Corps `#213c49` ; bandes, du corps vers l'ouverture, `#405e70`, `#7499a6`, `#b9d0d9`. Sur fond sombre : corps `#dcebf0`, bandes dans l'ordre inverse. Repli et Safari : `#6b8f9d`. Ce sont les tons de la marque, pris dans la palette ; ils ne suivent pas un changement de jeton d'interface. Contrastes mesurés : corps sur papier 11,2:1, sur surface en relief 9,6:1, encre claire sur onglet sombre 13,2:1, ton de repli 3,5:1 sur blanc et 4,6:1 sur sombre.
+
+**En relief.** Deux écritures, selon la taille.
+- Encre posée dans un creux : une cuvette ronde creusée dans la surface (le verre vu de face) reçoit la marque à l'encre. C'est l'icône d'application, et la forme à employer sous 64 px, parce que le contraste y reste celui de l'encre.
+- Relief pur : le corps prend la couleur de la surface et sort par ses deux ombres, seules les bandes restent teintées. Réservé aux grandes tailles (96 px et plus) et à un rôle décoratif : le corps n'y atteint pas 3:1.
+La lumière vient d'en haut à gauche, comme pour le reste d'une surface en relief. Le relief ne remplace jamais le dessin petit.
+
+**Interdits.** Aucune animation, aucun contour, aucun cercle autour de la marque à plat. Pas de bande sous 24 px. Pas de rotation, d'étirement ni de recoloration hors des tons ci-dessus. Aucun retour d'une paire de lunettes, dans la marque comme en filigrane. Zone de protection : un jambage (15 % du côté) libre autour de la marque.
+
+**Limites.** Rendus vérifiés dans Chromium, de 16 à 512 px. Non vérifiés : l'onglet sous Safari, l'écran d'accueil d'un iPhone et d'un téléphone Android réels. Aucune recherche d'antériorité de marque n'a été faite. La direction neumorphique n'était pas dans le dépôt au moment de ce travail : la version en relief est éprouvée sur l'icône d'application et sur spécimen, pas dans les écrans.
