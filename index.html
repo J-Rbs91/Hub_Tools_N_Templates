@@ -52,13 +52,15 @@
     <div class="topbar__inner">
       <div class="brand">
         <!-- Marque : la mire d'un frontofocomètre vue dans l'oculaire, verre torique
-             en place. Dessin « moyen », dix traits ; le dessin « grand » est
-             assets/logo.svg, le « petit » est la favicon. Fixe : aucune animation.
-             Règles dans .uxer/identity.md, section 10. -->
+             en place. Dessin « moyen », huit points ; chaque point est flouté le
+             long de l'axe (30 degrés) et reste net en travers. Le dessin « grand »
+             est assets/logo.svg, le « petit » est la favicon. Fixe : aucune
+             animation. Règles dans .uxer/identity.md, section 10. -->
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 100 100" focusable="false">
+            <defs><filter id="mq-flou" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5 0.5"/><feComponentTransfer><feFuncA type="linear" slope="4"/></feComponentTransfer></filter></defs>
             <circle class="mq-o" cx="50" cy="50" r="50"/>
-            <path class="mq-t" d="M71.76 58.03L80.85 52.78M60.1 71.73L69.2 66.48M42.86 78.13L51.95 72.88M26.6 74.78L35.69 69.53M17.55 62.98L26.64 57.73M19.15 47.22L28.24 41.97M30.8 33.52L39.9 28.27M48.05 27.13L57.14 21.88M64.31 30.47L73.4 25.22M73.36 42.27L82.45 37.02"/>
+            <g class="mq-t" transform="rotate(-30 50 50)" filter="url(#mq-flou)"><circle cx="79.74" cy="46.87" r="4.8"/><circle cx="73.8" cy="64.61" r="4.8"/><circle cx="53.92" cy="73.79" r="4.8"/><circle cx="31.74" cy="69.04" r="4.8"/><circle cx="20.26" cy="53.13" r="4.8"/><circle cx="26.2" cy="35.39" r="4.8"/><circle cx="46.08" cy="26.21" r="4.8"/><circle cx="68.26" cy="30.96" r="4.8"/></g>
           </svg>
         </span>
         <span class="brand__txt">

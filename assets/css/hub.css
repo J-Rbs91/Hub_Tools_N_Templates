@@ -165,8 +165,8 @@ body {
 }
 
 /* La marque est la mire d'un frontofocomètre vue dans l'oculaire : un disque
-   sombre (.mq-o) et une couronne de traits clairs, tous parallèles (.mq-t).
-   Elle est fixe : ni tracé animé, ni survol. */
+   sombre (.mq-o) et une couronne de points clairs (.mq-t), étalés le long de
+   l'axe par le filtre du tracé. Elle est fixe : ni tracé animé, ni survol. */
 .brand__mark svg {
   width: 100%;
   height: 100%;
@@ -174,7 +174,7 @@ body {
 }
 
 .brand__mark .mq-o { fill: var(--blue-900); }
-.brand__mark .mq-t { fill: none; stroke: var(--blue-100); stroke-width: 7.5; stroke-linecap: round; }
+.brand__mark .mq-t { fill: var(--blue-100); }
 
 .brand__txt { min-width: 0; }
 
