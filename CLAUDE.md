@@ -57,6 +57,7 @@ never extend this exception to patient or tool data.
 - Titre et fonction courte par outil, pas de détails expansibles ni d'animation sur l'accueil (`hub.css` n'en déclare aucune, gardé par test) ; aucun texte de confidentialité dans les cartes.
 - Un `display` posé sur un élément que le script masque par `hidden` doit s'accompagner de sa règle `[hidden]` : `#frame-options` l'a rappelé.
 - 14 px minimum pour lire, 16 px dans les champs, cibles de 44 px, jetons `--dur-1/--dur-2/--ease-out`. Contrats gardés par `tests/neumorphisme.test.mjs` et `tests/finition-uxer.test.mjs`.
+- **Marque 2026-12-30 :** la mire d'un frontofocomètre manuel vue dans l'oculaire, verre torique en place (disque d'encre, couronne de points vert pâle floutés le long de l'axe à 30 degrés et nets en travers : le trait n'est jamais dessiné, c'est le flou qui le fait), en trois dessins : grand avec degrés et fil d'axe (`assets/logo.svg`), moyen en ligne dans la barre du hub, petit (`assets/favicon.svg` et `assets/favicon.ico`) ; icône d'écran d'accueil en relief `assets/apple-touch-icon.png`, rendue depuis `assets/app-icon.svg`. Marque fixe, à plat dans la barre, sans animation ; son flou est le dessin, pas un volume, et aucun autre élément ne le reprend. La paire de lunettes et le monogramme HUB sont abandonnés et ne reviennent pas. Règles, couleurs et limites : `.uxer/identity.md`, section 10 ; `tests/identite-marque.test.mjs` garde les fichiers, leurs liens, le nombre de points et la direction du flou.
 - **Seconde passe et qualification 2026-12 :** le résultat métier reste à l'écran pendant la saisie (épaisseur : panneau épinglé à partir de 1121 x 520, vue 3D et tableau côte à côte sous 760 px de haut, lecture en direct ailleurs ; `--panneau-h`, `--panneau-reste` et `--derniere-h` sont mesurées par script, affichage seul). En échelle 1:1 la vue garde 420 px de haut : la perspective de ce mode est calée sur cette hauteur. Les deux colonnes imprimées de l'épaisseur ne valent que pour une feuille large (`@media print and (min-width:861px)`) ; toute règle d'impression se compare à `main`, pas à la branche. Une suppression se rattrape sur place (ligne supprimée et « Rétablir »). La saisie de caisse en cours vit dans `sessionStorage` (`cloture-saisie-v1`) et survit au changement de date, qui est annoncé. Tout élément fixe ou collant réserve sa place par `scroll-padding` ; les liens du bandeau collant en sont exemptés par `scroll-margin`. Constats et limites : `docs/audits/ux/seconde-passe-ux-2026-12-29.md` et `docs/audits/ux/qualification-pr129-2026-12-29.md`.
 
 ## Architecture
@@ -125,6 +126,9 @@ subpath (e.g. `/<repo-name>/`). Every tool includes a `← Outils` link pointing
    a lens icon, an `<h2>` holding the `.tool-card__link`, and a short `.tool-card__pitch`. The grid
    is laid out for four lenses: check it at 1440, 900 and 390 px.
 3. Link `assets/css/neumorphisme.css` after the inline `<style>` and reuse its tokens and components.
+   Copy the three icon links from an existing tool into `<head>` (`favicon.ico` with
+   `sizes="32x32"`, `favicon.svg`, `apple-touch-icon.png`, all relative to `../../assets/`),
+   and add the page to the list in `tests/identite-marque.test.mjs`.
 4. Add the `← Outils` link (`class="back-link"`) to `../../` at the top left, and the `.rack` nav; add the
    new tool to the rack of **every** other tool, and to the list in `tests/neumorphisme.test.mjs`.
 5. Keep all data client-side (see privacy constraint above).

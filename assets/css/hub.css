@@ -19,7 +19,10 @@ body {
 .topbar__inner { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:22px; padding-bottom:10px; }
 .brand { display:flex; align-items:center; gap:14px; min-width:0; }
 .brand__mark { flex:none; display:grid; place-items:center; width:32px; height:44px; }
-.brand__mark svg { width:30px; height:30px; fill:none; stroke:var(--mire); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+/* La marque : l'oculaire (disque d'encre) et sa couronne de points, étalés le long de l'axe par le filtre du tracé. Fixe. */
+.brand__mark svg { display:block; width:30px; height:30px; }
+.brand__mark .mq-o { fill:var(--ink); }
+.brand__mark .mq-t { fill:var(--mire-pale); }
 .brand__txt { min-width:0; display:flex; flex-direction:column; }
 .brand__name { font-size:16px; font-weight:600; letter-spacing:-.01em; line-height:1.3; }
 .brand__meta { color:var(--grey); font-size:14px; }

@@ -80,3 +80,53 @@ Retirés à la seconde passe : plateaux de module, rails creux, voyants lumineux
 
 ## 9. Historique
 Constats antérieurs toujours valables : `docs/audits/ux/excellence-ux-2026-12-29.md`, `docs/audits/ux/seconde-passe-ux-2026-12-29.md`, `docs/audits/ux/qualification-pr129-2026-12-29.md`, `docs/audits/ux/refonte-neumorphisme-2026-12-30.md`.
+
+## 10. Marque 2026-12-30
+Décision du demandeur : abandonner la paire de lunettes et le monogramme HUB, repartir d'une feuille blanche, viser une marque qui tienne à plat comme en relief, dans la direction neumorphique. Une première marque, le verre concave en coupe (commit HF-151), a été remplacée le même jour sur indication du demandeur : il a désigné la mire du frontofocomètre manuel, ses degrés et sa déformation par un verre torique.
+
+**Idée.** Ce que montre l'oculaire d'un frontofocomètre manuel quand on y pose un verre torique fort : sur le disque sombre du champ, gradué en degrés, la couronne de points ne se met plus au point en points. Chaque point s'étire en un trait, tous les traits sont parallèles, la couronne s'ovalise, et le fil qu'on aligne sur eux donne l'axe. La marque fige cet instant, axe à 30 degrés.
+
+**Le flou fait le trait.** Aucun trait n'est dessiné. Chaque élément est un point rond, flouté dans une seule direction, celle de l'axe, et laissé net en travers : c'est ce que fait le verre torique au point de la mire. Le bout des traits s'éteint au lieu de s'arrêter, et les traits voisins se fondent là où ils se suivent. Retirer le filtre redonne la couronne de points d'un verre sphérique. Une première version à traits pleins (HF-152) a été jugée par le demandeur trop nette pour rendre cet effet.
+
+**Matière.** Le geste est celui de l'atelier : mesurer un verre. Les trois éléments nommés par le demandeur sont dans le dessin : la mire (couronne), les degrés (graduation du rapporteur, sens TABO), la déformation (points devenus traits, couronne ovalisée). Reconstitution de principe, pas la copie d'un appareil : le nombre de points et la gravure du réticule varient selon les marques.
+
+**Pistes écartées, sur spécimens rendus de 16 à 190 px.**
+| Piste | Motif de rejet |
+|---|---|
+| Couronne de traits seule, sans disque | Juste, mais sans silhouette : un cercle pointillé à 16 px |
+| Du point au trait (allongement progressif autour de la couronne) | Lu comme un indicateur de chargement |
+| Graduation seule autour de la couronne, sans disque | Fragile, illisible sous 40 px |
+| Verre concave en coupe (HF-151) | Tenait à 16 px, mais lu d'abord comme un H ; moins propre au métier que la mire |
+| Anneau de Landolt, cadran de Parent, verre double foyer | Lus comme un C, un soleil levant, un visage souriant |
+
+**Meilleure objection au choix retenu.** Un disque gradué peut évoquer un cadran de montre, et des traits en rond un indicateur de chargement. Réponse : les traits sont parallèles entre eux et non rayonnants, la couronne est ovale, le fil d'axe est oblique ; aucun de ces trois traits n'appartient à un cadran ni à un indicateur. Sous 64 px la graduation disparaît : c'est le disque plein qui porte alors la silhouette.
+
+**Trois dessins. Le petit se conçoit, il ne se déduit pas par réduction.**
+| Dessin | Taille | Construction (boîte de 100) | Où |
+|---|---|---|---|
+| Grand | 64 px et plus | Disque ; graduation tous les 10 degrés, trait long tous les 30 ; fil d'axe ; douze points de rayon 3,1, flou 5,2 le long de l'axe et 0,35 en travers | `assets/logo.svg`, icône d'application |
+| Moyen | 24 à 63 px | Disque ; huit points de rayon 4,8, flou 5 et 0,5 ; ni graduation ni fil | Barre du hub (tracé en ligne dans `index.html`) |
+| Petit | moins de 24 px | Disque ; six points de rayon 5,6, flou 4,6 et 0,6 | `assets/favicon.svg`, `assets/favicon.ico` |
+
+Dans les trois, le flou suit l'axe à 30 degrés et la couronne est écrasée à 0,8 perpendiculairement à cet axe. Le flou est un filtre SVG à deux écarts (`feGaussianBlur`), suivi d'un renfort de l'opacité qui garde le cœur du trait plein.
+
+**Fichiers.**
+| Fichier | Rôle |
+|---|---|
+| `assets/logo.svg` | Référence en couleur, dessin grand, fond transparent |
+| `assets/favicon.svg` | Onglet ; disque et traits échangent leurs tons sur thème sombre |
+| `assets/favicon.ico` | Repli 16, 32 et 48 px, disque en ton moyen, lisible sur clair et sombre |
+| `assets/apple-touch-icon.png` | Écran d'accueil, 180 px, opaque, marque en relief sur la matière |
+| `assets/app-icon.svg` | Source de l'icône d'application ; n'est référencée par aucune page |
+
+Chaque page porte les trois liens (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`) ; `tests/identite-marque.test.mjs` le garde, ainsi que le nombre de points de chaque dessin et le caractère directionnel du flou. Les deux fichiers matriciels sont rendus depuis les SVG avec Chromium, sans outil ajouté au dépôt : les régénérer si un SVG change.
+
+**Couleurs de la marque.** Celles de l'interface neumorphique : disque encre `#1d2935` (`--ink`), points vert de mire pâle `#d3e6e1` (`--mire-pale`), graduation et fil `#4b8f84`. C'est l'oculaire : un champ sombre, une mire verte. La marque porte son propre fond et se pose telle quelle sur la matière. Dans la barre du hub, le disque et les points lisent les jetons ; dans les fichiers, les valeurs sont écrites. Onglet sur thème sombre : disque `#d3e6e1`, points `#1d2935`. Repli et Safari : disque `#4b8f84`, points blancs. Le vert plein `--mire` n'est pas employé en aplat : il reste réservé à ce qui engage. Contrastes mesurés : cœur des traits sur disque 11,4:1 (les bouts s'éteignent par nature) ; disque sur matière 12,4:1 ; graduation sur disque 3,9:1.
+
+**Place dans la grammaire neumorphique.** La marque est à plat dans la barre du hub (L0) : elle se lit, elle ne s'actionne pas, elle ne porte donc ni paire de traits ni ombre. Son flou n'est pas un volume ni une lueur : c'est le dessin lui-même, l'image vue dans l'oculaire. La règle « le volume ne repose jamais sur le flou » et l'interdit de lueur portent sur les surfaces et les contrôles ; ils restent entiers. Aucun autre élément de l'interface ne reprend ce flou.
+
+**En relief.** Une seule écriture, celle du verre d'essai : le disque posé sur la matière `#e8ebef`, avec son trait de lumière, son trait d'ombre et une ombre portée ample, lumière en haut à gauche. C'est l'icône d'application. Dans un écran, cette écriture compterait pour le relief ample (L5) : elle n'y est pas employée, l'accueil ayant déjà ses verres. Le relief ne remplace jamais le dessin petit.
+
+**Interdits.** Aucune animation. Aucun trait à bords nets à la place du point flouté, aucun flou égal dans les deux directions. Aucun chiffre dans la graduation. Pas de graduation ni de fil sous 64 px. Pas de rotation de la marque : l'axe reste à 30 degrés. Ni étirement, ni recoloration hors des tons ci-dessus. Aucun retour d'une paire de lunettes, dans la marque comme en filigrane. Zone de protection : 15 % du diamètre, libre autour du disque.
+
+**Limites.** Rendus vérifiés dans Chromium, de 16 à 512 px. Non vérifiés : l'onglet sous Safari, l'écran d'accueil d'un iPhone et d'un téléphone Android réels. La reconstitution de l'oculaire s'appuie sur le principe optique (tache elliptique calculée d'après l'écart du tambour à chaque méridien) et sur des descriptions écrites de la mire à points, pas sur l'observation d'un appareil. Le rendu du filtre dans une icône d'onglet n'est vérifié que sous Chromium. Aucune recherche d'antériorité de marque n'a été faite. La marque a été dessinée avant l'arrivée de la direction neumorphique, puis recolorée dans ses jetons à la fusion (HF-154) ; la barre du hub est vérifiée dans cette direction, à 1440 et 390 px.
