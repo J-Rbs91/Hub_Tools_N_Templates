@@ -21,6 +21,12 @@ test('une identité dédiée remplace les styles historiques en cascade', () => 
   assert.match(css, /\.onglets button\[aria-selected="true"\]/);
 });
 
+test('accès direct sans code, même à la première visite', () => {
+  assert.doesNotMatch(html, /lentilles-acces|verrou|type="password"/i);
+  assert.doesNotMatch(css, /deverrouille|#verrou|#outil\s*\{\s*display:\s*none/i);
+  assert.match(html, /<section[^>]*id="bloc-a"(?![^>]*\bhidden\b)[^>]*>/);
+});
+
 test('trois modules et commandes métier toujours présents', () => {
   for (const [tab, panel] of [['ong-a', 'bloc-a'], ['ong-b', 'bloc-b'], ['ong-c', 'bloc-c']]) {
     assert.match(html, new RegExp('id="' + tab + '"[^>]*aria-controls="' + panel + '"'));
@@ -29,7 +35,7 @@ test('trois modules et commandes métier toujours présents', () => {
   for (const id of ['a-calculer', 'b-calculer', 'c-chercher', 'a-suite', 'b-suite', 'c-suite',
     'a-od-out', 'a-og-out', 'b-od-out', 'b-og-out', 'c-od-out', 'c-og-out',
     'b-od-rot-sens', 'b-og-rot-sens', 'b-od-rot-stable', 'b-og-rot-stable',
-    'verrou-form', 'verrou-code', 'reverrouiller', 'c-provenance', 'c-vider']) {
+    'c-provenance', 'c-vider']) {
     assert.ok(ids().includes(id), 'Identifiant métier absent : ' + id);
   }
 });
@@ -101,7 +107,6 @@ test('statuts, avertissements, mobile et mouvement réduit préservés', () => {
   assert.match(css, /@media \(max-width: 900px\)/);
   assert.match(css, /@media \(max-width: 600px\)/);
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /html\.deverrouille #outil\s*\{\s*display:\s*block/);
   assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 });
 

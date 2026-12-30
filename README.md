@@ -25,10 +25,10 @@ Un répertoire d'outils pour le travail quotidien en magasin d'optique : courrie
 | **01** | **[Demande / Ordonnance](outils/demande-ordonnance/)** | Courriers destinés aux médecins, export PDF et copie pour Gmail. | Ouvert |
 | **02** | **[Clôture de caisse](outils/cloture-caisse/)** | Comptage, comparaison avec le logiciel métier, fond de caisse et historique local. | Ouvert |
 | **03** | **[Épaisseur des verres](outils/epaisseur-verres/)** | Calcul OD/OG, choix de formes et visualisation 3D. | Ouvert |
-| **04** | **[Lentilles souples](outils/lentilles-souples/)** | Conversion lunettes/lentilles, surréfraction et recherche catalogue. | Par code, en mise au point |
+| **04** | **[Lentilles souples](outils/lentilles-souples/)** | Conversion lunettes/lentilles, surréfraction et recherche catalogue. | Ouvert, en mise au point |
 | **05** | **Campagne e-mail** | Préparation et suivi de communications clients. | Bientôt |
 
-Les trois premiers outils sont directement accessibles depuis l'accueil. **Lentilles souples** affiche un écran d'accès par code : l'outil est encore en cours de mise au point. **Campagne e-mail** reste volontairement fermé depuis le hub, le temps d'encadrer son utilisation et les exigences applicables aux communications commerciales.
+Les quatre premiers outils sont directement accessibles depuis l'accueil. **Lentilles souples** reste en cours de mise au point. **Campagne e-mail** reste volontairement fermé depuis le hub, le temps d'encadrer son utilisation et les exigences applicables aux communications commerciales.
 
 Les calculs optiques sont des **aides à la décision professionnelle**. Ils ne remplacent ni les vérifications de l'opticien ni une prescription.
 
