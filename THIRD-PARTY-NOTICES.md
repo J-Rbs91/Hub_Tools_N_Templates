@@ -45,6 +45,20 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ---
 
+## Instrument Sans
+
+    Licence :         SIL Open Font License 1.1
+    Source :          https://github.com/Instrument/instrument-sans, paquet @fontsource-variable/instrument-sans
+    Vérifiée le :     2026-12-30 (fichier LICENSE du paquet)
+    Chemin d'entrée : assets/fonts/instrument-sans-latin.woff2
+    Portée :          police variable, sous-ensemble latin, graisses 400 à 700, fichier non modifié
+    Mention requise : oui, texte complet dans assets/fonts/OFL-instrument-sans.txt
+
+Copyright 2022 The Instrument Sans Project Authors. La police est servie par le site lui-même,
+à l'écran seulement ; aucune requête ne part vers un service de polices.
+
+---
+
 ## Données de tracés OMA (références de test)
 
     Source :          https://github.com/eeng/lens_protocol/tree/master/examples/oma

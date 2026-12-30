@@ -1,27 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <!-- Source de apple-touch-icon.png : la marque en relief. Une cuvette creusée dans la surface reçoit
-       l'oculaire, lui-même en creux. Fond plein et opaque : le système arrondit lui-même. -->
+  <!-- Source de apple-touch-icon.png : la marque posée sur la matière, en relief ample, comme un verre
+       d'essai de l'accueil. Lumière en haut à gauche, trait de lumière et trait d'ombre, puis l'ombre portée.
+       Fond plein et opaque : le système arrondit lui-même. -->
   <defs>
-    <filter id="creux" x="-20%" y="-20%" width="140%" height="140%">
-      <feOffset in="SourceAlpha" dx="12" dy="12"/><feGaussianBlur stdDeviation="12" result="o1"/>
-      <feComposite in="SourceAlpha" in2="o1" operator="out" result="m1"/><feFlood flood-color="#9fb1bc" result="c1"/><feComposite in="c1" in2="m1" operator="in" result="ombre"/>
-      <feOffset in="SourceAlpha" dx="-12" dy="-12"/><feGaussianBlur stdDeviation="12" result="o2"/>
-      <feComposite in="SourceAlpha" in2="o2" operator="out" result="m2"/><feFlood flood-color="#fff" result="c2"/><feComposite in="c2" in2="m2" operator="in" result="lueur"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ombre"/><feMergeNode in="lueur"/></feMerge>
-    </filter>
-    <filter id="verre" x="-10%" y="-10%" width="120%" height="120%">
-      <feOffset in="SourceAlpha" dx="3" dy="3"/><feGaussianBlur stdDeviation="3" result="o"/>
-      <feComposite in="SourceAlpha" in2="o" operator="out" result="m"/><feFlood flood-color="#0c1a21" result="c"/><feComposite in="c" in2="m" operator="in" result="ombre"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ombre"/></feMerge>
+    <filter id="relief" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="-14" dy="-14" stdDeviation="16" flood-color="#fff" result="lumiere"/>
+      <feDropShadow in="SourceGraphic" dx="22" dy="28" stdDeviation="26" flood-color="#768498" flood-opacity=".5" result="ombre"/>
+      <feMerge><feMergeNode in="lumiere"/><feMergeNode in="ombre"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <filter id="flou" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.2 0.35"/><feComponentTransfer><feFuncA type="linear" slope="3.4"/></feComponentTransfer></filter>
   </defs>
-  <rect width="512" height="512" fill="#e4ebef"/>
-  <circle cx="256" cy="256" r="212" fill="#e4ebef" filter="url(#creux)"/>
-  <g transform="translate(88 88) scale(3.36)">
-    <circle cx="50" cy="50" r="50" fill="#213c49" filter="url(#verre)"/>
-    <path fill="none" stroke="#7499a6" stroke-width="1.4" stroke-linecap="round" d="M89 50L96 50M91.85 42.62L95.3 42.01M89.94 35.46L93.23 34.27M83.77 30.5L89.84 27M82.56 22.68L85.24 20.43M77.32 17.44L79.57 14.76M69.5 16.23L73 10.16M64.54 10.06L65.73 6.77M57.38 8.15L57.99 4.7M50 11L50 4M42.62 8.15L42.01 4.7M35.46 10.06L34.27 6.77M30.5 16.23L27 10.16M22.68 17.44L20.43 14.76M17.44 22.68L14.76 20.43M16.23 30.5L10.16 27M10.06 35.46L6.77 34.27M8.15 42.62L4.7 42.01M11 50L4 50M8.15 57.38L4.7 57.99M10.06 64.54L6.77 65.73M16.23 69.5L10.16 73M17.44 77.32L14.76 79.57M22.68 82.56L20.43 85.24M30.5 83.77L27 89.84M35.46 89.94L34.27 93.23M42.62 91.85L42.01 95.3M50 89L50 96M57.38 91.85L57.99 95.3M64.54 89.94L65.73 93.23M69.5 83.77L73 89.84M77.32 82.56L79.57 85.24M82.56 77.32L85.24 79.57M83.77 69.5L89.84 73M89.94 64.54L93.23 65.73M91.85 57.38L95.3 57.99"/>
-    <path fill="none" stroke="#7499a6" stroke-width="1" d="M10.16 73L89.84 27"/>
-    <g transform="rotate(-30 50 50)" filter="url(#flou)" fill="#dcebf0"><circle cx="73.38" cy="39.2" r="3.1"/><circle cx="77" cy="50" r="3.1"/><circle cx="73.38" cy="60.8" r="3.1"/><circle cx="63.5" cy="68.71" r="3.1"/><circle cx="50" cy="71.6" r="3.1"/><circle cx="36.5" cy="68.71" r="3.1"/><circle cx="26.62" cy="60.8" r="3.1"/><circle cx="23" cy="50" r="3.1"/><circle cx="26.62" cy="39.2" r="3.1"/><circle cx="36.5" cy="31.29" r="3.1"/><circle cx="50" cy="28.4" r="3.1"/><circle cx="63.5" cy="31.29" r="3.1"/></g>
+  <rect width="512" height="512" fill="#e8ebef"/>
+  <circle cx="254" cy="254" r="176" fill="#fff"/>
+  <circle cx="258" cy="258" r="176" fill="#6e7a89"/>
+  <g transform="translate(80 80) scale(3.52)">
+    <circle cx="50" cy="50" r="50" fill="#1d2935" filter="url(#relief)"/>
+    <path fill="none" stroke="#4b8f84" stroke-width="1.4" stroke-linecap="round" d="M89 50L96 50M91.85 42.62L95.3 42.01M89.94 35.46L93.23 34.27M83.77 30.5L89.84 27M82.56 22.68L85.24 20.43M77.32 17.44L79.57 14.76M69.5 16.23L73 10.16M64.54 10.06L65.73 6.77M57.38 8.15L57.99 4.7M50 11L50 4M42.62 8.15L42.01 4.7M35.46 10.06L34.27 6.77M30.5 16.23L27 10.16M22.68 17.44L20.43 14.76M17.44 22.68L14.76 20.43M16.23 30.5L10.16 27M10.06 35.46L6.77 34.27M8.15 42.62L4.7 42.01M11 50L4 50M8.15 57.38L4.7 57.99M10.06 64.54L6.77 65.73M16.23 69.5L10.16 73M17.44 77.32L14.76 79.57M22.68 82.56L20.43 85.24M30.5 83.77L27 89.84M35.46 89.94L34.27 93.23M42.62 91.85L42.01 95.3M50 89L50 96M57.38 91.85L57.99 95.3M64.54 89.94L65.73 93.23M69.5 83.77L73 89.84M77.32 82.56L79.57 85.24M82.56 77.32L85.24 79.57M83.77 69.5L89.84 73M89.94 64.54L93.23 65.73M91.85 57.38L95.3 57.99"/>
+    <path fill="none" stroke="#4b8f84" stroke-width="1" d="M10.16 73L89.84 27"/>
+    <g transform="rotate(-30 50 50)" filter="url(#flou)" fill="#d3e6e1"><circle cx="73.38" cy="39.2" r="3.1"/><circle cx="77" cy="50" r="3.1"/><circle cx="73.38" cy="60.8" r="3.1"/><circle cx="63.5" cy="68.71" r="3.1"/><circle cx="50" cy="71.6" r="3.1"/><circle cx="36.5" cy="68.71" r="3.1"/><circle cx="26.62" cy="60.8" r="3.1"/><circle cx="23" cy="50" r="3.1"/><circle cx="26.62" cy="39.2" r="3.1"/><circle cx="36.5" cy="31.29" r="3.1"/><circle cx="50" cy="28.4" r="3.1"/><circle cx="63.5" cy="31.29" r="3.1"/></g>
   </g>
 </svg>

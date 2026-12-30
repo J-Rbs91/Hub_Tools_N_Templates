@@ -2,7 +2,7 @@
   <!-- Marque, dessin « petit » : le disque de l'oculaire et six points étalés le long de l'axe.
        Disque et points s'échangent leurs tons sur thème sombre ; Safari, qui ne suit pas le thème dans une
        icône d'onglet, reçoit le ton moyen de favicon.ico. -->
-  <style>.o{fill:#213c49}.t{fill:#dcebf0}@media (prefers-color-scheme:dark){.o{fill:#dcebf0}.t{fill:#213c49}}@supports (font:-apple-system-body){.o{fill:#6b8f9d!important}.t{fill:#fff!important}}</style>
+  <style>.o{fill:#1d2935}.t{fill:#d3e6e1}@media (prefers-color-scheme:dark){.o{fill:#d3e6e1}.t{fill:#1d2935}}@supports (font:-apple-system-body){.o{fill:#4b8f84!important}.t{fill:#fff!important}}</style>
   <defs><filter id="flou" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.6 0.6"/><feComponentTransfer><feFuncA type="linear" slope="4.5"/></feComponentTransfer></filter></defs>
   <circle class="o" cx="50" cy="50" r="50"/>
   <g transform="rotate(-30 50 50)" filter="url(#flou)" class="t"><circle cx="77.53" cy="43.95" r="5.6"/><circle cx="70.15" cy="66.53" r="5.6"/><circle cx="42.62" cy="72.57" r="5.6"/><circle cx="22.47" cy="56.05" r="5.6"/><circle cx="29.85" cy="33.47" r="5.6"/><circle cx="57.38" cy="27.43" r="5.6"/></g>

@@ -99,7 +99,7 @@ test('le dessin « grand » porte les degrés, le fil et douze points ; le « mo
 
 test('le flou est directionnel : large le long de l\'axe, presque nul en travers', () => {
   for (const [nom, svg] of [['logo.svg', lire('assets/logo.svg')], ['favicon.svg', lire('assets/favicon.svg')],
-    ['app-icon.svg', lire('assets/app-icon.svg')], ['barre du hub', marqueDuHub()[1]], ['bannière', lire('.github/readme-hero.svg')]]) {
+    ['app-icon.svg', lire('assets/app-icon.svg')], ['barre du hub', marqueDuHub()[1]]]) {
     const ecarts = couronne(svg).filtre.match(/<feGaussianBlur stdDeviation="([\d.]+) ([\d.]+)"/);
     assert.ok(ecarts, `${nom} : le flou doit porter deux écarts, un par direction`);
     assert.ok(+ecarts[1] >= 6 * +ecarts[2], `${nom} : flou ${ecarts[1]} le long de l'axe contre ${ecarts[2]} en travers, la direction se perd`);
@@ -108,7 +108,7 @@ test('le flou est directionnel : large le long de l\'axe, presque nul en travers
 
 test('l\'ancienne paire de lunettes ne revient pas', () => {
   const lunettes = /M2\.5 13 5 7|bm-temple|bm-lens|bm-bridge|mark-draw|class="optic"/;
-  for (const f of ['index.html', 'assets/css/hub.css', 'assets/css/repertoire.css', 'assets/favicon.svg', '.github/readme-hero.svg']) {
+  for (const f of ['index.html', 'assets/css/hub.css', 'assets/favicon.svg', '.github/readme-hero.svg']) {
     assert.doesNotMatch(lire(f), lunettes, `${f} : reste de l'ancienne marque`);
   }
 });

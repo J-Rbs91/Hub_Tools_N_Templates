@@ -1,0 +1,297 @@
+/* Neumorphisme minimal : matière, volumes et composants communs à toutes les pages.
+   Direction et règles : docs/uxer/design-system.md.
+   Écran seulement : le courrier A4 et les feuilles imprimées gardent leur CSS d'origine.
+   Chargée APRÈS le CSS inline de chaque page.
+
+   Une seule matière, plane. La profondeur n'apparaît que là où la main agit (RELIEF)
+   et là où une valeur s'inscrit (CREUX). Tout le reste est à PLAT : il se lit, séparé
+   par l'espace et par une gravure.
+
+   Une seule figure dessine tous les volumes : la PAIRE DE TRAITS, un trait d'ombre et
+   un trait de lumière. Lumière en haut à gauche : la paire fait un relief ; ombre en
+   haut à gauche : un creux ; à l'horizontale : une gravure. Le trait d'ombre (--arete,
+   3:1) borde tout ce qui s'actionne ou se remplit, le volume ne repose jamais sur le flou.
+
+   Six rangs d'expression règlent la dépense de profondeur :
+   L0 ce qui se lit, sans aucun effet ; L1 la navigation et les utilitaires, à plat, signalés par l'encre
+   (graisse 600, avec une icône, une flèche, un signe ou un soulignement) : le gris en graisse 400 est réservé à ce qui ne s'actionne pas ;
+   L2 les champs et les choix : la paire de traits, sans ombre portée ;
+   L3 les actions d'accompagnement : la paire et une ombre courte ;
+   L4 l'action principale (la seule touche colorée) et la fenêtre de lecture (le seul creux profond) ;
+   L5 l'objet ou l'instant unique d'un écran : verre d'essai, scène 3D, résultat qui s'inscrit. */
+@font-face {
+  font-family:"Instrument Sans"; font-style:normal; font-weight:400 700; font-display:swap;
+  src:url("../fonts/instrument-sans-latin.woff2") format("woff2");
+}
+@media screen {
+  :root {
+    color-scheme:light;
+    /* Matière */
+    --matiere:#e8ebef; --matiere-haute:#f1f3f6; --fond-creux:#e2e6eb;
+    --lumiere:#ffffff; --ombre:rgba(118,132,152,.36); --ombre-fine:rgba(104,119,140,.24);
+    --arete:#6e7a89; --gravure:#cfd5dd;
+    /* Encre */
+    --ink:#1d2935; --ink-2:#3b4957; --grey:#526070;
+    /* Vert de mire : ce qui engage, ce qui est engagé */
+    --mire:#0a6557; --mire-haute:#0c7565; --mire-basse:#084e43; --mire-pale:#d3e6e1;
+    /* États métier */
+    --danger-ink:#a02c27; --danger-bg:#f3e3e3; --danger-line:#c98f8c;
+    --ambre:#7a4a00; --ambre-bg:#f3ead9; --ambre-line:#c39a55;
+    --succes:#1c6a43; --succes-bg:#dcebe3; --succes-line:#7fae95;
+    /* Volumes : lumière en haut à gauche, toujours.
+       L3 relief court ; L4 relief de l'action principale ; L5 relief ample, un par écran au plus. */
+    --relief-0:-1px -1px 0 var(--lumiere), 1px 1px 0 var(--arete);
+    --relief-1:-1px -1px 0 var(--lumiere), 1px 1px 0 var(--arete), -2px -2px 5px var(--lumiere), 3px 4px 7px var(--ombre);
+    --relief-survol:-1px -1px 0 var(--lumiere), 1px 1px 0 var(--arete), -3px -3px 7px var(--lumiere), 4px 6px 11px var(--ombre);
+    --relief-2:-6px -6px 14px var(--lumiere), 7px 9px 18px var(--ombre);
+    --relief-expo:-5px -5px 12px var(--lumiere), 12px 16px 30px var(--ombre);
+    /* L2 creux fin ; L4 fenêtre de lecture, le seul creux profond d'un écran. */
+    --creux:inset 1px 1px 0 var(--arete), inset -1px -1px 0 var(--lumiere), inset 2px 2px 3px var(--ombre-fine);
+    --creux-doux:inset 1px 1px 2px var(--ombre-fine);
+    --creux-profond:inset 1px 1px 0 var(--arete), inset -1px -1px 0 var(--lumiere), inset 4px 5px 9px var(--ombre), inset -3px -3px 7px var(--lumiere);
+    --flottant:0 0 0 1px rgba(60,74,94,.1), 0 22px 54px rgba(40,52,70,.24), 0 3px 9px rgba(40,52,70,.12);
+    /* Gravure : un trait d'ombre doublé d'un trait de lumière. */
+    --gravure-haut:inset 0 1px 0 var(--gravure), inset 0 2px 0 var(--lumiere);
+    --r-plateau:16px; --r-touche:10px; --r-creux:8px;
+    /* Mouvement d'une touche */
+    --dur-1:.12s; --dur-2:.18s; --ease-out:cubic-bezier(.2,.7,.2,1);
+    --police:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font:var(--police);
+
+    /* Noms employés par le CSS propre aux outils */
+    --blue:var(--mire); --blue-d:var(--mire); --blue-800:var(--mire); --blue-900:var(--mire-basse);
+    --blue-300:#8fa9a5; --blue-100:var(--mire-pale); --blue-50:var(--matiere-haute); --sky:#4b8f84;
+    --voyant:var(--mire);
+    --text-muted:var(--grey); --muted-2:var(--grey); --sub:var(--grey);
+    --border:var(--gravure); --line:var(--gravure);
+    --light:var(--fond-creux); --bg:var(--matiere); --white:var(--matiere); --paper:var(--matiere); --card-bg:var(--matiere);
+    --accent:var(--mire); --radius:10px; --shadow:none;
+    --co:var(--mire); --co-bg:var(--fond-creux); --fe:var(--mire); --pa:var(--mire); --el:var(--mire); --ec:var(--mire); --tb:var(--mire);
+    --ec-d:var(--mire); --fe-alt:transparent; --pa-alt:transparent; --el-alt:transparent; --tb-alt:transparent;
+  }
+
+  html { background:var(--matiere); -webkit-tap-highlight-color:transparent; }
+  body { background:var(--matiere); color:var(--ink); font-family:var(--police); -webkit-font-smoothing:antialiased; }
+  button, input, select, textarea { font-family:inherit; }
+  ::selection { background:#bfdcd5; color:var(--ink); }
+  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+    outline:3px solid var(--mire); outline-offset:3px;
+  }
+
+  /* ── En-tête d'outil : à plat ── */
+  .site-header, .topbar, .app-hdr { background:transparent; color:var(--ink); border:0; box-shadow:none; }
+  .site-header {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 24px;
+    max-width:1280px; margin:0 auto; padding:14px 20px 14px;
+  }
+  .site-header .back-link { grid-column:1; justify-self:start; }
+  .site-header .back-link, .topbar .back-link {
+    order:-1; display:inline-flex; align-items:center; min-height:44px; padding:0 4px;
+    border:0; border-radius:8px; background:transparent;
+    color:var(--ink-2); font-size:15px; font-weight:600; text-decoration:none;
+  }
+  .site-header .back-link:hover, .topbar .back-link:hover {
+    background:transparent; color:var(--mire); text-decoration:underline; text-underline-offset:4px;
+  }
+  .site-header .hdr-title, .site-header h1, .workspace-intro h1, .app-hdr h1 {
+    margin:0; color:var(--ink); font-size:clamp(26px,2.5vw,34px); font-weight:600; letter-spacing:-.028em; line-height:1.12;
+  }
+  .hdr-sub, .hdr-date, .app-hdr .sub { color:var(--grey); font-size:14px; font-weight:400; opacity:1; }
+
+  /* ── Râtelier (L1) : passer d'un outil à l'autre. À plat ; seul l'outil ouvert est en creux. ── */
+  .rack { order:-1; justify-self:end; display:flex; gap:2px; padding:0; border-radius:0; background:transparent; box-shadow:none; }
+  .rack a {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:44px; min-height:44px; padding:0 14px 0 11px;
+    border-radius:var(--r-touche); background:transparent; color:var(--ink-2); box-shadow:none;
+    font-size:14px; font-weight:600; text-decoration:none; transition:color var(--dur-1), background-color var(--dur-1);
+  }
+  .rack svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .rack a:hover { color:var(--mire); background:var(--matiere-haute); }
+  .rack a:active { background:var(--fond-creux); transition-duration:0s; }
+  .rack a[aria-current] { background:var(--fond-creux); box-shadow:var(--creux); color:var(--mire); font-weight:600; }
+
+  /* ── Modules (L0) : à plat. Un titre, de l'espace, une gravure. ── */
+  .card, .sheet, .block, .step, .verrou-carte { border:0; border-radius:0; background:transparent; box-shadow:none; }
+  .card h2, .viewer-head h2, .profiles-head h2, .block-hdr h2, .step__ttl {
+    color:var(--ink); font-size:17px; font-weight:600; letter-spacing:-.012em; text-transform:none; line-height:1.3;
+  }
+
+  /* ── Touches (L3) : relief court, contour net ── */
+  .btn, .btn-ghost, .btn-save, .btn-primary, .btn-second, .btn-photo, .btn-blue, .btn-reset, .btn-del, .btn-undo,
+  .regen, .copy-btn, .verrou-valider, button.action {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:9px 16px;
+    border:0; border-radius:var(--r-touche); background:var(--matiere-haute); color:var(--ink);
+    box-shadow:var(--relief-1); font-size:15px; font-weight:600; line-height:1.25; letter-spacing:0; text-transform:none;
+    text-decoration:none; cursor:pointer;
+    transition:box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-1), color var(--dur-1);
+  }
+  .btn:hover, .btn-ghost:hover, .btn-second:hover, .btn-photo:hover, .btn-blue:hover, .btn-reset:hover,
+  .btn-del:hover, .btn-undo:hover, .regen:hover, .copy-btn:hover {
+    background:#f6f7f9; color:var(--mire); box-shadow:var(--relief-survol);
+  }
+  .btn:active, .btn-ghost:active, .btn-second:active, .btn-photo:active, .btn-blue:active, .btn-reset:active,
+  .btn-del:active, .btn-undo:active, .regen:active, .copy-btn:active, .btn.on {
+    background:var(--fond-creux); box-shadow:var(--creux); transition-duration:0s;
+  }
+  /* L4 : une action principale par écran, la seule touche colorée. */
+  .btn--primary, .btn--go, .btn-save, .btn-primary, .btn--emphasis, .verrou-valider, button.action:not(.btn-ghost):not(.btn-blue) {
+    background:var(--mire); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22), -3px -3px 7px var(--lumiere), 3px 5px 10px rgba(72,100,108,.42);
+  }
+  .btn--primary:hover, .btn--go:hover, .btn-save:hover, .btn-primary:hover, .btn--emphasis:hover, .verrou-valider:hover,
+  button.action:not(.btn-ghost):not(.btn-blue):hover {
+    background:var(--mire-haute); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22), -4px -4px 9px var(--lumiere), 4px 7px 14px rgba(72,100,108,.44);
+  }
+  .btn--primary:active, .btn--go:active, .btn-save:active, .btn-primary:active, .btn--emphasis:active, .verrou-valider:active,
+  button.action:not(.btn-ghost):not(.btn-blue):active {
+    background:var(--mire-basse); color:#fff; box-shadow:inset 2px 3px 6px rgba(0,0,0,.34); transition-duration:0s;
+  }
+  .btn--danger, .btn-del { color:var(--danger-ink); }
+  .btn--danger:hover, .btn-del:hover { color:var(--danger-ink); background:var(--danger-bg); }
+  .btn:disabled, .btn[disabled], button.action:disabled, .btn-save:disabled {
+    background:transparent; color:var(--grey); box-shadow:inset 0 0 0 1px var(--gravure); cursor:not-allowed; opacity:1;
+  }
+
+  /* ── Creux (L2) : la saisie ── */
+  input:not([type]), input[type="text"], input[type="number"], input[type="email"], input[type="url"], input[type="tel"],
+  input[type="password"], input[type="date"], textarea {
+    border:0; border-radius:var(--r-creux); background:var(--fond-creux); color:var(--ink);
+    box-shadow:var(--creux); font-size:16px; min-height:44px; padding:9px 12px;
+    transition:box-shadow var(--dur-1), background-color var(--dur-1);
+  }
+  ::placeholder { color:#586574; opacity:1; }
+  select {
+    -webkit-appearance:none; appearance:none; border:0; border-radius:var(--r-touche); color:var(--ink);
+    background-color:var(--matiere-haute);
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);
+    background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%; background-size:5px 5px; background-repeat:no-repeat;
+    box-shadow:var(--relief-0); font-size:16px; font-weight:500; min-height:44px; padding:9px 34px 9px 12px; cursor:pointer;
+  }
+  select:disabled { color:var(--grey); box-shadow:inset 0 0 0 1px var(--gravure); background-color:transparent; cursor:not-allowed; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus, textarea:focus {
+    outline:2px solid var(--mire); outline-offset:1px; background:var(--matiere-haute);
+  }
+  select:focus-visible { outline:3px solid var(--mire); outline-offset:3px; }
+  [aria-invalid="true"], .est-invalide { box-shadow:inset 0 0 0 2px var(--danger-ink) !important; }
+
+  input[type="checkbox"], input[type="radio"] {
+    -webkit-appearance:none; appearance:none; display:inline-grid; place-content:center; flex:none;
+    width:24px; height:24px; min-height:0; margin:0; padding:0; border:0; border-radius:6px;
+    background:var(--fond-creux); box-shadow:inset 0 0 0 1px var(--arete), inset 1px 2px 2px var(--ombre-fine);
+    cursor:pointer; transition:background-color var(--dur-1);
+  }
+  input[type="radio"] { border-radius:50%; }
+  input[type="checkbox"]::before {
+    content:""; width:13px; height:13px; background:#fff; opacity:0;
+    clip-path:polygon(12% 48%,0 61%,38% 96%,100% 20%,86% 8%,37% 70%);
+  }
+  input[type="radio"]::before { content:""; width:8px; height:8px; border-radius:50%; background:#fff; opacity:0; }
+  input[type="checkbox"]:checked, input[type="radio"]:checked { background:var(--mire); box-shadow:inset 0 1px 2px rgba(0,0,0,.3); }
+  input[type="checkbox"]:checked::before, input[type="radio"]:checked::before { opacity:1; }
+  input[type="checkbox"]:disabled { opacity:.55; cursor:not-allowed; }
+
+  input[type="range"] {
+    -webkit-appearance:none; appearance:none; width:100%; height:44px; min-height:0; margin:0; padding:0; border:0; background:transparent; box-shadow:none; cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track { height:8px; border-radius:4px; background:var(--fond-creux); box-shadow:var(--creux); }
+  input[type="range"]::-moz-range-track { height:8px; border-radius:4px; background:var(--fond-creux); box-shadow:var(--creux); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance:none; width:26px; height:26px; margin-top:-9px; border:0; border-radius:50%;
+    background:var(--matiere-haute); box-shadow:var(--relief-1);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width:26px; height:26px; border:0; border-radius:50%;
+    background:var(--matiere-haute); box-shadow:var(--relief-1);
+  }
+
+  /* ── Bandeau d'étapes (L1) : liens à plat, l'étape courante en creux ── */
+  .steps-nav, .cash-nav {
+    display:flex; gap:2px; padding:1px; border:0; border-radius:0; background:transparent; box-shadow:none;
+    overflow-x:auto; scrollbar-width:none; white-space:nowrap;
+  }
+  .steps-nav a, .cash-nav a {
+    flex:none; display:inline-flex; align-items:center; gap:7px; min-height:48px; padding:0 13px; border-radius:var(--r-touche);
+    color:var(--ink-2); font-size:14px; font-weight:600; text-decoration:none; background:transparent;
+  }
+  .steps-nav a:hover, .cash-nav a:hover { background:var(--matiere-haute); color:var(--mire); }
+  .steps-nav a:active, .cash-nav a:active { background:var(--fond-creux); }
+  .steps-nav a[aria-current="location"], .cash-nav a[aria-current="location"] {
+    background:var(--fond-creux); color:var(--mire); font-weight:600; box-shadow:var(--creux);
+  }
+  .steps-nav a:focus-visible, .cash-nav a:focus-visible { outline-offset:-3px; }
+
+  /* ── Dépliants (L1) : à plat, entre deux gravures ── */
+  summary { cursor:pointer; }
+  details.help, .advanced-panel { border:0; border-radius:0; background:transparent; box-shadow:var(--gravure-haut); }
+  details.help > summary, .advanced-panel > summary { min-height:48px; color:var(--ink-2); font-size:15px; font-weight:600; }
+  details.help > summary:hover, .advanced-panel > summary:hover { color:var(--mire); }
+
+  /* ── Encadrés (L0) : à plat. Seuls l'avertissement et le blocage portent une couleur ;
+        une information ou une bonne pratique garde le liseré neutre. ── */
+  .panel, .notice, .callout { border:0; border-radius:0; background:transparent; box-shadow:inset 3px 0 0 var(--gravure); color:var(--ink); }
+  .panel--warn, .notice--setup { box-shadow:inset 3px 0 0 var(--ambre); }
+  .panel--stop, .panel--danger { box-shadow:inset 3px 0 0 var(--danger-ink); }
+
+  /* ── Modales ── */
+  .modal-overlay { background:rgba(52,64,80,.42); }
+  .modal { border:0; border-radius:var(--r-plateau); background:var(--matiere); box-shadow:var(--flottant); }
+  .toast { border-radius:var(--r-touche); font-size:15px; font-weight:600; box-shadow:0 10px 26px rgba(40,52,70,.3); }
+
+  /* ── Liens et pied (L1) ── */
+  :where(main, .modal) a:where(:not([class])), .cgu-link a, .site-footer a, .footer-link { color:var(--mire); font-weight:600; text-underline-offset:3px; }
+  :where(main, .modal) a:where(:not([class])):hover, .cgu-link a:hover { color:var(--mire-basse); }
+  .cgu-link { font-size:14px; color:var(--grey); }
+  .cgu-link a, .site-footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; color:var(--ink-2); font-weight:500; text-decoration:underline; text-decoration-color:var(--arete); text-underline-offset:4px; }
+  .cgu-link a:hover, .site-footer a:hover { color:var(--mire); }
+  body.is-ios .site-header .back-link, body.is-ios .topbar .back-link { display:none; }
+  .ios-back { background:var(--matiere-haute); color:var(--ink); border:0; border-radius:var(--r-touche); min-height:48px; box-shadow:var(--flottant); }
+  code, kbd { background:var(--fond-creux); color:var(--ink); border-radius:5px; }
+
+  /* Repère de mise à jour : une valeur changée ailleurs s'éclaire une fois. */
+  @keyframes repere-maj { from { background-color:var(--blue-100); } }
+  .vient-de-changer, tr.vient-de-changer > td { animation:repere-maj .7s var(--ease-out) 1; }
+
+  @media (max-width:900px) {
+    .rack a { padding:0; width:46px; }
+    .rack a span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  }
+  @media (max-width:640px) {
+    .site-header { padding:8px 16px 10px; gap:4px 10px; }
+    .site-header .hdr-info, .site-header .header-copy, .site-header h1:not(.hdr-title) { grid-column:1 / -1; }
+    .rack a { width:44px; min-width:44px; }
+  }
+  @media (max-width:350px) { .rack a { width:40px; min-width:40px; } }
+
+  @media (prefers-reduced-motion:reduce) {
+    .vient-de-changer, tr.vient-de-changer > td { animation:none; }
+    *, *::before, *::after { transition-duration:0s !important; }
+  }
+  /* Contraste renforcé : les contours s'épaississent, les ombres s'effacent. */
+  @media (prefers-contrast:more) {
+    :root {
+      --arete:#3b4754; --gravure:#74808f; --grey:#36424f; --ink-2:#26323d;
+      --relief-0:0 0 0 2px var(--arete); --relief-1:0 0 0 2px var(--arete); --relief-survol:0 0 0 3px var(--arete); --relief-2:0 0 0 2px var(--arete); --relief-expo:0 0 0 2px var(--arete);
+      --creux:inset 0 0 0 2px var(--arete); --creux-doux:inset 0 0 0 1px var(--arete); --creux-profond:inset 0 0 0 2px var(--arete);
+    }
+    /* La navigation à plat reçoit un soulignement : l'encre seule ne suffit plus. */
+    .back-link, .back, .rack a, .steps-nav a, .cash-nav a, .store-settings-btn, .footer-link, summary { text-decoration:underline; text-underline-offset:4px; }
+  }
+  /* Couleurs forcées : le système supprime les ombres, on rend de vrais contours. */
+  @media (forced-colors:active) {
+    .btn, .btn-ghost, .btn-save, .btn-primary, .btn-second, .btn-photo, .btn-blue, .btn-reset, .btn-del, .btn-undo, .regen, .copy-btn,
+    button.action, .store-settings-btn, .back, .shape-btn, .mode, .readout, .lecture, .panel, .notice,
+    input:not([type="range"]), select, textarea, .modal { border:1px solid ButtonText !important; }
+    .ecart-result, .res-eyes, .sortie, #viewport, .onglets button { border:1px solid CanvasText !important; }
+    .panel, .notice, .callout, .remise-alert, .c-error, .c-fail, .probleme { border-left:3px solid CanvasText !important; }
+    .back-link, .back, .rack a, .steps-nav a, .cash-nav a, .footer-link { text-decoration:underline; }
+    details.help { border-top:1px solid CanvasText; }
+    .vp-legend i { forced-color-adjust:none; }
+    select { -webkit-appearance:auto; appearance:auto; }
+    input[type="range"] { -webkit-appearance:auto; appearance:auto; }
+    input[type="checkbox"], input[type="radio"] { -webkit-appearance:auto; appearance:auto; }
+    .rack a[aria-current], .steps-nav a[aria-current], .cash-nav a[aria-current], .onglets button[aria-selected="true"] { border:3px solid Highlight !important; }
+    input[type="checkbox"]::before, input[type="radio"]::before { display:none !important; }
+  }
+}
+/* L'impression reste gouvernée par le CSS d'origine de chaque page. */

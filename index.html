@@ -8,46 +8,15 @@
   <link rel="icon" href="assets/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#FAFBFC">
+  <meta name="theme-color" content="#e7ebf0">
+  <link rel="stylesheet" href="assets/css/neumorphisme.css">
   <link rel="stylesheet" href="assets/css/hub.css">
-  <link rel="stylesheet" href="assets/css/repertoire.css">
-  <style>
-    /* QA-04 — Message non bloquant sous un champ de formulaire. */
-    .field__msg {
-      display: none;
-      margin-top: 6px;
-      font-size: var(--fs-sm);
-      line-height: 1.4;
-      color: var(--blue-800, #14527F);
-    }
-    .field__msg.is-shown { display: block; }
-
-    /* Rubriques de la configuration magasin : les guides ne figurent plus sur l'accueil. */
-    .settings-group-heading {
-      margin: 16px 0 14px;
-      font-size: 13px;
-      color: var(--blue-d);
-      font-weight: 700;
-      letter-spacing: -.015em;
-    }
-    .settings-group-heading--divider {
-      border-top: 1px solid var(--line);
-      padding-top: 19px;
-      margin: 21px 0 3px;
-    }
-    .settings-group-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-    .sync-section:first-of-type { margin-top: 12px; }
-    .sync-desc a { text-underline-offset: 3px; }
-  </style>
-  <link rel="stylesheet" href="assets/css/theme-bleu-gris.css">
 </head>
 <body>
 
   <a class="skip-link" href="#outils">Aller aux outils</a>
 
-  <!-- ── BARRE SUPÉRIEURE ──
-       Identité du magasin à gauche, actions transverses à droite. Collante :
-       « Mon magasin » reste atteignable depuis toutes les sections du hub. -->
+  <!-- ── MAGASIN ── -->
   <header class="topbar">
     <div class="topbar__inner">
       <div class="brand">
@@ -79,24 +48,7 @@
 
   <main class="main">
 
-    <section class="hero" aria-label="Accueil">
-      <span class="today" id="today" role="img" aria-label="Date du jour">
-        <span class="today__base" aria-hidden="true">
-          <span class="today__wd" id="eph-wd">&nbsp;</span>
-          <span class="today__day" id="eph-day">&nbsp;</span>
-          <span class="today__mo" id="eph-mo">&nbsp;</span>
-        </span>
-        <span class="today__prev" aria-hidden="true">
-          <span class="today__wd" id="eph-wd2">&nbsp;</span>
-          <span class="today__day" id="eph-day2">&nbsp;</span>
-          <span class="today__mo" id="eph-mo2">&nbsp;</span>
-        </span>
-      </span>
-      <div class="hero__txt">
-        <h1 class="hero__headline" id="outils">Vos outils</h1>
-        <span class="hero__greet" id="welcome-greet" hidden>Bonjour</span>
-      </div>
-    </section>
+    <h1 class="hero__headline" id="outils">Vos outils</h1>
 
     <!-- Paramétrage manquant : l'avis disparaît dès que le nom du magasin est saisi. -->
     <div class="notice notice--setup" id="setup-notice" hidden>
@@ -111,125 +63,71 @@
 
     <ul id="tools-grid" role="list">
 
-      <!-- ORDONNANCE — bénéfice : le courrier au médecin part signé, sans
-           téléphone ni brouillon manuscrit. Le courrier s'écrit, puis la plume
-           passe : le document est prêt à envoyer. -->
+      <!-- Un outil = un verre d'essai dans son logement (.verre). Toute la case est le lien. -->
       <li class="tool-card" data-tool="ordonnance">
-        <span class="tool-card__icon" aria-hidden="true">
+        <span class="tool-card__icon" aria-hidden="true"><span class="verre">
           <svg viewBox="0 0 24 24">
             <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/>
             <path d="M14.487 7.858A1 1 0 0 1 14 7V2"/>
-            <path class="acc ti-w ti-w--1" pathLength="100" d="M8 11h4.5"/>
-            <path class="acc ti-w ti-w--2" pathLength="100" d="M8 14.5h3"/>
-            <path class="ti-nib" d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/>
+            <path class="acc" d="M8 11h4.5"/>
+            <path class="acc" d="M8 14.5h3"/>
+            <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/>
           </svg>
-        </span>
-        <h3 class="tool-card__title">
+        </span></span>
+        <h2 class="tool-card__title">
           <a class="tool-card__link" href="outils/demande-ordonnance/">Demande / Ordonnance</a>
-        </h3>
+        </h2>
         <p class="tool-card__pitch">
           Courriers médicaux · PDF
         </p>
-        <svg class="tool-card__go" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"/>
-        </svg>
-
       </li>
 
-      <!-- CLÔTURE — bénéfice : plus de recomptage ni de calcul à la main.
-           Le montant se pose, puis la coche se trace : la caisse est comptée
-           et validée pour la journée. -->
       <li class="tool-card" data-tool="caisse">
-        <span class="tool-card__icon" aria-hidden="true">
+        <span class="tool-card__icon" aria-hidden="true"><span class="verre">
           <svg viewBox="0 0 24 24">
             <path d="M11.748 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.875"/>
             <path d="M6 12h.01"/>
             <path d="M18 12h.01"/>
-            <circle class="ti-amount" cx="12" cy="12" r="2"/>
-            <path class="acc ti-ok" pathLength="100" d="m16 19 2 2 4-4"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path class="acc" d="m16 19 2 2 4-4"/>
           </svg>
-        </span>
-        <h3 class="tool-card__title">
+        </span></span>
+        <h2 class="tool-card__title">
           <a class="tool-card__link" href="outils/cloture-caisse/">Clôture de caisse</a>
-        </h3>
+        </h2>
         <p class="tool-card__pitch">
           Comptage · Écarts · Remise
         </p>
-        <svg class="tool-card__go" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"/>
-        </svg>
-
       </li>
 
-      <!-- ÉPAISSEUR — bénéfice : annoncer la bonne épaisseur avant la commande.
-           La coupe du verre, vue de côté : le palet brut concave (bords épais,
-           centre mince) se déforme en verre convexe (centre épais, bords
-           minces), et revient. À mi-course les deux faces sont parallèles — le
-           palet avant surfaçage. C'est l'objet même du calcul : l'épaisseur, et
-           où elle se trouve.
-
-           La forme est nue : ni axe optique, ni cote, ni instrument. Elle est
-           seule de son jeu à n'avoir aucun élément d'accent, et c'est voulu —
-           la silhouette porte les deux états à elle seule.
-
-           Le verre est un aplat, pas un contour : à 28 px un plein donne la
-           matière du verre là où un trait de 1,9 ne donne qu'un cerne. Le tracé
-           est une seule courbe fermée — deux faces bombées reliées par les
-           bords — et la forme a été redessinée plus large en conséquence : un
-           contour ne se remplit pas sans reprendre les proportions.
-
-           Seules les abscisses changent d'un état à l'autre ; la hauteur et la
-           structure du chemin restent identiques — condition pour que
-           l'interpolation soit possible.
-
-           Le morphage passe par <animate> et non par une animation CSS : la
-           propriété « d » n'est pas animable de façon fiable partout, or
-           l'essentiel du parc est sous iOS. Le tracé au repos est le palet
-           concave, complet : si l'animation ne part jamais, l'icône tient. -->
       <li class="tool-card" data-tool="epaisseur">
-        <span class="tool-card__icon" aria-hidden="true">
+        <span class="tool-card__icon" aria-hidden="true"><span class="verre">
           <svg viewBox="0 0 24 24">
-            <path class="glass" d="M6.5 4C12.55 8 12.55 16 6.5 20L17.5 20C11.45 16 11.45 8 17.5 4Z">
-              <animate id="lens-morph" attributeName="d" begin="indefinite" dur="1.15s" fill="remove" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .2 1;.4 0 .2 1" values="M6.5 4C12.55 8 12.55 16 6.5 20L17.5 20C11.45 16 11.45 8 17.5 4Z;M11.1 4C5.13 8 5.13 16 11.1 20L12.9 20C18.87 16 18.87 8 12.9 4Z;M6.5 4C12.55 8 12.55 16 6.5 20L17.5 20C11.45 16 11.45 8 17.5 4Z"/>
-            </path>
+            <path class="glass" d="M7.5 3.5C6 9 6 15 7.5 20.5H16.5C9 15 9 9 16.5 3.5Z"/>
           </svg>
-        </span>
-        <h3 class="tool-card__title">
+        </span></span>
+        <h2 class="tool-card__title">
           <a class="tool-card__link" href="outils/epaisseur-verres/">Épaisseur des verres</a>
-        </h3>
+        </h2>
         <p class="tool-card__pitch">
           Calcul · Simulation 3D
         </p>
-        <svg class="tool-card__go" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"/>
-        </svg>
-
       </li>
 
-      <!-- LENTILLES SOUPLES — bénéfice : le calcul de conversion et le
-           rapprochement avec le catalogue fabricant se font seuls, la
-           décision reste celle de l'opticien. Icône statique (cercle de la
-           lentille, zone optique accentuée au survol par le seul jeton de
-           couleur déjà existant) : aucune animation dédiée, pour ne pas
-           ajouter de nouvelle règle CSS hors du périmètre de ce ticket. -->
       <li class="tool-card" data-tool="lentilles">
-        <span class="tool-card__icon" aria-hidden="true">
+        <span class="tool-card__icon" aria-hidden="true"><span class="verre">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="8.5"/>
             <circle class="acc" cx="12" cy="12" r="3"/>
           </svg>
-        </span>
-        <h3 class="tool-card__title">
+        </span></span>
+        <h2 class="tool-card__title">
           <a class="tool-card__link" href="outils/lentilles-souples/">Lentilles souples</a>
           <span class="tool-card__badge">En mise au point</span>
-        </h3>
+        </h2>
         <p class="tool-card__pitch">
           Conversion · Paramètres fabricants
         </p>
-        <svg class="tool-card__go" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"/>
-        </svg>
-
       </li>
 
     </ul>
@@ -480,8 +378,6 @@
     var LS_RESERVE = 'cloture-fond-v1';
     var LS_FOND_CIBLE = 'cloture-fond-cible-v1';
     var LS_CAISSE = 'cloture-caisse-v1';
-    var LS_JOUR   = 'hub-jour-v1';             // dernier jour où l'éphéméride a tourné
-    var SS_INTRO  = 'hub-intro-v1';            // lecture unique des icônes dans cette session
     var HISTORY_DAYS = 15;
 
     function loadProfil() {
@@ -522,7 +418,7 @@
       // séparés par un point médian plutôt qu'empilés.
       var metaParts = [];
       if ((p.adresse || '').trim()) { metaParts.push(p.adresse.trim()); }
-      if ((p.tel || '').trim()) { metaParts.push('Tél : ' + p.tel.trim()); }
+      if ((p.tel || '').trim()) { metaParts.push('Tél\xa0: ' + p.tel.trim().replace(/ /g, '\xa0')); }
       metaEl.textContent = metaParts.join(' · ');
 
       notice.hidden = isConfigured(p);
@@ -700,7 +596,6 @@
             localStorage.setItem(LS_PROFIL, JSON.stringify(p));
             fillForm(p);
             renderHeader();
-            renderWelcome();
             if (!silent) { setStatus('Profil récupéré depuis le Drive ✓', true); }
           } catch (e) {
             if (!silent) { setStatus('Données du Drive illisibles.', false); }
@@ -747,7 +642,6 @@
       localStorage.setItem(LS_PROFIL, JSON.stringify(profil));
       localStorage.setItem(LS_SYNC, syncVal);
       renderHeader();
-      renderWelcome();
 
       if (syncVal) {
         // Synchro configurée : ne fermer la modale qu'une fois le résultat connu, pour que
@@ -857,7 +751,6 @@
           localStorage.setItem(LS_PROFIL, JSON.stringify(cleanProfil));
           fillForm(cleanProfil);
           renderHeader();
-          renderWelcome();
         }
         var reserve = typeof bundle.reserve === 'number' ? bundle.reserve : bundle.fond;
         if (typeof reserve === 'number') {
@@ -886,110 +779,7 @@
       this.value = '';
     });
 
-    /* ── Accueil : salutation selon l'heure + éphéméride du jour ──
-       L'éphéméride ne se retourne qu'au premier chargement d'une nouvelle
-       journée : le mouvement rend compte d'un changement réel (la page du
-       calendrier a tourné) au lieu de rejouer à chaque ouverture. */
-    var JOURS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-    var MOIS  = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin',
-                 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
-
-    function setTxt(id, v) { var el = document.getElementById(id); if (el) { el.textContent = v; } }
-
-    function renderWelcome() {
-      var now = new Date();
-      var h = now.getHours();
-      var greet = h < 6 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
-      var nom = (loadProfil().nom || '').trim();
-      var g = document.getElementById('welcome-greet');
-      if (g) { g.textContent = nom ? greet + ', ' + nom : greet; }
-
-      // La vignette est annoncée d'un bloc aux lecteurs d'écran (« mardi
-      // 6 août ») plutôt qu'en trois fragments illisibles.
-      var tuile = document.getElementById('today');
-      if (tuile) {
-        tuile.setAttribute('aria-label', now.toLocaleDateString('fr-FR', {
-          weekday: 'long', day: 'numeric', month: 'long'
-        }));
-      }
-
-      var hier = new Date(now.getTime() - 86400000);
-      setTxt('eph-wd', JOURS[now.getDay()]);
-      setTxt('eph-day', String(now.getDate()));
-      setTxt('eph-mo', MOIS[now.getMonth()]);
-      setTxt('eph-wd2', JOURS[hier.getDay()]);
-      setTxt('eph-day2', String(hier.getDate()));
-      setTxt('eph-mo2', MOIS[hier.getMonth()]);
-    }
-
-    /* Clé de jour (jj/mm/aaaa) pour détecter un changement de date. */
-    function jourKey(d) {
-      return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    }
-
-    /* ── Coupe du verre : concave ↔ convexe ──
-       Les trois autres icônes s'animent en CSS au survol. Celle-ci déforme un
-       tracé, ce que le CSS ne fait pas de façon fiable partout : le morphage
-       est confié à <animate>, qu'on déclenche ici.
-
-       Deux garde-fous : la préférence de mouvement réduit est vérifiée à chaque
-       lecture (et non une fois au chargement), et l'absence de beginElement
-       n'est pas une erreur — l'icône reste alors sur son tracé au repos, qui
-       est un dessin complet. */
-    function playLens() {
-      var a = document.getElementById('lens-morph');
-      if (!a || typeof a.beginElement !== 'function') { return; }
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-      try { a.beginElement(); } catch (e) { /* SMIL indisponible : rien à faire */ }
-    }
-
-    var lensCard = document.querySelector('.tool-card[data-tool="epaisseur"]');
-    if (lensCard) {
-      // pointerenter, pas mouseover : une seule lecture à l'entrée du pointeur,
-      // et rien du tout au doigt, où le survol n'existe pas.
-      lensCard.addEventListener('pointerenter', playLens);
-      lensCard.addEventListener('focusin', playLens);
-    }
-
-    /* ── Lecture unique des animations d'icône ──
-       Le survol les rejoue à la demande sur un ordinateur ; au doigt, il n'y a
-       pas de survol. On les joue donc une fois par session, jamais en boucle. */
-    function playIntro() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-      var seen = false;
-      try { seen = sessionStorage.getItem(SS_INTRO) === '1'; } catch (e) { seen = true; }
-      if (seen) { return; }
-      try { sessionStorage.setItem(SS_INTRO, '1'); } catch (e) { /* mode privé : on joue quand même */ }
-
-      // Les cartes s'allument l'une après l'autre ; la marque, elle, reste fixe.
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card:not(.tool-card--soon)'));
-      cards.forEach(function (card, i) {
-        setTimeout(function () {
-          if (card.dataset.tool === 'epaisseur') { playLens(); return; }
-          card.classList.add('icon-play');
-          setTimeout(function () { card.classList.remove('icon-play'); }, 1100);
-        }, 240 + i * 90);
-      });
-    }
-
-    /* L'éphéméride tourne une page au premier chargement d'une journée nouvelle. */
-    function playDayTurn() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-      var today = jourKey(new Date());
-      var last;
-      try { last = localStorage.getItem(LS_JOUR); } catch (e) { last = today; }
-      if (last === today) { return; }
-      try { localStorage.setItem(LS_JOUR, today); } catch (e) { /* stockage indisponible */ }
-      var el = document.getElementById('today');
-      // Sans repère antérieur (première visite), rien à « tourner » : on pose
-      // seulement la date du jour.
-      if (el && last) { el.classList.add('today--turn'); }
-    }
-
     renderHeader();
-    renderWelcome();
-    playDayTurn();
-    playIntro();
     if (syncUrl()) { syncPull(true); }   // rafraîchit en arrière-plan si la synchro est configurée
   </script>
 
@@ -1073,6 +863,14 @@
         noteEl.classList.toggle('is-shown', !!msg);
       }
 
+      // Une erreur de saisie s'affiche sous son champ, l'échec d'envoi en fin de formulaire.
+      function placerNote(champ) {
+        [nomEl, emailEl, msgEl].forEach(function (c) {
+          if (c === champ) { c.setAttribute('aria-invalid', 'true'); } else { c.removeAttribute('aria-invalid'); }
+        });
+        if (champ) { champ.closest('.field').after(noteEl); } else { failEl.before(noteEl); }
+      }
+
       function montrerFin(fini) {
         stepWrite.hidden = fini;
         stepDone.hidden = !fini;
@@ -1095,6 +893,7 @@
         nomEl.value = memo.nom || '';
         emailEl.value = memo.email || lireJSON(LS_PROFIL).mail || '';
         setNote('');
+        placerNote(null);
         failEl.hidden = true;
         montrerFin(false);
         overlay.hidden = false;
@@ -1136,13 +935,14 @@
         } else { ko(); }
       }
 
-      form.addEventListener('input', function () { if (noteEl.textContent && !verifier()) { setNote(''); } });
+      form.addEventListener('input', function () { if (noteEl.textContent && !verifier()) { setNote(''); placerNote(null); } });
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (envoiEnCours) { return; }
         var erreur = verifier();
-        if (erreur) { setNote(erreur[1]); erreur[0].focus(); return; }
+        placerNote(erreur ? erreur[0] : null);
+        if (erreur) { setNote(erreur[1]); erreur[0].focus(); noteEl.scrollIntoView({ block: 'nearest' }); return; }
 
         var nom = nomEl.value.trim();
         var email = emailEl.value.trim();
@@ -1180,6 +980,7 @@
           setNote('L\'envoi n\'a pas abouti. Vérifiez la connexion et réessayez.');
           copiedEl.textContent = '';
           failEl.hidden = false;
+          failEl.scrollIntoView({ block: 'nearest' });
         }).then(function () {
           envoiEnCours = false;
           submitBtn.disabled = false;

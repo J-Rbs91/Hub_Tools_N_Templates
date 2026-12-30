@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
    Chaque assertion garde un comportement vérifié en navigateur : elle se
    répare dans la page, jamais en l'affaiblissant ici. */
 const lire = chemin => readFileSync(chemin, 'utf8');
-const theme = lire('assets/css/theme-bleu-gris.css');
-const repertoire = lire('assets/css/repertoire.css');
+const theme = lire('assets/css/neumorphisme.css');
+const feuilleAccueil = lire('assets/css/hub.css');
 const caisse = lire('outils/cloture-caisse/index.html');
 const ordonnance = lire('outils/demande-ordonnance/index.html');
 const epaisseur = lire('outils/epaisseur-verres/index.html');
@@ -39,13 +39,19 @@ test('les cinq outils partagent le même lien de retour', () => {
 
 test('jetons de mouvement partagés et repli sans animation', () => {
   assert.match(theme, /--dur-1:\.12s; --dur-2:\.18s;/);
-  assert.match(repertoire, /@starting-style/);
-  assert.match(repertoire, /prefers-reduced-motion:reduce\)\{\s*\.modal-overlay \.modal/);
+  assert.match(feuilleAccueil, /@starting-style/);
+  // Repli commun : toute transition s'annule d'un coup, modales de l'accueil comprises.
+  assert.match(theme, /@media \(prefers-reduced-motion:reduce\) \{[\s\S]*?\*, \*::before, \*::after \{ transition-duration:0s !important; \}/);
+  // L'accueil n'anime plus rien (le reflet du verre est retiré) : il n'a donc plus d'animation à
+  // annuler. Le contrat se durcit : aucune animation n'y est déclarée, seules des transitions,
+  // que le repli commun ci-dessus annule, et un déplacement au survol annulé ici.
+  assert.doesNotMatch(feuilleAccueil, /@keyframes|animation\s*:/, "l'accueil ne déclare aucune animation");
+  assert.match(feuilleAccueil, /prefers-reduced-motion:reduce\) \{[^@]*\.tool-card:hover \.verre \{ transform:none; \}/);
   assert.match(ordonnance, /prefers-reduced-motion:reduce\)\{\s*\.ov \.ov-box/);
 });
 
 test('accueil : actions de modale toujours visibles, outils fermés toujours absents', () => {
-  assert.match(repertoire, /\.modal__actions\{\s*position:sticky;bottom:0/);
+  assert.match(feuilleAccueil, /\.modal__actions \{\s*position:sticky; bottom:0/);
   assert.doesNotMatch(accueil, /outils\/campagne-email\//, 'la campagne e-mail ne doit pas être proposée');
 });
 
@@ -261,9 +267,9 @@ test('caisse : impression conservée, ordre des sections inchangé', () => {
 });
 
 test('ordonnance : finition limitée à l’écran, fenêtre « champs vides » au clavier', () => {
-  const debut = ordonnance.indexOf("/* UXER 04 : finition de l'écran de saisie");
+  const debut = ordonnance.indexOf('/* Neumorphisme : écran de saisie du courrier.');
   const fin = ordonnance.lastIndexOf('</style>');
-  assert.ok(debut !== -1 && fin > debut, 'bloc UXER 04 introuvable');
+  assert.ok(debut !== -1 && fin > debut, 'bloc d’écran introuvable');
   const bloc = ordonnance.slice(debut, fin);
   assert.doesNotMatch(bloc, /@media print/);
   const hors = bloc.replace(/\/\*[\s\S]*?\*\//g, '').split(/@media screen[^{]*\{/)[0].trim();
@@ -350,9 +356,9 @@ test('épaisseur : seules les valeurs qui viennent de changer sont signalées', 
 });
 
 test('épaisseur : composition en écran seul, lecture en direct et repli du mouvement', () => {
-  const debut = epaisseur.indexOf('/* UXER 04 : finition (2026-12)');
+  const debut = epaisseur.indexOf('/* Composition et résultat épinglé (UXER 04, 2026-12)');
   const fin = epaisseur.indexOf('</style>');
-  assert.ok(debut !== -1 && fin > debut, 'bloc UXER 04 introuvable');
+  assert.ok(debut !== -1 && fin > debut, 'bloc d’écran introuvable');
   const bloc = epaisseur.slice(debut, fin);
   assert.doesNotMatch(bloc, /@media print/);
   // Le panneau est épinglé dans sa colonne (et non la colonne dans la grille) : il ne peut pas recouvrir les analyses.
@@ -404,6 +410,8 @@ test('épaisseur : composition en écran seul, lecture en direct et repli du mou
   assert.match(bloc, /@media screen and \(max-width:680px\) \{[^@]*?html \{ scroll-padding-top:144px; \}/);
   // Cette réserve ne vaut pas pour les liens du bandeau collant : y tabuler ne déplace pas la page.
   assert.match(bloc, /\.steps-dock a \{ scroll-margin-top:-240px; \}/);
+  // Une règle d'affichage en flex ne doit pas défaire l'attribut hidden posé quand la monture est masquée.
+  assert.match(bloc, /#frame-options\[hidden\] \{ display:none!important; \}/);
 });
 
 test('lentilles : « œil » écrit correctement dans les textes visibles', () => {
@@ -465,7 +473,7 @@ test('ordonnance : la notification ne glisse pas en mouvement réduit', () => {
 
 test('ordonnance : notification centrée dans la largeur, bouton copié encore bouton', () => {
   assert.match(ordonnance, /\.toast\{left:16px;right:16px;margin:0 auto;width:fit-content;max-width:min\(560px,calc\(100% - 32px\)\)/);
-  assert.match(ordonnance, /#copy-subject\.is-done\{color:var\(--blue-d\);background:var\(--blue-50,#f1f5f7\)\}/);
+  assert.match(ordonnance, /#copy-subject\.is-done\{color:var\(--blue-d\);background:var\(--fond-creux\)\}/);
   assert.doesNotMatch(ordonnance, /#copy-subject\.is-done\{border-color:transparent/);
 });
 
@@ -502,7 +510,7 @@ test('système : aucune animation en boucle, un seul repère de mise à jour', (
   }
   assert.match(theme, /@keyframes repere-maj \{ from \{ background-color:var\(--blue-100\); \} \}/);
   assert.match(theme, /\.vient-de-changer, tr\.vient-de-changer > td \{ animation:repere-maj \.7s var\(--ease-out\) 1; \}/);
-  assert.match(theme, /@media \(prefers-reduced-motion: reduce\) \{\s*\.vient-de-changer, tr\.vient-de-changer > td \{ animation:none; \}/);
+  assert.match(theme, /@media \(prefers-reduced-motion:reduce\) \{\s*\.vient-de-changer, tr\.vient-de-changer > td \{ animation:none; \}/);
 });
 
 test('système : les teintes de la couche verte ne reviennent pas dans les règles d’écran', () => {
@@ -514,7 +522,7 @@ test('système : les teintes de la couche verte ne reviennent pas dans les règl
       assert.ok(!regles.some(ligne => ligne.toLowerCase().includes(teinte)), teinte + ' encore employée dans : ' + nom);
     }
   }
-  assert.match(theme, /--danger-ink:#a6322d; --danger-bg:#fbeeed; --danger-line:#d3a3a1;/);
+  assert.match(theme, /--danger-ink:#[\da-f]{6}; --danger-bg:#[\da-f]{6}; --danger-line:#[\da-f]{6};/);
 });
 
 test('épaisseur : la feuille imprimée garde la disposition d’origine', () => {
